@@ -1,0 +1,328 @@
+<!doctype html>
+<html lang="de">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-title" content="Wildner Visuals">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+  <meta name="robots" content="noindex, nofollow">
+  <meta name="description" content="Wildner Visuals – Foto, Video, Fotobearbeitung, Videoschnitt, Indie-Apps und Lasergravur mit Holz.">
+  <meta name="theme-color" content="#1b1f1a">
+  <link rel="manifest" href="manifest.webmanifest">
+  <link rel="icon" type="image/png" sizes="512x512" href="icons/icon-512.png">
+  <link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;700&family=Inter:wght@400;500&display=swap">
+  <title>Wildner Visuals</title>
+  <style>
+    :root {
+      --bg: #1b1f1a;
+      --bg-2: #242a23;
+      --text: #efeadf;
+      --muted: #a9b0a3;
+      --accent: #d9a441;
+      --wood: #8a5a33;
+      --line: rgba(239, 234, 223, 0.12);
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; }
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.6;
+    }
+    a { color: var(--accent); text-decoration: none; }
+    a:hover { text-decoration: underline; }
+    .wrap { max-width: 1040px; margin: 0 auto; padding: 0 20px; }
+    header.top {
+      position: sticky; top: 0; z-index: 10;
+      background: rgba(27, 31, 26, 0.92);
+      backdrop-filter: blur(8px);
+      border-bottom: 1px solid var(--line);
+    }
+    header.top .wrap { display: flex; align-items: center; justify-content: space-between; padding-top: 14px; padding-bottom: 14px; flex-wrap: wrap; gap: 10px; }
+    .logo { font-weight: 700; letter-spacing: 0.04em; color: var(--text); }
+    .logo span { color: var(--accent); }
+    nav a { color: var(--muted); margin-left: 16px; font-size: 0.95rem; }
+    nav a:hover { color: var(--text); text-decoration: none; }
+    .hero {
+      min-height: 72vh;
+      display: flex; align-items: center;
+      background:
+        linear-gradient(180deg, rgba(27,31,26,0.2), var(--bg)),
+        url("bilder/foto-1.jpg") center / cover no-repeat;
+      position: relative;
+    }
+    .hero h1 { font-size: clamp(2.4rem, 6vw, 4.4rem); line-height: 1.05; margin-bottom: 16px; }
+    .hero p { font-size: 1.15rem; color: var(--muted); max-width: 620px; }
+    .tag { display: inline-block; font-size: 0.8rem; text-transform: uppercase; letter-spacing: 0.12em; color: var(--accent); margin-bottom: 14px; }
+    .btn {
+      display: inline-block; margin-top: 22px; padding: 12px 20px; border-radius: 10px;
+      background: var(--accent); color: #1b1f1a; font-weight: 600;
+    }
+    .btn:hover { text-decoration: none; filter: brightness(1.08); }
+    section { padding: 72px 0; border-top: 1px solid var(--line); }
+    section h2 { font-size: 2rem; margin-bottom: 10px; }
+    section > .wrap > p.lead { color: var(--muted); max-width: 680px; margin-bottom: 28px; }
+    .grid { display: grid; gap: 16px; grid-template-columns: repeat(auto-fill, minmax(230px, 1fr)); }
+    .card {
+      background: var(--bg-2); border: 1px solid var(--line); border-radius: 14px; overflow: hidden;
+    }
+    .card img { display: block; width: 100%; height: 260px; object-fit: cover; }
+    .card .body { padding: 16px; }
+    .card h3 { font-size: 1.05rem; margin-bottom: 6px; }
+    .card p { color: var(--muted); font-size: 0.95rem; }
+    .video {
+      aspect-ratio: 16 / 9; background: var(--bg-2); border: 1px dashed var(--line); border-radius: 14px;
+      display: flex; align-items: center; justify-content: center; color: var(--muted); text-align: center; padding: 20px;
+    }
+    .video small { display: block; margin-top: 6px; font-size: 0.8rem; }
+    .video iframe { width: 100%; height: 100%; border: 0; border-radius: 14px; }
+    .split { display: grid; gap: 28px; grid-template-columns: 1fr 1fr; align-items: center; }
+    .split img { width: 100%; border-radius: 14px; display: block; }
+    .split ul { margin-left: 18px; color: var(--muted); }
+    .split li { margin-bottom: 6px; }
+    .wood { color: var(--wood); }
+    .soon {
+      display: inline-block; font-size: 0.78rem; padding: 4px 10px; border-radius: 999px;
+      border: 1px solid var(--accent); color: var(--accent); margin-left: 8px; vertical-align: middle;
+    }
+    footer { padding: 36px 0 48px; border-top: 1px solid var(--line); color: var(--muted); font-size: 0.9rem; }
+    footer .wrap { display: flex; flex-wrap: wrap; gap: 14px 28px; justify-content: space-between; }
+    .placeholder { color: var(--accent); }
+    /* Feinschliff: Schrift, Akzentlinie, Karten-Hover */
+    body { font-family: "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; -webkit-font-smoothing: antialiased; }
+    h1, h2, h3, .logo { font-family: "Space Grotesk", "Inter", sans-serif; letter-spacing: -0.02em; }
+    h1 { text-wrap: balance; }
+    h2 { position: relative; display: inline-block; padding-bottom: 12px; }
+    h2::after { content: ""; position: absolute; left: 0; bottom: 0; width: 56px; height: 3px; border-radius: 3px; background: linear-gradient(90deg, var(--accent), var(--wood)); }
+    .hero .tag { background: rgba(217,164,65,0.12); padding: 6px 12px; border-radius: 999px; border: 1px solid rgba(217,164,65,0.35); }
+    .hero h1 { background: linear-gradient(180deg, #fff6e3 0%, #d9c6a3 100%); -webkit-background-clip: text; background-clip: text; color: transparent; }
+    .card { transition: transform 0.35s cubic-bezier(.2,.7,.2,1), border-color 0.35s ease, box-shadow 0.35s ease; }
+    .card:hover { transform: translateY(-6px); border-color: rgba(217,164,65,0.45); box-shadow: 0 20px 40px rgba(0,0,0,0.3); }
+    .card img { transition: transform 0.7s cubic-bezier(.2,.7,.2,1); }
+    .card:hover img { transform: scale(1.05); }
+    .btn { transition: transform 0.25s ease, filter 0.25s ease, box-shadow 0.25s ease; box-shadow: 0 8px 24px rgba(217,164,65,0.25); }
+    .btn:hover { transform: translateY(-2px); box-shadow: 0 12px 30px rgba(217,164,65,0.35); }
+    .soon { background: rgba(217,164,65,0.1); }
+    .split img { transition: transform 0.6s cubic-bezier(.2,.7,.2,1); }
+    .split img:hover { transform: scale(1.015); }
+    .frame { box-shadow: 0 30px 80px rgba(0,0,0,0.45); }
+    section { position: relative; }
+    .video, .card { backface-visibility: hidden; }
+    footer { background: linear-gradient(180deg, transparent, rgba(0,0,0,0.25)); }
+    /* Animationen: nur transform und opacity, damit die Seite flüssig bleibt */
+    .reveal { opacity: 0; transform: translateY(28px); transition: opacity 0.9s ease, transform 0.9s cubic-bezier(.2,.7,.2,1); will-change: opacity, transform; }
+    .reveal.in { opacity: 1; transform: none; }
+    .hero-bg { position: absolute; inset: -8% 0 auto; height: 116%; background: url("bilder/foto-1.jpg") center / cover no-repeat; z-index: 0; will-change: transform; }
+    .hero .wrap { position: relative; z-index: 1; }
+    .hero::before { content: ""; position: absolute; inset: 0; background: linear-gradient(180deg, rgba(27,31,26,0.2), var(--bg)); z-index: 0; pointer-events: none; }
+    .hero::before { z-index: 0; }
+    .hero-bg { z-index: -1; }
+    .hero { position: relative; overflow: hidden; background: none; }
+    /* Kamera: Sucher, der beim Scrollen einrastet und ein Foto auslöst */
+    .cam { position: relative; height: 240vh; }
+    .viewfinder { position: sticky; top: 90px; height: calc(100vh - 110px); display: flex; align-items: center; justify-content: center; }
+    .frame { position: relative; width: min(560px, 90vw); aspect-ratio: 4 / 3; border-radius: 14px; overflow: hidden; border: 1px solid var(--line); background: var(--bg-2); }
+    .frame img { width: 100%; height: 100%; object-fit: cover; display: block; transform: scale(var(--s, 1.25)) rotate(var(--r, -4deg)); transition: transform 0.15s linear; }
+    .shutter { position: absolute; inset: 0; background: #000; transform: scaleY(var(--shut, 0)); transform-origin: top; }
+    .flash { position: absolute; inset: 0; background: #fff; opacity: var(--flash, 0); pointer-events: none; }
+    .cam-caption { position: absolute; left: 0; right: 0; bottom: 14px; text-align: center; color: var(--text); font-size: 0.9rem; letter-spacing: 0.08em; text-transform: uppercase; }
+    /* Bild-in-Bild: kleines Bild schwebt beim Scrollen über dem Text */
+    .pip { position: absolute; right: 20px; bottom: -40px; width: 42%; border-radius: 12px; border: 1px solid var(--line); box-shadow: 0 18px 40px rgba(0,0,0,0.35); overflow: hidden; will-change: transform; }
+    .pip img { width: 100%; display: block; }
+    .split-media { position: relative; }
+    @media (prefers-reduced-motion: reduce) {
+      .card, .card img, .btn, .split img, .pip { transition: none !important; }
+      .card:hover, .card:hover img, .split img:hover { transform: none !important; }
+      .reveal { opacity: 1; transform: none; transition: none; }
+      .hero-bg { transform: none !important; }
+      .frame img { transform: none !important; }
+      .shutter, .flash { display: none; }
+      .cam { height: auto; }
+      .viewfinder { position: static; height: auto; padding: 30px 0; }
+    }
+    @media (max-width: 720px) {
+      .split { grid-template-columns: 1fr; }
+      nav a { margin-left: 12px; }
+      section { padding: 56px 0; }
+    }
+  </style>
+</head>
+<body>
+
+<header class="top">
+  <div class="wrap">
+    <a class="logo" href="#top" id="top">WILDNER <span>VISUALS</span></a>
+    <nav>
+      <a href="#foto-video">Foto &amp; Video</a>
+      <a href="#bearbeitung">Bearbeitung</a>
+      <a href="#apps">Apps</a>
+      <a href="#holz">Holz &amp; Laser</a>
+      <a href="#kontakt">Kontakt</a>
+    </nav>
+  </div>
+</header>
+
+<main>
+  <section class="hero" id="hero" style="border-top:0">
+    <div class="hero-bg" data-parallax="0.25"></div>
+    <div class="wrap">
+      <span class="tag reveal">Foto · Video · Apps · Holz</span>
+      <h1 class="reveal">Wildner<br>Visuals</h1>
+      <p class="reveal">Geschichten in Bildern und Bewegtbild erzählen. Dazu kleine Apps bauen und mit dem Lasergravierer Holz veredeln.</p>
+      <a class="btn reveal" href="#kamera">Weiter scrollen</a>
+    </div>
+  </section>
+
+  <section id="kamera" style="padding:0; border-top:0;">
+    <div class="cam" id="cam">
+      <div class="viewfinder">
+        <div class="frame" id="frame">
+          <img src="bilder/foto-3.jpg" alt="Foto von Wildner Visuals">
+          <div class="shutter"></div>
+          <div class="flash"></div>
+          <div class="cam-caption">Klick. Ein Moment.</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="foto-video">
+    <div class="wrap">
+      <h2 class="reveal">Foto &amp; Video</h2>
+      <p class="lead reveal">Outdoor, Abenteuer, Natur und Alltag. Bilder und Filme, die nach dem Gefühl hängen bleiben.</p>
+      <div class="grid">
+        <article class="card"><img src="bilder/foto-2.jpg" loading="lazy" decoding="async" alt="Foto von Wildner Visuals"><div class="body"><h3>Fotografie</h3><p>Porträts, Outdoor und Momente, die man sonst verpasst.</p></div></article>
+        <article class="card"><img src="bilder/foto-3.jpg" loading="lazy" decoding="async" alt="Foto von Wildner Visuals"><div class="body"><h3>Videografie</h3><p>Filme und Reels für Marken, Events und eigene Geschichten.</p></div></article>
+        <article class="card"><img src="bilder/foto-4.jpg" loading="lazy" decoding="async" alt="Foto von Wildner Visuals"><div class="body"><h3>Events</h3><p>Dokumentation und Content vom Event bis zum fertigen Clip.</p></div></article>
+      </div>
+
+    </div>
+  </section>
+
+  <section id="bearbeitung">
+    <div class="wrap split">
+      <div class="split-media reveal">
+        <img src="bilder/foto-5.jpg" loading="lazy" decoding="async" alt="Bild aus der Fotobearbeitung von Wildner Visuals">
+        <div class="pip" data-parallax="-0.12"><img src="bilder/foto-2.jpg" loading="lazy" decoding="async" alt="Detail aus der Bearbeitung"></div>
+      </div>
+      <div class="reveal">
+        <h2>Fotobearbeitung &amp; Videoschnitt</h2>
+        <p class="lead" style="margin-bottom:12px;">Vom Rohmaterial zum fertigen Bild oder Film. Farbe, Licht, Schnitt, Ton.</p>
+        <ul>
+          <li>Fotobearbeitung und Farblook</li>
+          <li>Videoschnitt für YouTube, Reels und Shorts</li>
+          <li>Untertitel, Musik und Tempo</li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <section id="apps">
+    <div class="wrap">
+      <h2>Indie-Apps</h2>
+      <p class="lead">Kleine Web-Apps, die ich selbst baue. Praktisch, schnell, auf dem Handy wie am Rechner.</p>
+      <div class="grid">
+        <article class="card"><div class="body"><h3>Lager <span class="soon">Ausbau</span></h3><p>Vorräte und Material im Blick behalten.</p></div></article>
+        <article class="card"><div class="body"><h3>Haus-Cockpit <span class="soon">Ausbau</span></h3><p>Wartung und Termine für Haus und Camper.</p></div></article>
+        <article class="card"><div class="body"><h3>Foto-Challenge <span class="soon">Ausbau</span></h3><p>Wöchentliche Fotoaufgaben zum Mitmachen.</p></div></article>
+      </div>
+    </div>
+  </section>
+
+  <section id="holz">
+    <div class="wrap split">
+      <img src="bilder/foto-6.jpg" loading="lazy" decoding="async" alt="Holzarbeit mit Lasergravur von Wildner Visuals">
+      <div>
+        <h2>Holz &amp; <span class="wood">Laser</span></h2>
+        <p class="lead" style="margin-bottom:12px;">Lasergravur und Holzarbeiten. Anhänger, Motive und Holzspielzeug, alles selbst gemacht.</p>
+        <ul>
+          <li>Gravierte Anhänger und Schilder</li>
+          <li>Porträts und Motive nach Wunsch</li>
+          <li>Holzspielzeug und kleine Geschenke</li>
+        </ul>
+        <p style="margin-top:20px;">Shop auf Etsy <span class="soon">bald</span></p>
+      </div>
+    </div>
+  </section>
+
+  <section id="kontakt">
+    <div class="wrap">
+      <h2>Kontakt</h2>
+      <p class="lead">Fragen, Aufträge oder einfach Hallo.</p>
+      <p>Am schnellsten erreichst du mich per Nachricht auf Instagram:<br>
+         <a href="https://www.instagram.com/wildnernes/" target="_blank" rel="noopener">@wildnernes</a></p>
+    </div>
+  </section>
+</main>
+
+<script>
+  (function () {
+    var reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+    // Einblenden beim Scrollen (nur Einmal, danach bleibt es sichtbar)
+    var io = new IntersectionObserver(function (entries) {
+      entries.forEach(function (e) {
+        if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); }
+      });
+    }, { threshold: 0.15 });
+    document.querySelectorAll('.reveal').forEach(function (el) {
+      if (reduce) el.classList.add('in'); else io.observe(el);
+    });
+
+    if (reduce) return;
+
+    // Parallax und Kamera laufen über eine einzige requestAnimationFrame-Schleife
+    var parallax = Array.prototype.slice.call(document.querySelectorAll('[data-parallax]'));
+    var cam = document.getElementById('cam');
+    var frame = document.getElementById('frame');
+    var ticking = false;
+
+    function update() {
+      ticking = false;
+      var vh = window.innerHeight;
+      var y = window.scrollY;
+
+      parallax.forEach(function (el) {
+        var speed = parseFloat(el.getAttribute('data-parallax'));
+        var r = el.parentElement.getBoundingClientRect();
+        if (r.bottom < -200 || r.top > vh + 200) return;
+        var offset = (r.top + r.height / 2 - vh / 2) * speed;
+        el.style.transform = 'translate3d(0,' + offset.toFixed(1) + 'px,0)';
+      });
+
+      // Kamera: 0 bis 1 über den Scrollweg des Sektors
+      var cr = cam.getBoundingClientRect();
+      var total = cam.offsetHeight - vh;
+      var p = Math.min(1, Math.max(0, -cr.top / total));
+      // Sucher zoomt auf das Foto, rotiert ein und Verschluss schließt und öffnet sich
+      var s = 1.25 - 0.25 * Math.min(1, p / 0.5);
+      var rot = -4 + 4 * Math.min(1, p / 0.5);
+      frame.style.setProperty('--s', s.toFixed(3));
+      frame.style.setProperty('--r', rot.toFixed(2) + 'deg');
+      var shut = p < 0.5 ? p / 0.5 : 1 - (p - 0.5) / 0.5;
+      frame.style.setProperty('--shut', Math.max(0, Math.min(1, shut)).toFixed(3));
+      // Blitz kurz beim Auslösen
+      var flash = Math.max(0, 1 - Math.abs(p - 0.5) * 12);
+      frame.style.setProperty('--flash', flash.toFixed(3));
+    }
+
+    function request() { if (!ticking) { ticking = true; requestAnimationFrame(update); } }
+    window.addEventListener('scroll', request, { passive: true });
+    window.addEventListener('resize', request);
+    update();
+  })();
+</script>
+
+<footer>
+  <div class="wrap">
+    <span>© Wildner Visuals · Julius Wildner</span>
+    <span>Kleinunternehmer, keine USt</span>
+  </div>
+</footer>
+
+</body>
+</html>
