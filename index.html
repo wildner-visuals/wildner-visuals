@@ -124,6 +124,10 @@
     /* Apps */
     .apps { display: grid; grid-template-columns: repeat(3, 1fr); gap: 0; margin-top: 52px; border-top: 1px solid var(--line); }
     .apps div { padding: 26px 26px 0 0; }
+    .apps div { position: relative; }
+    .apps h3 a::after { content: ""; position: absolute; inset: 0; }
+    .apps h3 a { text-decoration: none; }
+    .apps div:hover h3 a { color: var(--accent); }
     .apps h3 { font-family: var(--serif); font-weight: 400; font-size: 1.4rem; margin-bottom: 6px; }
     .apps p { color: var(--muted); font-size: 0.95rem; }
     .soon { display: inline-block; margin-top: 12px; font-size: 0.8rem; color: var(--accent); }
@@ -332,12 +336,12 @@
           <span class="soon">Beta-Testphase</span>
         </div>
         <div>
-          <h3>Haus-Cockpit</h3>
+          <h3><a href="https://wildner-visuals.github.io/haus-cockpit/">Haus-Cockpit</a></h3>
           <p>Wartung und Termine für Haus und Camper.</p>
           <span class="soon">Beta-Testphase</span>
         </div>
         <div>
-          <h3>Foto-Challenge</h3>
+          <h3><a href="https://wildner-visuals.github.io/wochenbild/">Foto-Challenge</a></h3>
           <p>Wöchentliche Fotoaufgaben zum Mitmachen.</p>
           <span class="soon">Beta-Testphase</span>
         </div>
