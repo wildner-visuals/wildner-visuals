@@ -32,17 +32,17 @@
     * { box-sizing: border-box; margin: 0; padding: 0; }
     html { scroll-behavior: smooth; scroll-padding-top: 84px; }
     body { font-family: var(--sans); background: var(--bg); color: var(--text); line-height: 1.6; -webkit-font-smoothing: antialiased; }
-    /* Hintergrund: feines Punktraster, schräge Lichtlinien und ein warmer Schimmer, langsam bewegt */
+    /* Hintergrund: topografische Höhenlinien (Outdoor), langsam und nahtlos bewegt */
     body::before {
       content: ""; position: fixed; inset: 0; z-index: -1; pointer-events: none;
       background-image:
-        radial-gradient(circle at 1px 1px, rgba(217,164,65,0.16) 1px, transparent 1.6px),
-        linear-gradient(115deg, transparent 0 44%, rgba(241,236,225,0.045) 50%, transparent 56%),
+        url('bilder/hoehenlinien.svg'),
         radial-gradient(ellipse 70% 50% at 85% 0%, rgba(138,90,51,0.22), transparent 70%);
-      background-size: 28px 28px, 300px 300px, 100% 100%;
-      animation: hintergrund-drift 60s linear infinite;
+      background-size: 900px 900px, 100% 100%;
+      background-repeat: repeat, no-repeat;
+      animation: hintergrund-drift 120s linear infinite;
     }
-    @keyframes hintergrund-drift { to { background-position: 28px 28px, 600px 0, 0 0; } }
+    @keyframes hintergrund-drift { to { background-position: 900px 900px, 0 0; } }
     @media (max-width: 600px), (prefers-reduced-motion: reduce) { body::before { animation: none; } }
     img { display: block; max-width: 100%; }
     a { color: var(--accent); text-decoration: none; }
