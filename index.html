@@ -63,6 +63,9 @@
       background: var(--accent); color: #1b1f1a; font-weight: 600;
     }
     .btn:hover { text-decoration: none; filter: brightness(1.08); }
+    .btn.ghost { background: transparent; color: var(--text); border: 1px solid var(--line); box-shadow: none; margin-left: 10px; }
+    .btn.ghost:hover { border-color: var(--accent); color: var(--accent); }
+    .social { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 8px; }
     section { padding: 72px 0; border-top: 1px solid var(--line); }
     section h2 { font-size: 2rem; margin-bottom: 10px; }
     section > .wrap > p.lead { color: var(--muted); max-width: 680px; margin-bottom: 28px; }
@@ -178,7 +181,11 @@
       <span class="tag reveal">Foto · Video · Apps · Holz</span>
       <h1 class="reveal">Wildner<br>Visuals</h1>
       <p class="reveal">Geschichten in Bildern und Bewegtbild erzählen. Dazu kleine Apps bauen und mit dem Lasergravierer Holz veredeln.</p>
-      <a class="btn reveal" href="#kamera">Weiter scrollen</a>
+      <div class="social reveal">
+        <a class="btn" href="https://www.youtube.com/channel/UCmPkaFmgpSmvKLMbgNI3Xng" target="_blank" rel="noopener">YouTube ansehen</a>
+        <a class="btn ghost" href="https://www.instagram.com/wildnernes/" target="_blank" rel="noopener">Instagram @wildnernes</a>
+      </div>
+      <a class="btn ghost reveal" href="#kamera" style="margin-left:0;margin-top:12px;">Weiter scrollen</a>
     </div>
   </section>
 
@@ -260,6 +267,8 @@
       <p class="lead">Fragen, Aufträge oder einfach Hallo.</p>
       <p>Am schnellsten erreichst du mich per Nachricht auf Instagram:<br>
          <a href="https://www.instagram.com/wildnernes/" target="_blank" rel="noopener">@wildnernes</a></p>
+      <p style="margin-top:14px;">Filme gibt es auf YouTube:<br>
+         <a href="https://www.youtube.com/channel/UCmPkaFmgpSmvKLMbgNI3Xng" target="_blank" rel="noopener">YouTube-Kanal Wildner Visuals</a></p>
     </div>
   </section>
 </main>
@@ -325,6 +334,7 @@
 <footer>
   <div class="wrap">
     <span>© Wildner Visuals · Julius Wildner · <a href="agb.html">AGB</a></span>
+    <span><a href="https://www.youtube.com/channel/UCmPkaFmgpSmvKLMbgNI3Xng" target="_blank" rel="noopener">YouTube</a> · <a href="https://www.instagram.com/wildnernes/" target="_blank" rel="noopener">Instagram</a></span>
     <span>Kleinunternehmer, keine USt</span>
   </div>
 </footer>
