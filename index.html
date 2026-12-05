@@ -143,11 +143,11 @@
     .video-cap a { color: var(--accent); }
 
     /* Galerie: alle ausgewählten Fotos als Mauerwerk */
-    .masonry { display: grid; grid-template-columns: repeat(auto-fill, minmax(240px, 1fr)); gap: 14px; margin-top: 44px; align-items: start; }
-    .masonry figure { margin: 0; overflow: hidden; border-radius: 6px; background: var(--bg-2); }
-    .masonry img { width: 100%; height: auto; display: block; transition: transform 1s var(--ease); }
+    .masonry { margin-top: 44px; }
+    .masonry .jrow { display: flex; }
+    .masonry figure { margin: 0; overflow: hidden; border-radius: 6px; background: var(--bg-2); flex: none; }
+    .masonry img { width: 100%; height: 100%; object-fit: cover; display: block; transition: transform 1s var(--ease); }
     .masonry figure:hover img { transform: scale(1.03); }
-    @media (max-width: 720px) { .masonry { grid-template-columns: repeat(2, 1fr); gap: 10px; } }
     .feature-media.portrait img { aspect-ratio: 4 / 5; }
     @media (prefers-reduced-motion: reduce) { .masonry img { transition: none; } .masonry figure:hover img { transform: none; } }
 
@@ -286,14 +286,14 @@
         <h2 id="galerie-titel">Ausgewählte Bilder</h2>
         <p class="lead">Eine Auswahl aus den vergangenen Jahren: Landschaft, Drohne, Menschen und Städte.</p>
       </div>
-      <div class="masonry reveal"><figure><img src="bilder/galerie/g-12.jpg" alt="" loading="lazy" decoding="async"></figure><figure><img src="bilder/galerie/g-11.jpg" alt="" loading="lazy" decoding="async"></figure><figure><img src="bilder/galerie/g-03.jpg" alt="" loading="lazy" decoding="async"></figure><figure><img src="bilder/galerie/g-15.jpg" alt="" loading="lazy" decoding="async"></figure><figure><img src="bilder/galerie/g-23.jpg" alt="" loading="lazy" decoding="async"></figure><figure><img src="bilder/galerie/g-13.jpg" alt="" loading="lazy" decoding="async"></figure><figure><img src="bilder/galerie/g-08.jpg" alt="" loading="lazy" decoding="async"></figure><figure><img src="bilder/galerie/g-09.jpg" alt="" loading="lazy" decoding="async"></figure><figure><img src="bilder/galerie/g-21.jpg" alt="" loading="lazy" decoding="async"></figure><figure><img src="bilder/galerie/g-17.jpg" alt="" loading="lazy" decoding="async"></figure><figure><img src="bilder/galerie/g-33.jpg" alt="" loading="lazy" decoding="async"></figure><figure><img src="bilder/galerie/g-07.jpg" alt="" loading="lazy" decoding="async"></figure><figure><img src="bilder/galerie/g-22.jpg" alt="" loading="lazy" decoding="async"></figure><figure><img src="bilder/galerie/g-02.jpg" alt="" loading="lazy" decoding="async"></figure><figure><img src="bilder/galerie/g-14.jpg" alt="" loading="lazy" decoding="async"></figure><figure><img src="bilder/galerie/g-20.jpg" alt="" loading="lazy" decoding="async"></figure><figure><img src="bilder/galerie/g-31.jpg" alt="" loading="lazy" decoding="async"></figure><figure><img src="bilder/galerie/g-25.jpg" alt="" loading="lazy" decoding="async"></figure><figure><img src="bilder/galerie/g-26.jpg" alt="" loading="lazy" decoding="async"></figure><figure><img src="bilder/galerie/g-27.jpg" alt="" loading="lazy" decoding="async"></figure><figure><img src="bilder/galerie/g-30.jpg" alt="" loading="lazy" decoding="async"></figure><figure><img src="bilder/galerie/g-32.jpg" alt="" loading="lazy" decoding="async"></figure><figure><img src="bilder/galerie/g-29.jpg" alt="" loading="lazy" decoding="async"></figure><figure><img src="bilder/galerie/g-04.jpg" alt="" loading="lazy" decoding="async"></figure><figure><img src="bilder/galerie/g-24.jpg" alt="" loading="lazy" decoding="async"></figure><figure><img src="bilder/galerie/g-16.jpg" alt="" loading="lazy" decoding="async"></figure><figure><img src="bilder/galerie/g-01.jpg" alt="" loading="lazy" decoding="async"></figure><figure><img src="bilder/galerie/g-28.jpg" alt="" loading="lazy" decoding="async"></figure><figure><img src="bilder/galerie/g-18.jpg" alt="" loading="lazy" decoding="async"></figure><figure><img src="bilder/galerie/g-05.jpg" alt="" loading="lazy" decoding="async"></figure><figure><img src="bilder/galerie/g-06.jpg" alt="" loading="lazy" decoding="async"></figure><figure><img src="bilder/galerie/g-10.jpg" alt="" loading="lazy" decoding="async"></figure><figure><img src="bilder/galerie/g-19.jpg" alt="" loading="lazy" decoding="async"></figure></div>
+      <div class="masonry reveal"><figure data-ar="0.6663"><img src="bilder/galerie/g-12.jpg" alt="" loading="lazy" decoding="async"></figure><figure data-ar="0.6663"><img src="bilder/galerie/g-11.jpg" alt="" loading="lazy" decoding="async"></figure><figure data-ar="1.3333"><img src="bilder/galerie/g-03.jpg" alt="" loading="lazy" decoding="async"></figure><figure data-ar="0.6663"><img src="bilder/galerie/g-15.jpg" alt="" loading="lazy" decoding="async"></figure><figure data-ar="1.5009"><img src="bilder/galerie/g-23.jpg" alt="" loading="lazy" decoding="async"></figure><figure data-ar="0.6663"><img src="bilder/galerie/g-13.jpg" alt="" loading="lazy" decoding="async"></figure><figure data-ar="0.6663"><img src="bilder/galerie/g-08.jpg" alt="" loading="lazy" decoding="async"></figure><figure data-ar="0.6663"><img src="bilder/galerie/g-09.jpg" alt="" loading="lazy" decoding="async"></figure><figure data-ar="1.5009"><img src="bilder/galerie/g-21.jpg" alt="" loading="lazy" decoding="async"></figure><figure data-ar="0.6663"><img src="bilder/galerie/g-17.jpg" alt="" loading="lazy" decoding="async"></figure><figure data-ar="1.7778"><img src="bilder/galerie/g-33.jpg" alt="" loading="lazy" decoding="async"></figure><figure data-ar="0.6663"><img src="bilder/galerie/g-07.jpg" alt="" loading="lazy" decoding="async"></figure><figure data-ar="0.6663"><img src="bilder/galerie/g-22.jpg" alt="" loading="lazy" decoding="async"></figure><figure data-ar="1.3333"><img src="bilder/galerie/g-02.jpg" alt="" loading="lazy" decoding="async"></figure><figure data-ar="0.6663"><img src="bilder/galerie/g-14.jpg" alt="" loading="lazy" decoding="async"></figure><figure data-ar="0.6663"><img src="bilder/galerie/g-20.jpg" alt="" loading="lazy" decoding="async"></figure><figure data-ar="1.5109"><img src="bilder/galerie/g-31.jpg" alt="" loading="lazy" decoding="async"></figure><figure data-ar="0.6663"><img src="bilder/galerie/g-25.jpg" alt="" loading="lazy" decoding="async"></figure><figure data-ar="0.6663"><img src="bilder/galerie/g-26.jpg" alt="" loading="lazy" decoding="async"></figure><figure data-ar="0.6663"><img src="bilder/galerie/g-27.jpg" alt="" loading="lazy" decoding="async"></figure><figure data-ar="0.6663"><img src="bilder/galerie/g-30.jpg" alt="" loading="lazy" decoding="async"></figure><figure data-ar="1.5009"><img src="bilder/galerie/g-32.jpg" alt="" loading="lazy" decoding="async"></figure><figure data-ar="0.6663"><img src="bilder/galerie/g-29.jpg" alt="" loading="lazy" decoding="async"></figure><figure data-ar="0.6663"><img src="bilder/galerie/g-04.jpg" alt="" loading="lazy" decoding="async"></figure><figure data-ar="1.5009"><img src="bilder/galerie/g-24.jpg" alt="" loading="lazy" decoding="async"></figure><figure data-ar="0.6663"><img src="bilder/galerie/g-16.jpg" alt="" loading="lazy" decoding="async"></figure><figure data-ar="1.3333"><img src="bilder/galerie/g-01.jpg" alt="" loading="lazy" decoding="async"></figure><figure data-ar="0.6663"><img src="bilder/galerie/g-28.jpg" alt="" loading="lazy" decoding="async"></figure><figure data-ar="1.5009"><img src="bilder/galerie/g-18.jpg" alt="" loading="lazy" decoding="async"></figure><figure data-ar="1.5009"><img src="bilder/galerie/g-05.jpg" alt="" loading="lazy" decoding="async"></figure><figure data-ar="1.5009"><img src="bilder/galerie/g-06.jpg" alt="" loading="lazy" decoding="async"></figure><figure data-ar="0.6663"><img src="bilder/galerie/g-10.jpg" alt="" loading="lazy" decoding="async"></figure><figure data-ar="0.6663"><img src="bilder/galerie/g-19.jpg" alt="" loading="lazy" decoding="async"></figure></div>
     </div>
   </section>
 
   <section id="bearbeitung">
     <div class="wrap split">
       <div class="split-media reveal">
-        <img src="bilder/bearbeitung.jpg" loading="lazy" decoding="async" alt="Luftaufnahme einer grünen Insel mit einem Boot auf dem Wasser">
+        <img src="bilder/bearbeitung.jpg" loading="lazy" decoding="async" alt="Silhouette einer Person mit erhobenen Armen bei Sonnenuntergang am Meer">
       </div>
       <div class="reveal">
         <h2>Fotobearbeitung &amp; Videoschnitt</h2>
@@ -385,6 +385,39 @@
 
 <script>
   (function () {
+    // Galerie: Zeilen füllen die volle Breite, Seitenverhältnisse bleiben erhalten
+    var masonry = document.querySelector('.masonry');
+    var masonryFigs = Array.prototype.slice.call(masonry.children);
+    function justifyGallery() {
+      var W = masonry.clientWidth, gap = 14;
+      var target = W < 600 ? 170 : 250;
+      var rows = [], cur = [], sum = 0;
+      masonryFigs.forEach(function (f) {
+        var r = parseFloat(f.getAttribute('data-ar'));
+        cur.push(f); sum += r;
+        if (sum * target + (cur.length - 1) * gap >= W) { rows.push(cur); cur = []; sum = 0; }
+      });
+      if (cur.length) rows.push(cur);
+      masonry.innerHTML = '';
+      rows.forEach(function (row) {
+        var sumR = row.reduce(function (a, f) { return a + parseFloat(f.getAttribute('data-ar')); }, 0);
+        var h = (W - (row.length - 1) * gap) / sumR;
+        var rowEl = document.createElement('div');
+        rowEl.className = 'jrow';
+        rowEl.style.gap = gap + 'px';
+        rowEl.style.marginBottom = gap + 'px';
+        row.forEach(function (f) {
+          f.style.width = (parseFloat(f.getAttribute('data-ar')) * h) + 'px';
+          f.style.height = h + 'px';
+          rowEl.appendChild(f);
+        });
+        masonry.appendChild(rowEl);
+      });
+    }
+    justifyGallery();
+    var resizeTimer;
+    window.addEventListener('resize', function () { clearTimeout(resizeTimer); resizeTimer = setTimeout(justifyGallery, 150); });
+
     // Startseite: Fotos wechseln langsam
     var slides = document.querySelectorAll('.hero-slide');
     if (slides.length > 1 && !window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
