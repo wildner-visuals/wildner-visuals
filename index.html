@@ -59,6 +59,8 @@
     .hero-img { position: absolute; inset: 0; }
     .hero-slide { position: absolute; inset: 0; background: center 40% / cover no-repeat; opacity: 0; transform: scale(1); transition: opacity 1.8s ease, transform 9s linear; }
     .hero-slide.on { opacity: 1; transform: scale(1.08); }
+    .hero-slide:nth-child(odd) { transform-origin: 20% 30%; }
+    .hero-slide:nth-child(even) { transform-origin: 80% 70%; }
     .hero::after {
       content: ""; position: absolute; inset: 0;
       background: linear-gradient(180deg, rgba(22,26,21,0.15) 0%, rgba(22,26,21,0.35) 45%, var(--bg) 100%);
@@ -141,11 +143,12 @@
     .video-cap a { color: var(--accent); }
 
     /* Galerie: alle ausgewählten Fotos als Mauerwerk */
-    .masonry { columns: 3 240px; column-gap: 14px; margin-top: 44px; }
-    .masonry figure { break-inside: avoid; margin: 0 0 14px; overflow: hidden; border-radius: 6px; background: var(--bg-2); }
-    .masonry img { width: 100%; height: auto; display: block; transition: transform 1s var(--ease), opacity .6s ease; }
+    .masonry { display: grid; grid-template-columns: repeat(auto-fill, minmax(220px, 1fr)); gap: 14px; margin-top: 44px; }
+    .masonry figure { margin: 0; aspect-ratio: 4 / 5; overflow: hidden; border-radius: 6px; background: var(--bg-2); }
+    .masonry img { width: 100%; height: 100%; object-fit: cover; display: block; transition: transform 1s var(--ease); }
     .masonry figure:hover img { transform: scale(1.03); }
-    @media (max-width: 720px) { .masonry { columns: 2 150px; column-gap: 10px; } .masonry figure { margin-bottom: 10px; } }
+    @media (max-width: 720px) { .masonry { grid-template-columns: repeat(2, 1fr); gap: 10px; } }
+    .feature-media.portrait img { aspect-ratio: 4 / 5; }
     @media (prefers-reduced-motion: reduce) { .masonry img { transition: none; } .masonry figure:hover img { transform: none; } }
 
     /* Einmaliger Einstieg beim Laden */
@@ -242,7 +245,7 @@
     <div class="wrap">
       <div class="feature reveal">
         <div class="feature-media">
-          <img src="bilder/foto-2.jpg" loading="lazy" decoding="async" alt="Person in grünen Bergen im Dunst">
+          <img src="bilder/galerie/g-24.jpg" loading="lazy" decoding="async" alt="Silhouette einer Frau bei Sonnenuntergang am Meer">
         </div>
         <div>
           <h2>Foto &amp; Video</h2>
@@ -266,8 +269,8 @@
       </div>
 
       <div class="feature reverse reveal" style="margin-top:72px;">
-        <div class="feature-media">
-          <img src="bilder/foto-3.jpg" loading="lazy" decoding="async" alt="Radfahrerin vor einer bunten Graffiti-Wand">
+        <div class="feature-media portrait">
+          <img src="bilder/galerie/g-17.jpg" loading="lazy" decoding="async" alt="Frau mit Tasche auf einem Waldweg">
         </div>
         <div>
           <h3>Unterwegs</h3>
@@ -283,14 +286,14 @@
         <h2 id="galerie-titel">Ausgewählte Bilder</h2>
         <p class="lead">Eine Auswahl aus den vergangenen Jahren: Landschaft, Drohne, Menschen und Städte.</p>
       </div>
-      <div class="masonry reveal"><figure><img src="bilder/galerie/g-01.jpg" alt="" loading="lazy" decoding="async"></figure><figure><img src="bilder/galerie/g-02.jpg" alt="" loading="lazy" decoding="async"></figure><figure><img src="bilder/galerie/g-03.jpg" alt="" loading="lazy" decoding="async"></figure><figure><img src="bilder/galerie/g-04.jpg" alt="" loading="lazy" decoding="async"></figure><figure><img src="bilder/galerie/g-05.jpg" alt="" loading="lazy" decoding="async"></figure><figure><img src="bilder/galerie/g-06.jpg" alt="" loading="lazy" decoding="async"></figure><figure><img src="bilder/galerie/g-07.jpg" alt="" loading="lazy" decoding="async"></figure><figure><img src="bilder/galerie/g-08.jpg" alt="" loading="lazy" decoding="async"></figure><figure><img src="bilder/galerie/g-09.jpg" alt="" loading="lazy" decoding="async"></figure><figure><img src="bilder/galerie/g-10.jpg" alt="" loading="lazy" decoding="async"></figure><figure><img src="bilder/galerie/g-11.jpg" alt="" loading="lazy" decoding="async"></figure><figure><img src="bilder/galerie/g-12.jpg" alt="" loading="lazy" decoding="async"></figure><figure><img src="bilder/galerie/g-13.jpg" alt="" loading="lazy" decoding="async"></figure><figure><img src="bilder/galerie/g-14.jpg" alt="" loading="lazy" decoding="async"></figure><figure><img src="bilder/galerie/g-15.jpg" alt="" loading="lazy" decoding="async"></figure><figure><img src="bilder/galerie/g-16.jpg" alt="" loading="lazy" decoding="async"></figure><figure><img src="bilder/galerie/g-17.jpg" alt="" loading="lazy" decoding="async"></figure><figure><img src="bilder/galerie/g-18.jpg" alt="" loading="lazy" decoding="async"></figure><figure><img src="bilder/galerie/g-19.jpg" alt="" loading="lazy" decoding="async"></figure><figure><img src="bilder/galerie/g-20.jpg" alt="" loading="lazy" decoding="async"></figure><figure><img src="bilder/galerie/g-21.jpg" alt="" loading="lazy" decoding="async"></figure><figure><img src="bilder/galerie/g-22.jpg" alt="" loading="lazy" decoding="async"></figure><figure><img src="bilder/galerie/g-23.jpg" alt="" loading="lazy" decoding="async"></figure><figure><img src="bilder/galerie/g-24.jpg" alt="" loading="lazy" decoding="async"></figure><figure><img src="bilder/galerie/g-25.jpg" alt="" loading="lazy" decoding="async"></figure><figure><img src="bilder/galerie/g-26.jpg" alt="" loading="lazy" decoding="async"></figure><figure><img src="bilder/galerie/g-27.jpg" alt="" loading="lazy" decoding="async"></figure><figure><img src="bilder/galerie/g-28.jpg" alt="" loading="lazy" decoding="async"></figure><figure><img src="bilder/galerie/g-29.jpg" alt="" loading="lazy" decoding="async"></figure><figure><img src="bilder/galerie/g-30.jpg" alt="" loading="lazy" decoding="async"></figure><figure><img src="bilder/galerie/g-31.jpg" alt="" loading="lazy" decoding="async"></figure><figure><img src="bilder/galerie/g-32.jpg" alt="" loading="lazy" decoding="async"></figure><figure><img src="bilder/galerie/g-33.jpg" alt="" loading="lazy" decoding="async"></figure></div>
+      <div class="masonry reveal"><figure><img src="bilder/galerie/g-12.jpg" alt="" loading="lazy" decoding="async"></figure><figure><img src="bilder/galerie/g-11.jpg" alt="" loading="lazy" decoding="async"></figure><figure><img src="bilder/galerie/g-03.jpg" alt="" loading="lazy" decoding="async"></figure><figure><img src="bilder/galerie/g-15.jpg" alt="" loading="lazy" decoding="async"></figure><figure><img src="bilder/galerie/g-23.jpg" alt="" loading="lazy" decoding="async"></figure><figure><img src="bilder/galerie/g-13.jpg" alt="" loading="lazy" decoding="async"></figure><figure><img src="bilder/galerie/g-08.jpg" alt="" loading="lazy" decoding="async"></figure><figure><img src="bilder/galerie/g-09.jpg" alt="" loading="lazy" decoding="async"></figure><figure><img src="bilder/galerie/g-21.jpg" alt="" loading="lazy" decoding="async"></figure><figure><img src="bilder/galerie/g-17.jpg" alt="" loading="lazy" decoding="async"></figure><figure><img src="bilder/galerie/g-33.jpg" alt="" loading="lazy" decoding="async"></figure><figure><img src="bilder/galerie/g-07.jpg" alt="" loading="lazy" decoding="async"></figure><figure><img src="bilder/galerie/g-22.jpg" alt="" loading="lazy" decoding="async"></figure><figure><img src="bilder/galerie/g-02.jpg" alt="" loading="lazy" decoding="async"></figure><figure><img src="bilder/galerie/g-14.jpg" alt="" loading="lazy" decoding="async"></figure><figure><img src="bilder/galerie/g-20.jpg" alt="" loading="lazy" decoding="async"></figure><figure><img src="bilder/galerie/g-31.jpg" alt="" loading="lazy" decoding="async"></figure><figure><img src="bilder/galerie/g-25.jpg" alt="" loading="lazy" decoding="async"></figure><figure><img src="bilder/galerie/g-26.jpg" alt="" loading="lazy" decoding="async"></figure><figure><img src="bilder/galerie/g-27.jpg" alt="" loading="lazy" decoding="async"></figure><figure><img src="bilder/galerie/g-30.jpg" alt="" loading="lazy" decoding="async"></figure><figure><img src="bilder/galerie/g-32.jpg" alt="" loading="lazy" decoding="async"></figure><figure><img src="bilder/galerie/g-29.jpg" alt="" loading="lazy" decoding="async"></figure><figure><img src="bilder/galerie/g-04.jpg" alt="" loading="lazy" decoding="async"></figure><figure><img src="bilder/galerie/g-24.jpg" alt="" loading="lazy" decoding="async"></figure><figure><img src="bilder/galerie/g-16.jpg" alt="" loading="lazy" decoding="async"></figure><figure><img src="bilder/galerie/g-01.jpg" alt="" loading="lazy" decoding="async"></figure><figure><img src="bilder/galerie/g-28.jpg" alt="" loading="lazy" decoding="async"></figure><figure><img src="bilder/galerie/g-18.jpg" alt="" loading="lazy" decoding="async"></figure><figure><img src="bilder/galerie/g-05.jpg" alt="" loading="lazy" decoding="async"></figure><figure><img src="bilder/galerie/g-06.jpg" alt="" loading="lazy" decoding="async"></figure><figure><img src="bilder/galerie/g-10.jpg" alt="" loading="lazy" decoding="async"></figure><figure><img src="bilder/galerie/g-19.jpg" alt="" loading="lazy" decoding="async"></figure></div>
     </div>
   </section>
 
   <section id="bearbeitung">
     <div class="wrap split">
       <div class="split-media reveal">
-        <img src="bilder/foto-5.jpg" loading="lazy" decoding="async" alt="Nachtaufnahme einer Brücke mit Lichtspuren">
+        <img src="bilder/galerie/g-11.jpg" loading="lazy" decoding="async" alt="Schwarz-weiße Aufnahme einer Brücke über einen Fluss">
       </div>
       <div class="reveal">
         <h2>Fotobearbeitung &amp; Videoschnitt</h2>
@@ -312,8 +315,8 @@
       </div>
       <div class="apps reveal">
         <div>
-          <h3>Lager</h3>
-          <p>Vorräte und Material im Blick behalten.</p>
+          <h3><a href="https://wildner-visuals.github.io/vergissmeinnicht/">Vergissmeinnicht</a></h3>
+          <p>Packliste für Reisen mit Wetter und Rückreise-Check.</p>
           <span class="soon">Beta-Testphase</span>
         </div>
         <div>
