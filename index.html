@@ -208,7 +208,13 @@
       .feature-media img { transform: none; transition: none; }
       .btn { transition: none; }
     }
-  </style>
+  /* Vollbild-Vorschau der Galerie */
+.wv-lightbox{position:fixed;inset:0;z-index:100;display:flex;align-items:center;justify-content:center;padding:20px;background:rgba(8,10,8,.9);cursor:zoom-out}
+.wv-lightbox img{max-width:100%;max-height:100%;object-fit:contain;border-radius:8px;box-shadow:0 20px 60px rgba(0,0,0,.6)}
+.wv-lightbox button{position:absolute;top:14px;right:14px;width:44px;height:44px;border:0;border-radius:50%;background:rgba(255,255,255,.15);color:#fff;font-size:22px;cursor:pointer}
+#galerie img{cursor:zoom-in}
+@media (prefers-reduced-motion: reduce){*,*::before,*::after{animation-duration:.01ms!important;transition-duration:.01ms!important;scroll-behavior:auto!important}}
+</style>
 </head>
 <body>
 
@@ -456,6 +462,33 @@
       });
     }, { threshold: 0.12 });
     document.querySelectorAll('.reveal').forEach(function (el) { io.observe(el); });
+  })();
+
+  // Galerie: Tippen öffnet ein Bild groß, Tippen oder Escape schließt es
+  (function () {
+    document.querySelectorAll('#galerie img').forEach(function (img) {
+      img.addEventListener('click', function () {
+        var box = document.createElement('div');
+        box.className = 'wv-lightbox';
+        box.setAttribute('role', 'dialog');
+        box.setAttribute('aria-label', 'Bildansicht');
+        var big = document.createElement('img');
+        big.src = img.src;
+        big.alt = img.alt || 'Foto aus der Galerie';
+        var zu = document.createElement('button');
+        zu.type = 'button';
+        zu.setAttribute('aria-label', 'Schließen');
+        zu.textContent = '✕';
+        var esc = function (e) { if (e.key === 'Escape') schliesse(); };
+        var schliesse = function () { box.remove(); document.removeEventListener('keydown', esc); };
+        box.addEventListener('click', schliesse);
+        zu.addEventListener('click', function (e) { e.stopPropagation(); schliesse(); });
+        document.addEventListener('keydown', esc);
+        box.append(big, zu);
+        document.body.append(box);
+        zu.focus();
+      });
+    });
   })();
 </script>
 
