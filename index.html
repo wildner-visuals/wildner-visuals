@@ -16,6 +16,7 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,500&family=Inter:wght@400;500&display=swap">
   <title>Wildner Visuals</title>
+  <link rel="preload" as="image" href="bilder/foto-1.webp" type="image/webp" fetchpriority="high">
   <style>
     :root {
       --bg: #161a15;
@@ -208,12 +209,48 @@
       .feature-media img { transform: none; transition: none; }
       .btn { transition: none; }
     }
+
+/* ---- Durchgang 1 (10. Dezember 2026): Bewegung, Laden, Leuchtkasten ---- */
+picture { display: contents; }
+header.top { transition: box-shadow .3s ease-out, background-color .3s ease-out; }
+header.top.schatten { box-shadow: 0 8px 30px rgba(0,0,0,.35); background: rgba(22,26,21,.96); }
+nav a { position: relative; transition: color .2s ease-out; }
+nav a::after { content: ""; position: absolute; left: 0; right: 0; bottom: -6px; height: 2px; border-radius: 1px; background: var(--accent); transform: scaleX(0); transform-origin: left; transition: transform .25s ease-out; }
+nav a:hover::after, nav a.aktiv::after { transform: scaleX(1); }
+nav a.aktiv { color: var(--text); }
+nav a:hover { text-decoration: none; }
+.btn { transition: background-color .25s ease, color .25s ease, border-color .25s ease, transform .2s ease-out, box-shadow .2s ease-out; min-height: 44px; }
+.btn:hover { transform: translateY(-2px); box-shadow: 0 10px 24px rgba(0,0,0,.3); }
+.btn:active { transform: scale(.97); }
+/* Galerie: Bilder blenden weich ein, sobald sie geladen sind */
+.masonry figure { position: relative; }
+.masonry figure::before { content: ""; position: absolute; inset: 0; background: linear-gradient(100deg, var(--bg-2) 30%, #2a3027 50%, var(--bg-2) 70%); background-size: 220% 100%; animation: wv-schimmer 1.4s ease-in-out infinite; }
+.masonry figure.geladen::before { opacity: 0; animation: none; transition: opacity .3s ease-out; }
+.masonry img { position: relative; opacity: 0; transition: opacity .6s ease-out, transform 1s var(--ease); }
+.masonry figure.geladen img { opacity: 1; }
+@keyframes wv-schimmer { from { background-position: 120% 0; } to { background-position: -120% 0; } }
+/* Scroll-Hinweis im Hero */
+.scroll-hinweis { position: absolute; left: 50%; bottom: 18px; z-index: 2; width: 26px; height: 42px; margin-left: -13px; border: 1.5px solid rgba(241,236,225,.45); border-radius: 14px; }
+.scroll-hinweis::after { content: ""; position: absolute; left: 50%; top: 8px; width: 4px; height: 8px; margin-left: -2px; border-radius: 2px; background: var(--accent); animation: wv-scroll 1.8s ease-in-out infinite; }
+@keyframes wv-scroll { 0% { opacity: 0; transform: translateY(0); } 30% { opacity: 1; } 100% { opacity: 0; transform: translateY(14px); } }
+/* Leuchtkasten: blättern, wischen, Zähler */
+.wv-lightbox { animation: wv-rein .25s ease-out; touch-action: pan-y; }
+.wv-lightbox img { animation: wv-bild .35s var(--ease); user-select: none; -webkit-user-drag: none; }
+.wv-lightbox .wv-pfeil { top: 50%; transform: translateY(-50%); width: 48px; height: 48px; font-size: 28px; line-height: 1; }
+.wv-lightbox .wv-zurueck { left: 12px; right: auto; }
+.wv-lightbox .wv-vor { right: 12px; }
+.wv-lightbox button:hover { background: rgba(255,255,255,.28); }
+.wv-zahl { position: absolute; bottom: calc(16px + env(safe-area-inset-bottom)); left: 50%; transform: translateX(-50%); color: var(--muted); font-size: .85rem; letter-spacing: .12em; }
+@keyframes wv-rein { from { opacity: 0; } }
+@keyframes wv-bild { from { opacity: 0; transform: scale(.97); } }
+@media (max-width: 720px) { .scroll-hinweis { display: none; } nav { -webkit-mask-image: linear-gradient(90deg, #000 82%, transparent); mask-image: linear-gradient(90deg, #000 82%, transparent); padding-right: 32px; } nav a { padding: 10px 0; } }
+@media (prefers-reduced-motion: reduce) { .masonry img { opacity: 1; } .masonry figure::before { display: none; } .btn:hover { transform: none; } }
   /* Vollbild-Vorschau der Galerie */
 .wv-lightbox{position:fixed;inset:0;z-index:100;display:flex;align-items:center;justify-content:center;padding:20px;background:rgba(8,10,8,.9);cursor:zoom-out}
 .wv-lightbox img{max-width:100%;max-height:100%;object-fit:contain;border-radius:8px;box-shadow:0 20px 60px rgba(0,0,0,.6)}
 .wv-lightbox button{position:absolute;top:14px;right:14px;width:44px;height:44px;border:0;border-radius:50%;background:rgba(255,255,255,.15);color:#fff;font-size:22px;cursor:pointer}
 #galerie img{cursor:zoom-in}
-@media (prefers-reduced-motion: reduce){*,*::before,*::after{animation-duration:.01ms!important;transition-duration:.01ms!important;scroll-behavior:auto!important}}
+@media (prefers-reduced-motion: reduce){*,*::before,*::after{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important;scroll-behavior:auto!important}}
 </style>
 </head>
 <body>
@@ -234,11 +271,11 @@
 <main>
   <section class="hero flush" id="hero" aria-label="Start">
     <div class="hero-img" role="img" aria-label="Wechselnde Landschafts- und Outdoor-Fotos">
-      <div class="hero-slide on" style="background-image:url('bilder/foto-1.jpg')"></div>
-      <div class="hero-slide" style="background-image:url('bilder/galerie/dji-0007.jpg')"></div>
-      <div class="hero-slide" style="background-image:url('bilder/galerie/dji-0030.jpg')"></div>
-      <div class="hero-slide" style="background-image:url('bilder/galerie/img-0296.jpg')"></div>
-      <div class="hero-slide" style="background-image:url('bilder/galerie/img-0312.jpg')"></div>
+      <div class="hero-slide on" style="background-image:url('bilder/foto-1.webp')"></div>
+      <div class="hero-slide" data-bg="bilder/hero/dji-0007.webp"></div>
+      <div class="hero-slide" data-bg="bilder/hero/dji-0030.webp"></div>
+      <div class="hero-slide" data-bg="bilder/hero/img-0296.webp"></div>
+      <div class="hero-slide" data-bg="bilder/hero/img-0312.webp"></div>
     </div>
     <div class="wrap">
       <h1 class="intro">Wildner Visuals</h1>
@@ -248,6 +285,7 @@
         <a class="btn ghost" href="https://www.instagram.com/wildnernes/" target="_blank" rel="noopener">Instagram @wildnernes</a>
       </div>
     </div>
+    <a class="scroll-hinweis" href="#film" aria-label="Weiter nach unten"></a>
   </section>
 
   <section id="film" aria-labelledby="film-titel">
@@ -267,7 +305,7 @@
     <div class="wrap">
       <div class="feature reveal">
         <div class="feature-media">
-          <img src="bilder/foto-video.jpg" loading="lazy" decoding="async" alt="Luftaufnahme einer Insel mit Wellen und Felsen">
+          <picture><source srcset="bilder/foto-video.webp" type="image/webp"><img src="bilder/foto-video.jpg" loading="lazy" decoding="async" alt="Luftaufnahme einer Insel mit Wellen und Felsen"></picture>
         </div>
         <div>
           <h2>Foto &amp; Video</h2>
@@ -292,7 +330,7 @@
 
       <div class="feature reverse reveal" style="margin-top:72px;">
         <div class="feature-media">
-          <img src="bilder/unterwegs.jpg" loading="lazy" decoding="async" alt="Luftaufnahme eines dunklen Küstenabschnitts mit einem Boot">
+          <picture><source srcset="bilder/unterwegs.webp" type="image/webp"><img src="bilder/unterwegs.jpg" loading="lazy" decoding="async" alt="Luftaufnahme eines dunklen Küstenabschnitts mit einem Boot"></picture>
         </div>
         <div>
           <h3>Unterwegs</h3>
@@ -308,14 +346,14 @@
         <h2 id="galerie-titel">Ausgewählte Bilder</h2>
         <p class="lead">Eine Auswahl aus den vergangenen Jahren: Landschaft, Drohne, Menschen und Städte.</p>
       </div>
-      <div class="masonry reveal"><figure data-ar="1.5009"><img src="bilder/galerie/img-4523.jpg" alt="" loading="lazy" decoding="async"></figure><figure data-ar="1.5009"><img src="bilder/galerie/img-8326.jpg" alt="" loading="lazy" decoding="async"></figure><figure data-ar="0.6663"><img src="bilder/galerie/img-2030.jpg" alt="" loading="lazy" decoding="async"></figure><figure data-ar="0.6663"><img src="bilder/galerie/img-6674.jpg" alt="" loading="lazy" decoding="async"></figure><figure data-ar="0.6663"><img src="bilder/galerie/img-5050.jpg" alt="" loading="lazy" decoding="async"></figure><figure data-ar="0.6663"><img src="bilder/galerie/img-6944-kopie.jpg" alt="" loading="lazy" decoding="async"></figure><figure data-ar="0.5613"><img src="bilder/galerie/img-0131.jpg" alt="" loading="lazy" decoding="async"></figure><figure data-ar="0.6663"><img src="bilder/galerie/img-6687.jpg" alt="" loading="lazy" decoding="async"></figure><figure data-ar="0.6663"><img src="bilder/galerie/img-2961.jpg" alt="" loading="lazy" decoding="async"></figure><figure data-ar="0.6663"><img src="bilder/galerie/img-4187.jpg" alt="" loading="lazy" decoding="async"></figure><figure data-ar="1.5009"><img src="bilder/galerie/img-2134.jpg" alt="" loading="lazy" decoding="async"></figure><figure data-ar="1.5009"><img src="bilder/galerie/img-8040.jpg" alt="" loading="lazy" decoding="async"></figure><figure data-ar="1.7778"><img src="bilder/galerie/remotemediafile-6554441-0-2022-06-23-19-20-38.jpg" alt="" loading="lazy" decoding="async"></figure><figure data-ar="1.5009"><img src="bilder/galerie/ps5-3476.jpg" alt="" loading="lazy" decoding="async"></figure><figure data-ar="0.6663"><img src="bilder/galerie/img-4112.jpg" alt="" loading="lazy" decoding="async"></figure><figure data-ar="0.6663"><img src="bilder/galerie/img-4092.jpg" alt="" loading="lazy" decoding="async"></figure><figure data-ar="0.6663"><img src="bilder/galerie/img-0839.jpg" alt="" loading="lazy" decoding="async"></figure><figure data-ar="0.6663"><img src="bilder/galerie/img-0525.jpg" alt="" loading="lazy" decoding="async"></figure><figure data-ar="0.6663"><img src="bilder/galerie/img-7635-enhanced-nr.jpg" alt="" loading="lazy" decoding="async"></figure><figure data-ar="0.6663"><img src="bilder/galerie/img-1760.jpg" alt="" loading="lazy" decoding="async"></figure><figure data-ar="0.6663"><img src="bilder/galerie/img-4324.jpg" alt="" loading="lazy" decoding="async"></figure><figure data-ar="1.5109"><img src="bilder/galerie/l1030464.jpg" alt="" loading="lazy" decoding="async"></figure><figure data-ar="0.6663"><img src="bilder/galerie/img-8250.jpg" alt="" loading="lazy" decoding="async"></figure><figure data-ar="0.6663"><img src="bilder/galerie/img-6783.jpg" alt="" loading="lazy" decoding="async"></figure><figure data-ar="0.7500"><img src="bilder/galerie/dji-0096.jpg" alt="" loading="lazy" decoding="async"></figure><figure data-ar="0.6663"><img src="bilder/galerie/img-2895.jpg" alt="" loading="lazy" decoding="async"></figure><figure data-ar="0.6663"><img src="bilder/galerie/img-7777.jpg" alt="" loading="lazy" decoding="async"></figure><figure data-ar="0.6663"><img src="bilder/galerie/img-8790.jpg" alt="" loading="lazy" decoding="async"></figure><figure data-ar="0.6619"><img src="bilder/galerie/l1030475.jpg" alt="" loading="lazy" decoding="async"></figure><figure data-ar="0.6663"><img src="bilder/galerie/img-0826.jpg" alt="" loading="lazy" decoding="async"></figure><figure data-ar="1.3333"><img src="bilder/galerie/dji-0022.jpg" alt="" loading="lazy" decoding="async"></figure><figure data-ar="1.3333"><img src="bilder/galerie/dji-0025.jpg" alt="" loading="lazy" decoding="async"></figure><figure data-ar="1.5009"><img src="bilder/galerie/ps5-3450.jpg" alt="" loading="lazy" decoding="async"></figure><figure data-ar="1.5009"><img src="bilder/galerie/dsc05185.jpg" alt="" loading="lazy" decoding="async"></figure><figure data-ar="1.5009"><img src="bilder/galerie/img-0020.jpg" alt="" loading="lazy" decoding="async"></figure><figure data-ar="1.3333"><img src="bilder/galerie/dji-0007.jpg" alt="" loading="lazy" decoding="async"></figure><figure data-ar="1.5009"><img src="bilder/galerie/img-7660.jpg" alt="" loading="lazy" decoding="async"></figure><figure data-ar="1.5009"><img src="bilder/galerie/img-0296.jpg" alt="" loading="lazy" decoding="async"></figure><figure data-ar="1.5009"><img src="bilder/galerie/img-0312.jpg" alt="" loading="lazy" decoding="async"></figure><figure data-ar="1.7778"><img src="bilder/galerie/dji-0142.jpg" alt="" loading="lazy" decoding="async"></figure><figure data-ar="1.5009"><img src="bilder/galerie/img-9353.jpg" alt="" loading="lazy" decoding="async"></figure><figure data-ar="1.3333"><img src="bilder/galerie/dji-0928.jpg" alt="" loading="lazy" decoding="async"></figure><figure data-ar="0.6663"><img src="bilder/galerie/img-3120.jpg" alt="" loading="lazy" decoding="async"></figure><figure data-ar="0.6663"><img src="bilder/galerie/img-6724.jpg" alt="" loading="lazy" decoding="async"></figure><figure data-ar="0.6663"><img src="bilder/galerie/img-8910.jpg" alt="" loading="lazy" decoding="async"></figure><figure data-ar="0.6663"><img src="bilder/galerie/img-4176.jpg" alt="" loading="lazy" decoding="async"></figure><figure data-ar="0.6663"><img src="bilder/galerie/img-8926.jpg" alt="" loading="lazy" decoding="async"></figure><figure data-ar="0.6663"><img src="bilder/galerie/img-0030.jpg" alt="" loading="lazy" decoding="async"></figure><figure data-ar="0.6663"><img src="bilder/galerie/img-9993.jpg" alt="" loading="lazy" decoding="async"></figure><figure data-ar="0.6663"><img src="bilder/galerie/img-4764.jpg" alt="" loading="lazy" decoding="async"></figure><figure data-ar="0.6663"><img src="bilder/galerie/img-9963.jpg" alt="" loading="lazy" decoding="async"></figure><figure data-ar="0.6663"><img src="bilder/galerie/dsc03329.jpg" alt="" loading="lazy" decoding="async"></figure><figure data-ar="0.6663"><img src="bilder/galerie/img-7381-enhanced-nr.jpg" alt="" loading="lazy" decoding="async"></figure><figure data-ar="0.6663"><img src="bilder/galerie/img-9669.jpg" alt="" loading="lazy" decoding="async"></figure><figure data-ar="0.6663"><img src="bilder/galerie/img-0284.jpg" alt="" loading="lazy" decoding="async"></figure><figure data-ar="0.6663"><img src="bilder/galerie/img-4813.jpg" alt="" loading="lazy" decoding="async"></figure><figure data-ar="0.6663"><img src="bilder/galerie/ps5-3461.jpg" alt="" loading="lazy" decoding="async"></figure><figure data-ar="0.6663"><img src="bilder/galerie/img-7722-enhanced-nr.jpg" alt="" loading="lazy" decoding="async"></figure><figure data-ar="0.6663"><img src="bilder/galerie/img-4090.jpg" alt="" loading="lazy" decoding="async"></figure><figure data-ar="0.6663"><img src="bilder/galerie/img-4770.jpg" alt="" loading="lazy" decoding="async"></figure></div>
+      <div class="masonry reveal"><figure data-ar="1.5009"><img src="bilder/galerie/klein/img-4523.webp" data-gross="bilder/galerie/gross/img-4523.webp" alt="" loading="lazy" decoding="async"></figure><figure data-ar="1.5009"><img src="bilder/galerie/klein/img-8326.webp" data-gross="bilder/galerie/gross/img-8326.webp" alt="" loading="lazy" decoding="async"></figure><figure data-ar="0.6663"><img src="bilder/galerie/klein/img-2030.webp" data-gross="bilder/galerie/gross/img-2030.webp" alt="" loading="lazy" decoding="async"></figure><figure data-ar="0.6663"><img src="bilder/galerie/klein/img-6674.webp" data-gross="bilder/galerie/gross/img-6674.webp" alt="" loading="lazy" decoding="async"></figure><figure data-ar="0.6663"><img src="bilder/galerie/klein/img-5050.webp" data-gross="bilder/galerie/gross/img-5050.webp" alt="" loading="lazy" decoding="async"></figure><figure data-ar="0.6663"><img src="bilder/galerie/klein/img-6944-kopie.webp" data-gross="bilder/galerie/gross/img-6944-kopie.webp" alt="" loading="lazy" decoding="async"></figure><figure data-ar="0.5613"><img src="bilder/galerie/klein/img-0131.webp" data-gross="bilder/galerie/gross/img-0131.webp" alt="" loading="lazy" decoding="async"></figure><figure data-ar="0.6663"><img src="bilder/galerie/klein/img-6687.webp" data-gross="bilder/galerie/gross/img-6687.webp" alt="" loading="lazy" decoding="async"></figure><figure data-ar="0.6663"><img src="bilder/galerie/klein/img-2961.webp" data-gross="bilder/galerie/gross/img-2961.webp" alt="" loading="lazy" decoding="async"></figure><figure data-ar="0.6663"><img src="bilder/galerie/klein/img-4187.webp" data-gross="bilder/galerie/gross/img-4187.webp" alt="" loading="lazy" decoding="async"></figure><figure data-ar="1.5009"><img src="bilder/galerie/klein/img-2134.webp" data-gross="bilder/galerie/gross/img-2134.webp" alt="" loading="lazy" decoding="async"></figure><figure data-ar="1.5009"><img src="bilder/galerie/klein/img-8040.webp" data-gross="bilder/galerie/gross/img-8040.webp" alt="" loading="lazy" decoding="async"></figure><figure data-ar="1.7778"><img src="bilder/galerie/klein/remotemediafile-6554441-0-2022-06-23-19-20-38.webp" data-gross="bilder/galerie/gross/remotemediafile-6554441-0-2022-06-23-19-20-38.webp" alt="" loading="lazy" decoding="async"></figure><figure data-ar="1.5009"><img src="bilder/galerie/klein/ps5-3476.webp" data-gross="bilder/galerie/gross/ps5-3476.webp" alt="" loading="lazy" decoding="async"></figure><figure data-ar="0.6663"><img src="bilder/galerie/klein/img-4112.webp" data-gross="bilder/galerie/gross/img-4112.webp" alt="" loading="lazy" decoding="async"></figure><figure data-ar="0.6663"><img src="bilder/galerie/klein/img-4092.webp" data-gross="bilder/galerie/gross/img-4092.webp" alt="" loading="lazy" decoding="async"></figure><figure data-ar="0.6663"><img src="bilder/galerie/klein/img-0839.webp" data-gross="bilder/galerie/gross/img-0839.webp" alt="" loading="lazy" decoding="async"></figure><figure data-ar="0.6663"><img src="bilder/galerie/klein/img-0525.webp" data-gross="bilder/galerie/gross/img-0525.webp" alt="" loading="lazy" decoding="async"></figure><figure data-ar="0.6663"><img src="bilder/galerie/klein/img-7635-enhanced-nr.webp" data-gross="bilder/galerie/gross/img-7635-enhanced-nr.webp" alt="" loading="lazy" decoding="async"></figure><figure data-ar="0.6663"><img src="bilder/galerie/klein/img-1760.webp" data-gross="bilder/galerie/gross/img-1760.webp" alt="" loading="lazy" decoding="async"></figure><figure data-ar="0.6663"><img src="bilder/galerie/klein/img-4324.webp" data-gross="bilder/galerie/gross/img-4324.webp" alt="" loading="lazy" decoding="async"></figure><figure data-ar="1.5109"><img src="bilder/galerie/klein/l1030464.webp" data-gross="bilder/galerie/gross/l1030464.webp" alt="" loading="lazy" decoding="async"></figure><figure data-ar="0.6663"><img src="bilder/galerie/klein/img-8250.webp" data-gross="bilder/galerie/gross/img-8250.webp" alt="" loading="lazy" decoding="async"></figure><figure data-ar="0.6663"><img src="bilder/galerie/klein/img-6783.webp" data-gross="bilder/galerie/gross/img-6783.webp" alt="" loading="lazy" decoding="async"></figure><figure data-ar="0.7500"><img src="bilder/galerie/klein/dji-0096.webp" data-gross="bilder/galerie/gross/dji-0096.webp" alt="" loading="lazy" decoding="async"></figure><figure data-ar="0.6663"><img src="bilder/galerie/klein/img-2895.webp" data-gross="bilder/galerie/gross/img-2895.webp" alt="" loading="lazy" decoding="async"></figure><figure data-ar="0.6663"><img src="bilder/galerie/klein/img-7777.webp" data-gross="bilder/galerie/gross/img-7777.webp" alt="" loading="lazy" decoding="async"></figure><figure data-ar="0.6663"><img src="bilder/galerie/klein/img-8790.webp" data-gross="bilder/galerie/gross/img-8790.webp" alt="" loading="lazy" decoding="async"></figure><figure data-ar="0.6619"><img src="bilder/galerie/klein/l1030475.webp" data-gross="bilder/galerie/gross/l1030475.webp" alt="" loading="lazy" decoding="async"></figure><figure data-ar="0.6663"><img src="bilder/galerie/klein/img-0826.webp" data-gross="bilder/galerie/gross/img-0826.webp" alt="" loading="lazy" decoding="async"></figure><figure data-ar="1.3333"><img src="bilder/galerie/klein/dji-0022.webp" data-gross="bilder/galerie/gross/dji-0022.webp" alt="" loading="lazy" decoding="async"></figure><figure data-ar="1.3333"><img src="bilder/galerie/klein/dji-0025.webp" data-gross="bilder/galerie/gross/dji-0025.webp" alt="" loading="lazy" decoding="async"></figure><figure data-ar="1.5009"><img src="bilder/galerie/klein/ps5-3450.webp" data-gross="bilder/galerie/gross/ps5-3450.webp" alt="" loading="lazy" decoding="async"></figure><figure data-ar="1.5009"><img src="bilder/galerie/klein/dsc05185.webp" data-gross="bilder/galerie/gross/dsc05185.webp" alt="" loading="lazy" decoding="async"></figure><figure data-ar="1.5009"><img src="bilder/galerie/klein/img-0020.webp" data-gross="bilder/galerie/gross/img-0020.webp" alt="" loading="lazy" decoding="async"></figure><figure data-ar="1.3333"><img src="bilder/galerie/klein/dji-0007.webp" data-gross="bilder/galerie/gross/dji-0007.webp" alt="" loading="lazy" decoding="async"></figure><figure data-ar="1.5009"><img src="bilder/galerie/klein/img-7660.webp" data-gross="bilder/galerie/gross/img-7660.webp" alt="" loading="lazy" decoding="async"></figure><figure data-ar="1.5009"><img src="bilder/galerie/klein/img-0296.webp" data-gross="bilder/galerie/gross/img-0296.webp" alt="" loading="lazy" decoding="async"></figure><figure data-ar="1.5009"><img src="bilder/galerie/klein/img-0312.webp" data-gross="bilder/galerie/gross/img-0312.webp" alt="" loading="lazy" decoding="async"></figure><figure data-ar="1.7778"><img src="bilder/galerie/klein/dji-0142.webp" data-gross="bilder/galerie/gross/dji-0142.webp" alt="" loading="lazy" decoding="async"></figure><figure data-ar="1.5009"><img src="bilder/galerie/klein/img-9353.webp" data-gross="bilder/galerie/gross/img-9353.webp" alt="" loading="lazy" decoding="async"></figure><figure data-ar="1.3333"><img src="bilder/galerie/klein/dji-0928.webp" data-gross="bilder/galerie/gross/dji-0928.webp" alt="" loading="lazy" decoding="async"></figure><figure data-ar="0.6663"><img src="bilder/galerie/klein/img-3120.webp" data-gross="bilder/galerie/gross/img-3120.webp" alt="" loading="lazy" decoding="async"></figure><figure data-ar="0.6663"><img src="bilder/galerie/klein/img-6724.webp" data-gross="bilder/galerie/gross/img-6724.webp" alt="" loading="lazy" decoding="async"></figure><figure data-ar="0.6663"><img src="bilder/galerie/klein/img-8910.webp" data-gross="bilder/galerie/gross/img-8910.webp" alt="" loading="lazy" decoding="async"></figure><figure data-ar="0.6663"><img src="bilder/galerie/klein/img-4176.webp" data-gross="bilder/galerie/gross/img-4176.webp" alt="" loading="lazy" decoding="async"></figure><figure data-ar="0.6663"><img src="bilder/galerie/klein/img-8926.webp" data-gross="bilder/galerie/gross/img-8926.webp" alt="" loading="lazy" decoding="async"></figure><figure data-ar="0.6663"><img src="bilder/galerie/klein/img-0030.webp" data-gross="bilder/galerie/gross/img-0030.webp" alt="" loading="lazy" decoding="async"></figure><figure data-ar="0.6663"><img src="bilder/galerie/klein/img-9993.webp" data-gross="bilder/galerie/gross/img-9993.webp" alt="" loading="lazy" decoding="async"></figure><figure data-ar="0.6663"><img src="bilder/galerie/klein/img-4764.webp" data-gross="bilder/galerie/gross/img-4764.webp" alt="" loading="lazy" decoding="async"></figure><figure data-ar="0.6663"><img src="bilder/galerie/klein/img-9963.webp" data-gross="bilder/galerie/gross/img-9963.webp" alt="" loading="lazy" decoding="async"></figure><figure data-ar="0.6663"><img src="bilder/galerie/klein/dsc03329.webp" data-gross="bilder/galerie/gross/dsc03329.webp" alt="" loading="lazy" decoding="async"></figure><figure data-ar="0.6663"><img src="bilder/galerie/klein/img-7381-enhanced-nr.webp" data-gross="bilder/galerie/gross/img-7381-enhanced-nr.webp" alt="" loading="lazy" decoding="async"></figure><figure data-ar="0.6663"><img src="bilder/galerie/klein/img-9669.webp" data-gross="bilder/galerie/gross/img-9669.webp" alt="" loading="lazy" decoding="async"></figure><figure data-ar="0.6663"><img src="bilder/galerie/klein/img-0284.webp" data-gross="bilder/galerie/gross/img-0284.webp" alt="" loading="lazy" decoding="async"></figure><figure data-ar="0.6663"><img src="bilder/galerie/klein/img-4813.webp" data-gross="bilder/galerie/gross/img-4813.webp" alt="" loading="lazy" decoding="async"></figure><figure data-ar="0.6663"><img src="bilder/galerie/klein/ps5-3461.webp" data-gross="bilder/galerie/gross/ps5-3461.webp" alt="" loading="lazy" decoding="async"></figure><figure data-ar="0.6663"><img src="bilder/galerie/klein/img-7722-enhanced-nr.webp" data-gross="bilder/galerie/gross/img-7722-enhanced-nr.webp" alt="" loading="lazy" decoding="async"></figure><figure data-ar="0.6663"><img src="bilder/galerie/klein/img-4090.webp" data-gross="bilder/galerie/gross/img-4090.webp" alt="" loading="lazy" decoding="async"></figure><figure data-ar="0.6663"><img src="bilder/galerie/klein/img-4770.webp" data-gross="bilder/galerie/gross/img-4770.webp" alt="" loading="lazy" decoding="async"></figure></div>
     </div>
   </section>
 
   <section id="bearbeitung">
     <div class="wrap split">
       <div class="split-media reveal">
-        <img src="bilder/bearbeitung.jpg" loading="lazy" decoding="async" alt="Silhouette einer Person mit erhobenen Armen bei Sonnenuntergang am Meer">
+        <picture><source srcset="bilder/bearbeitung.webp" type="image/webp"><img src="bilder/bearbeitung.jpg" loading="lazy" decoding="async" alt="Silhouette einer Person mit erhobenen Armen bei Sonnenuntergang am Meer"></picture>
       </div>
       <div class="reveal">
         <h2>Fotobearbeitung &amp; Videoschnitt</h2>
@@ -358,7 +396,7 @@
   <section id="holz">
     <div class="wrap split">
       <div class="wood-media reveal">
-        <video src="bilder/holz-laser.mp4" poster="bilder/holz-laser.jpg" autoplay muted loop playsinline preload="metadata" aria-label="Holzanhänger mit Lasergravur, kurze Schleife"></video>
+        <video src="bilder/holz-laser.mp4" poster="bilder/holz-laser.webp" autoplay muted loop playsinline preload="metadata" aria-label="Holzanhänger mit Lasergravur, kurze Schleife"></video>
       </div>
       <div class="wood-text reveal">
         <h2>Holz &amp; <span class="wood">Laser</span></h2>
@@ -440,15 +478,43 @@
     var resizeTimer;
     window.addEventListener('resize', function () { clearTimeout(resizeTimer); resizeTimer = setTimeout(justifyGallery, 150); });
 
-    // Startseite: Fotos wechseln langsam
+    // Startseite: Fotos wechseln langsam; das nächste Bild lädt erst kurz vorher
     var slides = document.querySelectorAll('.hero-slide');
+    function laden(sl) {
+      var bg = sl && sl.getAttribute('data-bg');
+      if (bg) { sl.style.backgroundImage = "url('" + bg + "')"; sl.removeAttribute('data-bg'); }
+    }
     if (slides.length > 1 && !window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
       var cur = 0;
+      setTimeout(function () { laden(slides[1]); }, 2500);
       setInterval(function () {
         slides[cur].classList.remove('on');
         cur = (cur + 1) % slides.length;
+        laden(slides[cur]);
         slides[cur].classList.add('on');
+        setTimeout(function () { laden(slides[(cur + 1) % slides.length]); }, 2500);
       }, 6000);
+    }
+
+    // Galerie: jedes Bild blendet ein, sobald es geladen ist
+    document.querySelectorAll('.masonry img').forEach(function (img) {
+      var fertig = function () { img.parentNode.classList.add('geladen'); };
+      if (img.complete && img.naturalWidth) fertig();
+      else { img.addEventListener('load', fertig); img.addEventListener('error', fertig); }
+    });
+
+    // Kopf: Schatten beim Scrollen, aktiver Abschnitt in der Navigation
+    var kopf = document.querySelector('header.top');
+    window.addEventListener('scroll', function () { kopf.classList.toggle('schatten', window.scrollY > 10); }, { passive: true });
+    if ('IntersectionObserver' in window) {
+      var links = Array.prototype.slice.call(document.querySelectorAll('nav a'));
+      var nio = new IntersectionObserver(function (es) {
+        es.forEach(function (e) {
+          if (!e.isIntersecting) return;
+          links.forEach(function (a) { a.classList.toggle('aktiv', a.getAttribute('href') === '#' + e.target.id); });
+        });
+      }, { rootMargin: '-45% 0px -50% 0px' });
+      links.forEach(function (a) { var z = document.querySelector(a.getAttribute('href')); if (z) nio.observe(z); });
     }
 
     // Abschnitte blenden einmal beim Scrollen ein
@@ -464,28 +530,61 @@
     document.querySelectorAll('.reveal').forEach(function (el) { io.observe(el); });
   })();
 
-  // Galerie: Tippen öffnet ein Bild groß, Tippen oder Escape schließt es
+  // Galerie: Tippen öffnet ein Bild groß; Pfeile, Wischen oder Pfeiltasten blättern; Tippen daneben oder Escape schließt
   (function () {
-    document.querySelectorAll('#galerie img').forEach(function (img) {
+    var bilder = Array.prototype.slice.call(document.querySelectorAll('#galerie .masonry img'));
+    bilder.forEach(function (img) {
       img.addEventListener('click', function () {
+        var n = bilder.indexOf(img);
+        var vorher = document.activeElement;
         var box = document.createElement('div');
         box.className = 'wv-lightbox';
         box.setAttribute('role', 'dialog');
+        box.setAttribute('aria-modal', 'true');
         box.setAttribute('aria-label', 'Bildansicht');
         var big = document.createElement('img');
-        big.src = img.src;
-        big.alt = img.alt || 'Foto aus der Galerie';
-        var zu = document.createElement('button');
-        zu.type = 'button';
-        zu.setAttribute('aria-label', 'Schließen');
-        zu.textContent = '✕';
-        var esc = function (e) { if (e.key === 'Escape') schliesse(); };
-        var schliesse = function () { box.remove(); document.removeEventListener('keydown', esc); };
-        box.addEventListener('click', schliesse);
-        zu.addEventListener('click', function (e) { e.stopPropagation(); schliesse(); });
-        document.addEventListener('keydown', esc);
-        box.append(big, zu);
+        var zahl = document.createElement('div');
+        zahl.className = 'wv-zahl';
+        function knopf(text, label, klasse) {
+          var b = document.createElement('button');
+          b.type = 'button'; b.textContent = text; b.className = klasse || '';
+          b.setAttribute('aria-label', label);
+          return b;
+        }
+        var zu = knopf('✕', 'Schließen');
+        var zurueck = knopf('‹', 'Vorheriges Bild', 'wv-pfeil wv-zurueck');
+        var vor = knopf('›', 'Nächstes Bild', 'wv-pfeil wv-vor');
+        function zeige(i) {
+          n = (i + bilder.length) % bilder.length;
+          var b = bilder[n];
+          big.src = b.getAttribute('data-gross') || b.currentSrc || b.src;
+          big.alt = b.alt || 'Foto aus der Galerie';
+          big.style.animation = 'none'; void big.offsetWidth; big.style.animation = '';
+          zahl.textContent = (n + 1) + ' / ' + bilder.length;
+          var nb = bilder[(n + 1) % bilder.length];   // nächstes Bild vorladen
+          (new Image()).src = nb.getAttribute('data-gross') || nb.src;
+        }
+        var taste = function (e) {
+          if (e.key === 'Escape') schliesse();
+          else if (e.key === 'ArrowRight') zeige(n + 1);
+          else if (e.key === 'ArrowLeft') zeige(n - 1);
+        };
+        var schliesse = function () { box.remove(); document.removeEventListener('keydown', taste); if (vorher && vorher.focus) vorher.focus(); };
+        box.addEventListener('click', function (e) { if (e.target === box || e.target === big) schliesse(); });
+        zu.addEventListener('click', schliesse);
+        zurueck.addEventListener('click', function () { zeige(n - 1); });
+        vor.addEventListener('click', function () { zeige(n + 1); });
+        var x0 = null;
+        box.addEventListener('touchstart', function (e) { x0 = e.touches[0].clientX; }, { passive: true });
+        box.addEventListener('touchend', function (e) {
+          if (x0 === null) return;
+          var dx = e.changedTouches[0].clientX - x0; x0 = null;
+          if (Math.abs(dx) > 50) { e.preventDefault(); zeige(n + (dx < 0 ? 1 : -1)); }
+        });
+        document.addEventListener('keydown', taste);
+        box.append(big, zurueck, vor, zu, zahl);
         document.body.append(box);
+        zeige(n);
         zu.focus();
       });
     });
