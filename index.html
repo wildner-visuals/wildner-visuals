@@ -26,7 +26,8 @@
   <link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,500&family=Inter:wght@400;500&display=swap">
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,500&family=Inter:wght@400;500&display=swap" media="print" onload="this.media='all'">
+  <noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,500&family=Inter:wght@400;500&display=swap"></noscript>
   <title>Wildner Visuals</title>
   <link rel="preload" as="image" href="bilder/foto-1-handy.webp" type="image/webp" media="(max-width: 860px)" fetchpriority="high">
 <link rel="preload" as="image" href="bilder/foto-1.webp" type="image/webp" media="(min-width: 861px)" fetchpriority="high">
@@ -274,6 +275,34 @@ section h2::before { content: ""; display: block; width: 56px; height: 2px; marg
 #galerie img{cursor:zoom-in}
 @media (prefers-reduced-motion: reduce){*,*::before,*::after{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important;scroll-behavior:auto!important}}
     @media (max-width: 420px) { nav { gap: 12px; padding-right: 0; -webkit-mask-image: none; mask-image: none; } nav a { font-size: 0.84rem; } }
+
+/* ---- Durchgang 3 (15. Dezember 2026): Lesbarkeit, Bildwirkung, Abstände, Touch ---- */
+h1, h2, h3 { text-wrap: balance; }
+p, li { text-wrap: pretty; }
+.feature p, .services p, .apps p, .lead, .wood-text p, .split p { line-height: 1.7; }
+.hero p { text-shadow: 0 1px 14px rgba(0,0,0,.45); line-height: 1.55; }
+.hero h1 { text-shadow: 0 2px 28px rgba(0,0,0,.35); }
+.hero::after { background: linear-gradient(180deg, rgba(22,26,21,0.12) 0%, rgba(22,26,21,0.3) 38%, rgba(22,26,21,0.78) 78%, var(--bg) 100%); }
+.feature-media, .split-media img, .wood-media img, .wood-media video, .video-wrap, .masonry figure { border-radius: 10px; }
+.feature-media { box-shadow: 0 18px 50px rgba(0,0,0,.28); }
+nav a { display: inline-flex; align-items: center; min-height: 44px; }
+nav a::after { bottom: 6px; }
+.contact-links a { min-height: 56px; }
+footer a { display: inline-block; padding: 10px 0; }
+@media (hover: none) {
+  .btn:hover { transform: none; box-shadow: none; }
+  .feature-media:hover img { transform: scale(1.02); }
+  .masonry figure:hover img { transform: none; }
+}
+@media (max-width: 600px) {
+  .wrap { padding: 0 20px; }
+  section { padding: 60px 0; }
+  .hero .wrap { padding-bottom: 56px; }
+  .lead { font-size: 1.08rem; }
+  .feature h3 { font-size: 1.55rem; }
+  .masonry { margin-top: 32px; }
+  .actions .btn { flex: 1 1 100%; text-align: center; }
+}
 </style>
   <noscript><style>.reveal{opacity:1;transform:none}.masonry img{opacity:1}.reveal:not(.in) h2::before{width:auto}</style></noscript>
 </head>
