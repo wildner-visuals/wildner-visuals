@@ -43,21 +43,19 @@
       --serif: "Fraunces", Georgia, serif;
       --sans: "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
       --ease: cubic-bezier(.2, .7, .2, 1);
+      color-scheme: dark;
     }
     * { box-sizing: border-box; margin: 0; padding: 0; }
     html { scroll-behavior: smooth; scroll-padding-top: 84px; }
     body { font-family: var(--sans); background: var(--bg); color: var(--text); line-height: 1.6; -webkit-font-smoothing: antialiased; }
     /* Hintergrund: topografische Höhenlinien (Outdoor), langsam und nahtlos bewegt */
     body::before {
-      content: ""; position: fixed; inset: 0; z-index: -1; pointer-events: none;
-      background-image:
-        url('bilder/hoehenlinien.svg'),
-        radial-gradient(ellipse 70% 50% at 85% 0%, rgba(138,90,51,0.22), transparent 70%);
-      background-size: 900px 900px, 100% 100%;
-      background-repeat: repeat, no-repeat;
+      content: ""; position: fixed; inset: -900px 0 0 -900px; z-index: -1; pointer-events: none;
+      background: url('bilder/hoehenlinien.svg') 0 0 / 900px 900px;
+      opacity: .4;
       animation: hintergrund-drift 120s linear infinite;
     }
-    @keyframes hintergrund-drift { to { background-position: 900px 900px, 0 0; } }
+    @keyframes hintergrund-drift { to { transform: translate(900px, 900px); } }
     @media (max-width: 600px), (prefers-reduced-motion: reduce) { body::before { animation: none; } }
     img { display: block; max-width: 100%; }
     a { color: var(--accent); text-decoration: none; }
@@ -102,10 +100,10 @@
     .actions { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 30px; }
     .btn {
       display: inline-block; padding: 12px 22px; border-radius: 999px;
-      background: var(--accent); color: #161a15; font-weight: 500; text-decoration: none;
+      background: var(--text); color: #161a15; font-weight: 500; text-decoration: none;
       transition: background-color .25s ease, color .25s ease, border-color .25s ease;
     }
-    .btn:hover { text-decoration: none; background: #e8b658; }
+    .btn:hover { text-decoration: none; background: #fff; }
     .btn.ghost { background: transparent; color: var(--text); border: 1px solid rgba(241,236,225,0.35); }
     .btn.ghost:hover { border-color: var(--accent); color: var(--accent); background: transparent; }
 
@@ -176,8 +174,7 @@
     .video-cap a { color: var(--accent); }
 
     /* Galerie: alle ausgewählten Fotos als Mauerwerk */
-    .masonry { margin-top: 44px; }
-    .masonry .jrow { display: flex; }
+    .masonry { margin-top: 28px; display: flex; flex-wrap: wrap; gap: 10px; }
     .masonry figure { margin: 0; overflow: hidden; border-radius: 6px; background: var(--bg-2); flex: none; }
     .masonry img { width: 100%; height: 100%; object-fit: cover; display: block; transition: transform 1s var(--ease); }
     .masonry figure:hover img { transform: scale(1.03); }
@@ -249,16 +246,6 @@ nav a:hover { text-decoration: none; }
 .scroll-hinweis { position: absolute; left: 50%; bottom: 18px; z-index: 2; width: 26px; height: 42px; margin-left: -13px; border: 1.5px solid rgba(241,236,225,.45); border-radius: 14px; }
 .scroll-hinweis::after { content: ""; position: absolute; left: 50%; top: 8px; width: 4px; height: 8px; margin-left: -2px; border-radius: 2px; background: var(--accent); animation: wv-scroll 1.8s ease-in-out infinite; }
 @keyframes wv-scroll { 0% { opacity: 0; transform: translateY(0); } 30% { opacity: 1; } 100% { opacity: 0; transform: translateY(14px); } }
-/* Leuchtkasten: blättern, wischen, Zähler */
-.wv-lightbox { animation: wv-rein .25s ease-out; touch-action: pan-y; }
-.wv-lightbox img { animation: wv-bild .35s var(--ease); user-select: none; -webkit-user-drag: none; }
-.wv-lightbox .wv-pfeil { top: 50%; transform: translateY(-50%); width: 48px; height: 48px; font-size: 28px; line-height: 1; }
-.wv-lightbox .wv-zurueck { left: 12px; right: auto; }
-.wv-lightbox .wv-vor { right: 12px; }
-.wv-lightbox button:hover { background: rgba(255,255,255,.28); }
-.wv-zahl { position: absolute; bottom: calc(16px + env(safe-area-inset-bottom)); left: 50%; transform: translateX(-50%); color: var(--muted); font-size: .85rem; letter-spacing: .12em; }
-@keyframes wv-rein { from { opacity: 0; } }
-@keyframes wv-bild { from { opacity: 0; transform: scale(.97); } }
 @media (max-width: 720px) { .scroll-hinweis { display: none; } nav { -webkit-mask-image: linear-gradient(90deg, #000 82%, transparent); mask-image: linear-gradient(90deg, #000 82%, transparent); padding-right: 32px; } nav a { padding: 10px 0; } }
 @media (prefers-reduced-motion: reduce) { .masonry img { opacity: 1; } .masonry figure::before { display: none; } .btn:hover { transform: none; } }
 
@@ -268,12 +255,7 @@ nav a:hover { text-decoration: none; }
 section h2::before { content: ""; display: block; width: 56px; height: 2px; margin-bottom: 18px; border-radius: 1px; background: linear-gradient(90deg, var(--accent), rgba(217,164,65,0)); transition: width .9s var(--ease) .25s; }
 .reveal:not(.in) h2::before, h2.reveal:not(.in)::before { width: 0; }
 .video-wrap::before { content: ""; position: absolute; inset: 0; background: var(--bg-2) url('bilder/foto-video-800.webp') center/cover; opacity: .35; }
-  /* Vollbild-Vorschau der Galerie */
-.wv-lightbox{position:fixed;inset:0;z-index:100;display:flex;align-items:center;justify-content:center;padding:20px;background:rgba(8,10,8,.9);cursor:zoom-out}
-.wv-lightbox img{max-width:100%;max-height:100%;object-fit:contain;border-radius:8px;box-shadow:0 20px 60px rgba(0,0,0,.6)}
-.wv-lightbox button{position:absolute;top:14px;right:14px;width:44px;height:44px;border:0;border-radius:50%;background:rgba(255,255,255,.15);color:#fff;font-size:22px;cursor:pointer}
-#galerie img{cursor:zoom-in}
-@media (prefers-reduced-motion: reduce){*,*::before,*::after{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important;scroll-behavior:auto!important}}
+  @media (prefers-reduced-motion: reduce){*,*::before,*::after{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important;scroll-behavior:auto!important}}
     @media (max-width: 420px) { nav { gap: 12px; padding-right: 0; -webkit-mask-image: none; mask-image: none; } nav a { font-size: 0.84rem; } }
 
 /* ---- Durchgang 3 (15. Dezember 2026): Lesbarkeit, Bildwirkung, Abstände, Touch ---- */
@@ -303,21 +285,147 @@ footer a { display: inline-block; padding: 10px 0; }
   .masonry { margin-top: 32px; }
   .actions .btn { flex: 1 1 100%; text-align: center; }
 }
+
+/* ---- Durchgang 4 (17. Dezember 2026): Bilder zuerst, Filter, Großansicht, Anfrage ---- */
+.breit { max-width: 1640px; margin: 0 auto; padding: 0 clamp(12px, 2.4vw, 40px); }
+#galerie { background: #11140f; padding: 88px 0 96px; }
+.anfragen { display: inline-flex; align-items: center; min-height: 44px; padding: 0 18px; border: 1px solid rgba(241,236,225,.35); border-radius: 999px; color: var(--text); font-size: .93rem; transition: background-color .2s ease-out, color .2s ease-out; }
+.anfragen:hover, .anfragen.aktiv { background: var(--text); color: #161a15; text-decoration: none; }
+.logo { display: inline-flex; align-items: center; min-height: 44px; }
+header.top .wrap { padding-top: 8px; padding-bottom: 8px; }
+header.top nav { margin-left: auto; }
+.hero p.kanaele { display: flex; flex-wrap: wrap; gap: 0 24px; margin-top: 10px; font-size: .95rem; }
+.kanaele a { display: inline-flex; align-items: center; min-height: 44px; color: var(--text); text-decoration: underline; text-decoration-color: rgba(241,236,225,.4); text-underline-offset: 5px; }
+.kanaele a:hover { text-decoration-color: currentColor; }
+.weiter { display: inline-flex; align-items: center; min-height: 44px; margin-top: 18px; color: var(--text); text-decoration: underline; text-decoration-color: var(--accent); text-underline-offset: 6px; }
+
+.filter { display: flex; flex-wrap: wrap; gap: 0 26px; margin-top: 26px; }
+.filter[hidden] { display: none; }
+.filter button { position: relative; min-height: 48px; padding: 0; border: 0; background: none; color: var(--muted); font: inherit; cursor: pointer; transition: color .2s ease-out; }
+.filter button:hover, .filter button[aria-pressed="true"] { color: var(--text); }
+.filter button::after { content: ""; position: absolute; left: 0; right: 0; bottom: 8px; height: 2px; background: var(--accent); transform: scaleX(0); transform-origin: left; transition: transform .25s ease-out; }
+.filter button[aria-pressed="true"]::after { transform: scaleX(1); }
+.filter .zahl { font-size: .8rem; font-variant-numeric: tabular-nums; }
+.filter-stand { margin-top: 8px; min-height: 1.6em; color: var(--muted); font-size: .9rem; }
+
+.masonry figure, .masonry img { border-radius: 4px; }
+.masonry figure[hidden] { display: none; }
+.masonry button { position: relative; display: block; width: 100%; height: 100%; padding: 0; border: 0; background: none; color: inherit; font: inherit; cursor: zoom-in; }
+.masonry button:focus-visible { outline-offset: -4px; outline-width: 3px; }
+.masonry figure:focus-within { box-shadow: 0 0 0 2px var(--text); }
+.masonry figure:has(button:not(:focus-visible)) { box-shadow: none; }
+.masonry .film button { cursor: pointer; }
+.film button::after { content: ""; position: absolute; left: 14px; bottom: 14px; width: 40px; height: 40px; border-radius: 50%; background: rgba(17,20,15,.8) linear-gradient(var(--text), var(--text)) no-repeat; background-size: 0 0; }
+.film button::before { content: ""; position: absolute; z-index: 1; left: 29px; bottom: 26px; border: solid transparent; border-width: 8px 0 8px 13px; border-left-color: var(--text); }
+.masonry .titelkarte::before { display: none; }
+.titelkarte button { display: flex; flex-direction: column; justify-content: flex-start; padding: clamp(12px, 8%, 28px); text-align: left; background: #1f241d url('bilder/hoehenlinien.svg') 30% 40% / 700px; }
+.karte-titel { font-family: var(--serif); font-size: clamp(1.15rem, 2.2vw, 1.9rem); line-height: 1.1; }
+.karte-art { margin-top: 6px; color: var(--muted); font-size: .85rem; }
+
+/* Großansicht */
+body.gross-offen { overflow: hidden; }
+.gross { position: fixed; inset: 0; width: 100%; height: 100%; max-width: none; max-height: none; border: 0; padding: 0; background: #0b0d0a; color: var(--text); touch-action: pan-y pinch-zoom; }
+.gross[open] { display: grid; grid-template-rows: minmax(0, 1fr) auto; }
+.gross::backdrop { background: #0b0d0a; }
+.gross-buehne { display: grid; place-items: center; min-height: 0; padding: 12px 72px 0; cursor: zoom-out; }
+.gross-buehne > * { grid-area: 1 / 1; max-width: 100%; max-height: 100%; min-height: 0; }
+.gross-buehne img { object-fit: contain; user-select: none; -webkit-user-drag: none; animation: wv-bild .3s var(--ease); }
+.gross-buehne iframe { width: 100%; max-width: 1280px; aspect-ratio: 16 / 9; border: 0; }
+.gross button { position: absolute; z-index: 2; width: 48px; height: 48px; border: 0; border-radius: 50%; background: rgba(17,20,15,.72); color: var(--text); font: 400 26px/1 var(--sans); cursor: pointer; }
+.gross button:hover { background: #343b31; }
+.gross .zu { top: calc(10px + env(safe-area-inset-top)); right: 12px; font-size: 20px; }
+.gross .zurueck { left: 12px; top: 50%; margin-top: -24px; }
+.gross .vor { right: 12px; top: 50%; margin-top: -24px; }
+.gross-text { display: flex; justify-content: space-between; gap: 20px; padding: 14px 24px calc(16px + env(safe-area-inset-bottom)); color: #c9cfc4; font-size: .92rem; }
+.gross-text span:last-child { flex: none; font-variant-numeric: tabular-nums; }
+@keyframes wv-bild { from { opacity: 0; } }
+
+/* Anfrage */
+.contact { grid-template-columns: 1fr 1.25fr; grid-template-rows: auto 1fr; gap: 36px 72px; }
+.contact form { grid-column: 2; grid-row: 1 / span 2; }
+.contact form[hidden], #mailtext[hidden], .contact form [hidden] { display: none; }
+.contact .contact-links { grid-column: 1; }
+.contact-links a { font-size: 1.35rem; }
+.feld { margin-bottom: 20px; min-width: 0; }
+.zwei { display: grid; grid-template-columns: 1fr 1fr; gap: 0 20px; }
+.contact label { display: block; margin-bottom: 7px; font-weight: 500; }
+.frei { color: var(--muted); font-weight: 400; font-size: .88rem; }
+.contact input, .contact select, .contact textarea { width: 100%; min-height: 50px; padding: 12px 14px; border: 1px solid #737c6c; border-radius: 6px; background: #11140f; color: var(--text); font: inherit; font-size: 1rem; }
+.contact textarea { resize: vertical; line-height: 1.55; overflow-wrap: anywhere; }
+.contact ::placeholder { color: #98a092; opacity: 1; }
+.contact input:focus, .contact select:focus, .contact textarea:focus { outline: 2px solid var(--text); outline-offset: 1px; border-color: transparent; }
+.contact [aria-invalid="true"] { border-color: #f0937f; }
+.fehler { margin-top: 6px; color: #f5a796; font-size: .92rem; }
+.contact .actions { margin-top: 6px; }
+button.btn { border: 1px solid transparent; font: inherit; font-weight: 500; cursor: pointer; }
+.form-hinweis { margin-top: 16px; color: var(--muted); font-size: .92rem; }
+#mailtext { margin-top: 26px; padding-top: 22px; border-top: 1px solid var(--line); }
+#mail-meldung { font-weight: 500; }
+#mail-lang { margin-top: 8px; color: #f5a796; }
+#mailtext dl { display: grid; grid-template-columns: auto minmax(0, 1fr); gap: 4px 16px; margin: 14px 0 16px; }
+#mailtext dt { color: var(--muted); }
+#mailtext dd { overflow-wrap: anywhere; }
+.textknopf { min-height: 44px; padding: 0; border: 0; background: none; color: var(--text); font: inherit; text-decoration: underline; text-underline-offset: 5px; cursor: pointer; }
+
+/* Runde 2: Startbild reicht bis unter den Kopf, Galerie beginnt früher */
+html { scroll-padding-top: 60px; }
+#kontakt, #film, #foto-video, #bearbeitung, #apps, #holz { scroll-margin-top: -24px; }
+header.top { border-bottom-color: transparent; background: linear-gradient(180deg, rgba(17,20,15,.78), rgba(17,20,15,.62) 80%, rgba(17,20,15,0)) border-box no-repeat; backdrop-filter: none; -webkit-backdrop-filter: none; }
+header.top:not(.schatten) nav a { color: var(--text); }
+header.top.schatten { background: #11140f; box-shadow: none; border-bottom-color: var(--line); }
+.hero { margin-top: -62px; min-height: 100vh; min-height: 100svh; }
+.hero::after { background: linear-gradient(180deg, rgba(17,20,15,0) 12%, rgba(17,20,15,.55) 42%, rgba(17,20,15,.64) 72%, rgba(17,20,15,.82) 90%, #11140f 100%); }
+.hero .wrap { padding-top: 96px; }
+.hero p { color: var(--text); }
+#galerie { padding-top: 56px; }
+.contact-links a, .apps h3 a, .video-cap a { color: var(--text); }
+.video-cap a { text-decoration: underline; text-underline-offset: 4px; }
+.soon { color: var(--muted); }
+.feature-media, .split-media img, .wood-media img, .wood-media video, .video-wrap { border-radius: 4px; box-shadow: none; }
+@media (min-width: 861px) {
+  .galerie-kopf { display: grid; grid-template-columns: auto 1fr auto; align-items: end; column-gap: 40px; }
+  .galerie-kopf .filter { grid-column: 1 / 3; }
+  .galerie-kopf .lead { grid-column: 2 / 4; justify-self: end; margin: 0; text-align: right; }
+  .galerie-kopf .filter-stand { margin: 0; align-self: center; text-align: right; padding-top: 26px; }
+}
+
+@media (max-width: 860px) {
+  .contact { grid-template-columns: minmax(0, 1fr); grid-template-rows: none; gap: 32px; }
+  .contact form, .contact .contact-links { grid-column: 1; grid-row: auto; }
+}
+@media (max-width: 720px) {
+  header.top .wrap { gap: 0 16px; padding-top: 6px; padding-bottom: 0; }
+  header.top nav { order: 3; }
+  html { scroll-padding-top: 96px; }
+  .hero { margin-top: -98px; min-height: 92vh; min-height: 92svh; }
+  .logo { margin-right: auto; }
+  .gross-buehne { padding: 64px 0 0; }
+  .gross .zurueck, .gross .vor { top: auto; bottom: calc(64px + env(safe-area-inset-bottom)); }
+}
+@media (max-width: 600px) {
+  #galerie { padding: 40px 0 56px; }
+  .galerie-kopf { padding: 0 8px; }
+  .masonry { gap: 6px; margin-top: 18px; }
+  .filter { gap: 0 22px; margin-top: 18px; }
+  .zwei { grid-template-columns: minmax(0, 1fr); }
+}
+@media (max-height: 500px) { .gross-buehne { padding: 8px 72px 0; } .gross-text { padding-top: 8px; padding-bottom: 8px; } }
 </style>
-  <noscript><style>.reveal{opacity:1;transform:none}.masonry img{opacity:1}.reveal:not(.in) h2::before{width:auto}</style></noscript>
+  <noscript><style>.reveal{opacity:1;transform:none}.masonry img{opacity:1}.masonry figure{width:100%}.reveal:not(.in) h2::before{width:auto}</style></noscript>
 </head>
 <body>
 
 <header class="top">
   <div class="wrap">
-    <a class="logo" href="#top" id="top">Wildner Visuals</a>
+    <a class="logo" href="#top">Wildner Visuals</a>
     <nav aria-label="Abschnitte">
+      <a href="#galerie">Galerie</a>
       <a href="#foto-video">Foto &amp; Video</a>
       <a href="#bearbeitung">Bearbeitung</a>
       <a href="#apps">Apps</a>
       <a href="#holz">Holz</a>
-      <a href="#kontakt">Kontakt</a>
     </nav>
+    <a class="anfragen" href="#kontakt">Anfragen</a>
   </div>
 </header>
 
@@ -334,11 +442,96 @@ footer a { display: inline-block; padding: 10px 0; }
       <h1 class="intro">Wildner Visuals</h1>
       <p class="intro d1">Geschichten in Bildern und Bewegtbild erzählen. Dazu kleine Apps bauen und mit dem Lasergravierer Holz veredeln.</p>
       <div class="actions intro d2">
-        <a class="btn" href="https://www.youtube.com/channel/UCmPkaFmgpSmvKLMbgNI3Xng" target="_blank" rel="noopener">YouTube ansehen</a>
-        <a class="btn ghost" href="https://www.instagram.com/wildnernes/" target="_blank" rel="noopener">Instagram @wildnernes</a>
+        <a class="btn" href="#galerie">Bilder ansehen</a>
+        <a class="btn ghost" href="#kontakt">Projekt anfragen</a>
+      </div>
+      <p class="kanaele intro d2"><a href="https://www.youtube.com/channel/UCmPkaFmgpSmvKLMbgNI3Xng" target="_blank" rel="noopener">YouTube</a><a href="https://www.instagram.com/wildnernes/" target="_blank" rel="noopener">Instagram @wildnernes</a></p>
+    </div>
+    <a class="scroll-hinweis" href="#galerie" aria-label="Weiter zur Galerie"></a>
+  </section>
+
+  <section id="galerie" class="flush" aria-labelledby="galerie-titel">
+    <div class="breit">
+      <div class="galerie-kopf">
+        <h2 id="galerie-titel">Ausgewählte Bilder</h2>
+        <p class="lead">Landschaft, Drohne, Menschen und Städte aus den vergangenen Jahren.</p>
+        <div class="filter" role="group" aria-label="Galerie nach Kategorie filtern" hidden>
+          <button type="button" data-filter="alle" aria-pressed="true">Alle <span class="zahl"></span></button>
+          <button type="button" data-filter="natur" aria-pressed="false">Natur <span class="zahl"></span></button>
+          <button type="button" data-filter="menschen" aria-pressed="false">Menschen <span class="zahl"></span></button>
+          <button type="button" data-filter="stadt" aria-pressed="false">Stadt &amp; Architektur <span class="zahl"></span></button>
+          <button type="button" data-filter="unterwegs" aria-pressed="false">Unterwegs <span class="zahl"></span></button>
+          <button type="button" data-filter="oben" aria-pressed="false">Von oben <span class="zahl"></span></button>
+          <button type="button" data-filter="details" aria-pressed="false">Details <span class="zahl"></span></button>
+          <button type="button" data-filter="film" aria-pressed="false">Filme <span class="zahl"></span></button>
+        </div>
+        <p class="filter-stand" role="status"></p>
+      </div>
+      <div class="masonry">
+        <figure data-ar="1.5009" data-kat="unterwegs"><button type="button"><img src="bilder/galerie/klein/img-4523.webp" data-gross="bilder/galerie/gross/img-4523.webp" alt="Blaues Fahrrad auf dunklem Asphalt" loading="lazy" decoding="async"></button></figure>
+        <figure data-ar="1.5009" data-kat="natur"><button type="button"><img src="bilder/galerie/klein/img-8326.webp" data-gross="bilder/galerie/gross/img-8326.webp" alt="Berggipfel in Wolken über dunklem Wald" loading="lazy" decoding="async"></button></figure>
+        <figure data-ar="0.6663" data-kat="menschen"><button type="button"><img src="bilder/galerie/klein/img-2030.webp" data-gross="bilder/galerie/gross/img-2030.webp" alt="Mann in Kapuzenpullover bei Nacht, schwarz-weiß" loading="lazy" decoding="async"></button></figure>
+        <figure data-ar="0.6663" data-kat="stadt"><button type="button"><img src="bilder/galerie/klein/img-6674.webp" data-gross="bilder/galerie/gross/img-6674.webp" alt="Person mit grünem Rucksack überquert eine Busspur" loading="lazy" decoding="async"></button></figure>
+        <figure data-ar="0.6663" data-kat="stadt"><button type="button"><img src="bilder/galerie/klein/img-5050.webp" data-gross="bilder/galerie/gross/img-5050.webp" alt="Mehrere Brücken hintereinander über einem Fluss, schwarz-weiß" loading="lazy" decoding="async"></button></figure>
+        <figure data-ar="0.6663" data-kat="details"><button type="button"><img src="bilder/galerie/klein/img-6944-kopie.webp" data-gross="bilder/galerie/gross/img-6944-kopie.webp" alt="Grüne Figur mit großen Ohren hinter einer Glasscheibe" loading="lazy" decoding="async"></button></figure>
+        <figure data-ar="0.5613" data-kat="menschen"><button type="button"><img src="bilder/galerie/klein/img-0131.webp" data-gross="bilder/galerie/gross/img-0131.webp" alt="Mann zeichnet ein Haus an einer Bucht" loading="lazy" decoding="async"></button></figure>
+        <figure data-ar="0.6663" data-kat="details"><button type="button"><img src="bilder/galerie/klein/img-6687.webp" data-gross="bilder/galerie/gross/img-6687.webp" alt="Weißes Schiffsgeländer vor Wasser im Gegenlicht" loading="lazy" decoding="async"></button></figure>
+        <figure data-ar="0.6663" data-kat="unterwegs"><button type="button"><img src="bilder/galerie/klein/img-2961.webp" data-gross="bilder/galerie/gross/img-2961.webp" alt="Radfahrer auf dem Hinterrad in einer Gruppe auf der Straße" loading="lazy" decoding="async"></button></figure>
+        <figure data-ar="0.6663" data-kat="stadt"><button type="button"><img src="bilder/galerie/klein/img-4187.webp" data-gross="bilder/galerie/gross/img-4187.webp" alt="Alte Fassade bei Nacht mit rot leuchtenden Fenstern" loading="lazy" decoding="async"></button></figure>
+        <figure data-ar="1.5009" data-kat="stadt"><button type="button"><img src="bilder/galerie/klein/img-2134.webp" data-gross="bilder/galerie/gross/img-2134.webp" alt="Backsteinbrücke mit zwei Türmen und Lichtspur bei Nacht" loading="lazy" decoding="async"></button></figure>
+        <figure data-ar="1.5009" data-kat="details"><button type="button"><img src="bilder/galerie/klein/img-8040.webp" data-gross="bilder/galerie/gross/img-8040.webp" alt="Obststand mit Bananen, Mangos und Zitrusfrüchten" loading="lazy" decoding="async"></button></figure>
+        <figure data-ar="1.7778" data-kat="oben"><button type="button"><img src="bilder/galerie/klein/remotemediafile-6554441-0-2022-06-23-19-20-38.webp" data-gross="bilder/galerie/gross/remotemediafile-6554441-0-2022-06-23-19-20-38.webp" alt="Altes Boot mit Pflanzen im Wasser, von oben" loading="lazy" decoding="async"></button></figure>
+        <figure data-ar="1.5009" data-kat="stadt"><button type="button"><img src="bilder/galerie/klein/ps5-3476.webp" data-gross="bilder/galerie/gross/ps5-3476.webp" alt="Aussichtsturm aus Holz mit Blick ins Weite" loading="lazy" decoding="async"></button></figure>
+        <figure data-ar="0.6663" data-kat="natur"><button type="button"><img src="bilder/galerie/klein/img-4112.webp" data-gross="bilder/galerie/gross/img-4112.webp" alt="Sternenhimmel über einem See" loading="lazy" decoding="async"></button></figure>
+        <figure data-ar="0.6663" data-kat="unterwegs"><button type="button"><img src="bilder/galerie/klein/img-4092.webp" data-gross="bilder/galerie/gross/img-4092.webp" alt="Leerer Gang in einer Bahn" loading="lazy" decoding="async"></button></figure>
+        <figure data-ar="0.6663" data-kat="natur"><button type="button"><img src="bilder/galerie/klein/img-0839.webp" data-gross="bilder/galerie/gross/img-0839.webp" alt="Roter Weg mit Geländer in einem dichten Garten" loading="lazy" decoding="async"></button></figure>
+        <figure data-ar="0.6663" data-kat="unterwegs"><button type="button"><img src="bilder/galerie/klein/img-0525.webp" data-gross="bilder/galerie/gross/img-0525.webp" alt="Kurvige Straße mit Lichtspuren bei Nacht" loading="lazy" decoding="async"></button></figure>
+        <figure data-ar="0.6663" data-kat="menschen"><button type="button"><img src="bilder/galerie/klein/img-7635-enhanced-nr.webp" data-gross="bilder/galerie/gross/img-7635-enhanced-nr.webp" alt="Frau mit Reisetasche im Wald, Gesicht zur Sonne" loading="lazy" decoding="async"></button></figure>
+        <figure data-ar="0.6663" data-kat="menschen"><button type="button"><img src="bilder/galerie/klein/img-1760.webp" data-gross="bilder/galerie/gross/img-1760.webp" alt="Einzelne Person auf einem Sportplatz bei Nacht" loading="lazy" decoding="async"></button></figure>
+        <figure data-ar="0.6663" data-kat="unterwegs"><button type="button"><img src="bilder/galerie/klein/img-4324.webp" data-gross="bilder/galerie/gross/img-4324.webp" alt="Roter Sportwagen in Fahrt" loading="lazy" decoding="async"></button></figure>
+        <figure data-ar="1.5109" data-kat="stadt"><button type="button"><img src="bilder/galerie/klein/l1030464.webp" data-gross="bilder/galerie/gross/l1030464.webp" alt="Runde Holzhütte im verschneiten Garten" loading="lazy" decoding="async"></button></figure>
+        <figure data-ar="0.6663" data-kat="natur"><button type="button"><img src="bilder/galerie/klein/img-8250.webp" data-gross="bilder/galerie/gross/img-8250.webp" alt="Weißer Leuchtturm auf einer Insel unter Wolken" loading="lazy" decoding="async"></button></figure>
+        <figure data-ar="0.6663" data-kat="unterwegs"><button type="button"><img src="bilder/galerie/klein/img-6783.webp" data-gross="bilder/galerie/gross/img-6783.webp" alt="Polizeiwagen in schneller Fahrt" loading="lazy" decoding="async"></button></figure>
+        <figure data-ar="0.7500" data-kat="oben"><button type="button"><img src="bilder/galerie/klein/dji-0096.webp" data-gross="bilder/galerie/gross/dji-0096.webp" alt="Ovales Gebäude im Schnee an einem See, von oben" loading="lazy" decoding="async"></button></figure>
+        <figure data-ar="0.6663" data-kat="stadt"><button type="button"><img src="bilder/galerie/klein/img-2895.webp" data-gross="bilder/galerie/gross/img-2895.webp" alt="Hohe Fassade vor blauem Himmel mit Wolken" loading="lazy" decoding="async"></button></figure>
+        <figure data-ar="0.6663" data-kat="unterwegs"><button type="button"><img src="bilder/galerie/klein/img-7777.webp" data-gross="bilder/galerie/gross/img-7777.webp" alt="Rote Sitze auf einem Schiff vor dunklen Bergen" loading="lazy" decoding="async"></button></figure>
+        <figure data-ar="0.6663" data-kat="menschen"><button type="button"><img src="bilder/galerie/klein/img-8790.webp" data-gross="bilder/galerie/gross/img-8790.webp" alt="Frau am Meer mit geschlossenen Augen in der Sonne" loading="lazy" decoding="async"></button></figure>
+        <figure data-ar="0.6619" data-kat="stadt"><button type="button"><img src="bilder/galerie/klein/l1030475.webp" data-gross="bilder/galerie/gross/l1030475.webp" alt="Rundes Haus mit Balkonen im Winterlicht" loading="lazy" decoding="async"></button></figure>
+        <figure data-ar="0.6663" data-kat="menschen"><button type="button"><img src="bilder/galerie/klein/img-0826.webp" data-gross="bilder/galerie/gross/img-0826.webp" alt="Frau auf einem BMX-Rad vor einer Graffitiwand" loading="lazy" decoding="async"></button></figure>
+        <figure data-ar="1.3333" data-kat="oben"><button type="button"><img src="bilder/galerie/klein/dji-0022.webp" data-gross="bilder/galerie/gross/dji-0022.webp" alt="Zwei Menschen über den Wolken bei tiefer Sonne" loading="lazy" decoding="async"></button></figure>
+        <figure data-ar="1.3333" data-kat="oben"><button type="button"><img src="bilder/galerie/klein/dji-0025.webp" data-gross="bilder/galerie/gross/dji-0025.webp" alt="Steiler Bergkamm zwischen Wolken, von oben" loading="lazy" decoding="async"></button></figure>
+        <figure data-ar="1.5009" data-kat="menschen"><button type="button"><img src="bilder/galerie/klein/ps5-3450.webp" data-gross="bilder/galerie/gross/ps5-3450.webp" alt="Radfahrer mit Helm auf einem Rohr am Wasser" loading="lazy" decoding="async"></button></figure>
+        <figure data-ar="1.5009" data-kat="unterwegs"><button type="button"><img src="bilder/galerie/klein/dsc05185.webp" data-gross="bilder/galerie/gross/dsc05185.webp" alt="Radfahrer auf einem Weg durch den Wald" loading="lazy" decoding="async"></button></figure>
+        <figure data-ar="1.5009" data-kat="stadt"><button type="button"><img src="bilder/galerie/klein/img-0020.webp" data-gross="bilder/galerie/gross/img-0020.webp" alt="Steinbogen mit Blick auf das Meer" loading="lazy" decoding="async"></button></figure>
+        <figure data-ar="1.3333" data-kat="oben"><button type="button"><img src="bilder/galerie/klein/dji-0007.webp" data-gross="bilder/galerie/gross/dji-0007.webp" alt="Segelboot auf einem See bei Abendlicht" loading="lazy" decoding="async"></button></figure>
+        <figure data-ar="1.5009" data-kat="menschen"><button type="button"><img src="bilder/galerie/klein/img-7660.webp" data-gross="bilder/galerie/gross/img-7660.webp" alt="Frau mit erhobenem Arm auf einem grünen Hang" loading="lazy" decoding="async"></button></figure>
+        <figure data-ar="1.5009" data-kat="natur"><button type="button"><img src="bilder/galerie/klein/img-0296.webp" data-gross="bilder/galerie/gross/img-0296.webp" alt="Berge im Nebel, gerahmt von Blättern" loading="lazy" decoding="async"></button></figure>
+        <figure data-ar="1.5009" data-kat="menschen"><button type="button"><img src="bilder/galerie/klein/img-0312.webp" data-gross="bilder/galerie/gross/img-0312.webp" alt="Lächelnde Frau vor grünen Bergen" loading="lazy" decoding="async"></button></figure>
+        <figure data-ar="1.7778" data-kat="oben"><button type="button"><img src="bilder/galerie/klein/dji-0142.webp" data-gross="bilder/galerie/gross/dji-0142.webp" alt="Grüne Felder im Abendlicht, von oben" loading="lazy" decoding="async"></button></figure>
+        <figure data-ar="1.5009" data-kat="unterwegs"><button type="button"><img src="bilder/galerie/klein/img-9353.webp" data-gross="bilder/galerie/gross/img-9353.webp" alt="Fahrrad mit Taschen auf einer grünen Wiese" loading="lazy" decoding="async"></button></figure>
+        <figure data-ar="1.3333" data-kat="oben"><button type="button"><img src="bilder/galerie/klein/dji-0928.webp" data-gross="bilder/galerie/gross/dji-0928.webp" alt="Weite grüne Landschaft mit Berg und Wolken" loading="lazy" decoding="async"></button></figure>
+        <figure data-ar="0.6663" data-kat="menschen"><button type="button"><img src="bilder/galerie/klein/img-3120.webp" data-gross="bilder/galerie/gross/img-3120.webp" alt="Porträt einer Frau mit Schal, Nahaufnahme" loading="lazy" decoding="async"></button></figure>
+        <figure data-ar="0.6663" data-kat="unterwegs"><button type="button"><img src="bilder/galerie/klein/img-6724.webp" data-gross="bilder/galerie/gross/img-6724.webp" alt="Fähre im Hafen bei Abendlicht" loading="lazy" decoding="async"></button></figure>
+        <figure data-ar="0.6663" data-kat="menschen"><button type="button"><img src="bilder/galerie/klein/img-8910.webp" data-gross="bilder/galerie/gross/img-8910.webp" alt="Lächelnde Frau im Trikot mit Baseballschläger" loading="lazy" decoding="async"></button></figure>
+        <figure data-ar="0.6663" data-kat="details"><button type="button"><img src="bilder/galerie/klein/img-4176.webp" data-gross="bilder/galerie/gross/img-4176.webp" alt="Gläser hinter großen Lichtkreisen" loading="lazy" decoding="async"></button></figure>
+        <figure data-ar="0.6663" data-kat="menschen"><button type="button"><img src="bilder/galerie/klein/img-8926.webp" data-gross="bilder/galerie/gross/img-8926.webp" alt="Frau im Trikot mit ernstem Blick" loading="lazy" decoding="async"></button></figure>
+        <figure data-ar="0.6663" data-kat="details"><button type="button"><img src="bilder/galerie/klein/img-0030.webp" data-gross="bilder/galerie/gross/img-0030.webp" alt="Oranger Sessel im Schnee" loading="lazy" decoding="async"></button></figure>
+        <figure data-ar="0.6663" data-kat="stadt"><button type="button"><img src="bilder/galerie/klein/img-9993.webp" data-gross="bilder/galerie/gross/img-9993.webp" alt="Rundes Haus im Schnee mit Booten davor" loading="lazy" decoding="async"></button></figure>
+        <figure data-ar="0.6663" data-kat="stadt"><button type="button"><img src="bilder/galerie/klein/img-4764.webp" data-gross="bilder/galerie/gross/img-4764.webp" alt="Kleines Haus mit Strohdach und roter Tür" loading="lazy" decoding="async"></button></figure>
+        <figure data-ar="0.6663" data-kat="stadt"><button type="button"><img src="bilder/galerie/klein/img-9963.webp" data-gross="bilder/galerie/gross/img-9963.webp" alt="Balkon und Holzfassade mit verschneiten Zweigen" loading="lazy" decoding="async"></button></figure>
+        <figure data-ar="0.6663" data-kat="menschen"><button type="button"><img src="bilder/galerie/klein/dsc03329.webp" data-gross="bilder/galerie/gross/dsc03329.webp" alt="Frau springt am Wasser bei Sonnenuntergang" loading="lazy" decoding="async"></button></figure>
+        <figure data-ar="0.6663" data-kat="menschen"><button type="button"><img src="bilder/galerie/klein/img-7381-enhanced-nr.webp" data-gross="bilder/galerie/gross/img-7381-enhanced-nr.webp" alt="Frau blickt im Wald über die Schulter" loading="lazy" decoding="async"></button></figure>
+        <figure data-ar="0.6663" data-kat="menschen"><button type="button"><img src="bilder/galerie/klein/img-9669.webp" data-gross="bilder/galerie/gross/img-9669.webp" alt="Zwei Menschen halten sich auf einer Düne die Hände, als Schattenriss" loading="lazy" decoding="async"></button></figure>
+        <figure data-ar="0.6663" data-kat="natur"><button type="button"><img src="bilder/galerie/klein/img-0284.webp" data-gross="bilder/galerie/gross/img-0284.webp" alt="Bewaldeter Berghang hinter Blättern im Abendlicht" loading="lazy" decoding="async"></button></figure>
+        <figure data-ar="0.6663" data-kat="natur"><button type="button"><img src="bilder/galerie/klein/img-4813.webp" data-gross="bilder/galerie/gross/img-4813.webp" alt="Person auf einem Weg in weiter, sonniger Landschaft" loading="lazy" decoding="async"></button></figure>
+        <figure data-ar="0.6663" data-kat="unterwegs"><button type="button"><img src="bilder/galerie/klein/ps5-3461.webp" data-gross="bilder/galerie/gross/ps5-3461.webp" alt="Leere Straße zwischen Bäumen in der Dämmerung" loading="lazy" decoding="async"></button></figure>
+        <figure data-ar="0.6663" data-kat="menschen"><button type="button"><img src="bilder/galerie/klein/img-7722-enhanced-nr.webp" data-gross="bilder/galerie/gross/img-7722-enhanced-nr.webp" alt="Frau mit Reisetasche auf einer Straße im Wald" loading="lazy" decoding="async"></button></figure>
+        <figure data-ar="0.6663" data-kat="details"><button type="button"><img src="bilder/galerie/klein/img-4090.webp" data-gross="bilder/galerie/gross/img-4090.webp" alt="Helle Turnschuhe in Nahaufnahme" loading="lazy" decoding="async"></button></figure>
+        <figure data-ar="0.6663" data-kat="stadt"><button type="button"><img src="bilder/galerie/klein/img-4770.webp" data-gross="bilder/galerie/gross/img-4770.webp" alt="Steinernes Gebäude mit Treppe in rotem Licht" loading="lazy" decoding="async"></button></figure>
+        <figure data-ar="1.7778" data-kat="film" class="film titelkarte"><button type="button" data-youtube="PPUfjIUfLaw" data-text="Film „Warum ich filme“ (lädt von YouTube)"><span class="karte-titel">Warum ich filme</span><span class="karte-art">Film auf YouTube</span></button></figure>
+        <figure data-ar="0.8000" data-kat="film" class="film"><button type="button" data-video="bilder/holz-laser.mp4" data-text="Gravierter Holzanhänger, kurze Schleife"><img src="bilder/holz-laser-720.webp" alt="Video: gravierter Holzanhänger" loading="lazy" decoding="async"></button></figure>
       </div>
     </div>
-    <a class="scroll-hinweis" href="#film" aria-label="Weiter nach unten"></a>
   </section>
 
   <section id="film" aria-labelledby="film-titel">
@@ -363,6 +556,7 @@ footer a { display: inline-block; padding: 10px 0; }
         <div>
           <h2>Foto &amp; Video</h2>
           <p class="lead">Outdoor, Abenteuer, Natur und Alltag. Bilder und Filme, die nach dem Gefühl hängen bleiben.</p>
+          <a class="weiter" href="#kontakt" data-art="Fotografie">Foto oder Film anfragen</a>
         </div>
       </div>
 
@@ -393,16 +587,6 @@ footer a { display: inline-block; padding: 10px 0; }
     </div>
   </section>
 
-  <section id="galerie" aria-labelledby="galerie-titel">
-    <div class="wrap">
-      <div class="reveal">
-        <h2 id="galerie-titel">Ausgewählte Bilder</h2>
-        <p class="lead">Eine Auswahl aus den vergangenen Jahren: Landschaft, Drohne, Menschen und Städte.</p>
-      </div>
-      <div class="masonry reveal"><figure data-ar="1.5009"><img src="bilder/galerie/klein/img-4523.webp" data-gross="bilder/galerie/gross/img-4523.webp" alt="Galeriefoto 1" loading="lazy" decoding="async"></figure><figure data-ar="1.5009"><img src="bilder/galerie/klein/img-8326.webp" data-gross="bilder/galerie/gross/img-8326.webp" alt="Galeriefoto 2" loading="lazy" decoding="async"></figure><figure data-ar="0.6663"><img src="bilder/galerie/klein/img-2030.webp" data-gross="bilder/galerie/gross/img-2030.webp" alt="Galeriefoto 3" loading="lazy" decoding="async"></figure><figure data-ar="0.6663"><img src="bilder/galerie/klein/img-6674.webp" data-gross="bilder/galerie/gross/img-6674.webp" alt="Galeriefoto 4" loading="lazy" decoding="async"></figure><figure data-ar="0.6663"><img src="bilder/galerie/klein/img-5050.webp" data-gross="bilder/galerie/gross/img-5050.webp" alt="Galeriefoto 5" loading="lazy" decoding="async"></figure><figure data-ar="0.6663"><img src="bilder/galerie/klein/img-6944-kopie.webp" data-gross="bilder/galerie/gross/img-6944-kopie.webp" alt="Galeriefoto 6" loading="lazy" decoding="async"></figure><figure data-ar="0.5613"><img src="bilder/galerie/klein/img-0131.webp" data-gross="bilder/galerie/gross/img-0131.webp" alt="Galeriefoto 7" loading="lazy" decoding="async"></figure><figure data-ar="0.6663"><img src="bilder/galerie/klein/img-6687.webp" data-gross="bilder/galerie/gross/img-6687.webp" alt="Galeriefoto 8" loading="lazy" decoding="async"></figure><figure data-ar="0.6663"><img src="bilder/galerie/klein/img-2961.webp" data-gross="bilder/galerie/gross/img-2961.webp" alt="Galeriefoto 9" loading="lazy" decoding="async"></figure><figure data-ar="0.6663"><img src="bilder/galerie/klein/img-4187.webp" data-gross="bilder/galerie/gross/img-4187.webp" alt="Galeriefoto 10" loading="lazy" decoding="async"></figure><figure data-ar="1.5009"><img src="bilder/galerie/klein/img-2134.webp" data-gross="bilder/galerie/gross/img-2134.webp" alt="Galeriefoto 11" loading="lazy" decoding="async"></figure><figure data-ar="1.5009"><img src="bilder/galerie/klein/img-8040.webp" data-gross="bilder/galerie/gross/img-8040.webp" alt="Galeriefoto 12" loading="lazy" decoding="async"></figure><figure data-ar="1.7778"><img src="bilder/galerie/klein/remotemediafile-6554441-0-2022-06-23-19-20-38.webp" data-gross="bilder/galerie/gross/remotemediafile-6554441-0-2022-06-23-19-20-38.webp" alt="Galeriefoto 13" loading="lazy" decoding="async"></figure><figure data-ar="1.5009"><img src="bilder/galerie/klein/ps5-3476.webp" data-gross="bilder/galerie/gross/ps5-3476.webp" alt="Galeriefoto 14" loading="lazy" decoding="async"></figure><figure data-ar="0.6663"><img src="bilder/galerie/klein/img-4112.webp" data-gross="bilder/galerie/gross/img-4112.webp" alt="Galeriefoto 15" loading="lazy" decoding="async"></figure><figure data-ar="0.6663"><img src="bilder/galerie/klein/img-4092.webp" data-gross="bilder/galerie/gross/img-4092.webp" alt="Galeriefoto 16" loading="lazy" decoding="async"></figure><figure data-ar="0.6663"><img src="bilder/galerie/klein/img-0839.webp" data-gross="bilder/galerie/gross/img-0839.webp" alt="Galeriefoto 17" loading="lazy" decoding="async"></figure><figure data-ar="0.6663"><img src="bilder/galerie/klein/img-0525.webp" data-gross="bilder/galerie/gross/img-0525.webp" alt="Galeriefoto 18" loading="lazy" decoding="async"></figure><figure data-ar="0.6663"><img src="bilder/galerie/klein/img-7635-enhanced-nr.webp" data-gross="bilder/galerie/gross/img-7635-enhanced-nr.webp" alt="Galeriefoto 19" loading="lazy" decoding="async"></figure><figure data-ar="0.6663"><img src="bilder/galerie/klein/img-1760.webp" data-gross="bilder/galerie/gross/img-1760.webp" alt="Galeriefoto 20" loading="lazy" decoding="async"></figure><figure data-ar="0.6663"><img src="bilder/galerie/klein/img-4324.webp" data-gross="bilder/galerie/gross/img-4324.webp" alt="Galeriefoto 21" loading="lazy" decoding="async"></figure><figure data-ar="1.5109"><img src="bilder/galerie/klein/l1030464.webp" data-gross="bilder/galerie/gross/l1030464.webp" alt="Galeriefoto 22" loading="lazy" decoding="async"></figure><figure data-ar="0.6663"><img src="bilder/galerie/klein/img-8250.webp" data-gross="bilder/galerie/gross/img-8250.webp" alt="Galeriefoto 23" loading="lazy" decoding="async"></figure><figure data-ar="0.6663"><img src="bilder/galerie/klein/img-6783.webp" data-gross="bilder/galerie/gross/img-6783.webp" alt="Galeriefoto 24" loading="lazy" decoding="async"></figure><figure data-ar="0.7500"><img src="bilder/galerie/klein/dji-0096.webp" data-gross="bilder/galerie/gross/dji-0096.webp" alt="Galeriefoto 25" loading="lazy" decoding="async"></figure><figure data-ar="0.6663"><img src="bilder/galerie/klein/img-2895.webp" data-gross="bilder/galerie/gross/img-2895.webp" alt="Galeriefoto 26" loading="lazy" decoding="async"></figure><figure data-ar="0.6663"><img src="bilder/galerie/klein/img-7777.webp" data-gross="bilder/galerie/gross/img-7777.webp" alt="Galeriefoto 27" loading="lazy" decoding="async"></figure><figure data-ar="0.6663"><img src="bilder/galerie/klein/img-8790.webp" data-gross="bilder/galerie/gross/img-8790.webp" alt="Galeriefoto 28" loading="lazy" decoding="async"></figure><figure data-ar="0.6619"><img src="bilder/galerie/klein/l1030475.webp" data-gross="bilder/galerie/gross/l1030475.webp" alt="Galeriefoto 29" loading="lazy" decoding="async"></figure><figure data-ar="0.6663"><img src="bilder/galerie/klein/img-0826.webp" data-gross="bilder/galerie/gross/img-0826.webp" alt="Galeriefoto 30" loading="lazy" decoding="async"></figure><figure data-ar="1.3333"><img src="bilder/galerie/klein/dji-0022.webp" data-gross="bilder/galerie/gross/dji-0022.webp" alt="Galeriefoto 31" loading="lazy" decoding="async"></figure><figure data-ar="1.3333"><img src="bilder/galerie/klein/dji-0025.webp" data-gross="bilder/galerie/gross/dji-0025.webp" alt="Galeriefoto 32" loading="lazy" decoding="async"></figure><figure data-ar="1.5009"><img src="bilder/galerie/klein/ps5-3450.webp" data-gross="bilder/galerie/gross/ps5-3450.webp" alt="Galeriefoto 33" loading="lazy" decoding="async"></figure><figure data-ar="1.5009"><img src="bilder/galerie/klein/dsc05185.webp" data-gross="bilder/galerie/gross/dsc05185.webp" alt="Galeriefoto 34" loading="lazy" decoding="async"></figure><figure data-ar="1.5009"><img src="bilder/galerie/klein/img-0020.webp" data-gross="bilder/galerie/gross/img-0020.webp" alt="Galeriefoto 35" loading="lazy" decoding="async"></figure><figure data-ar="1.3333"><img src="bilder/galerie/klein/dji-0007.webp" data-gross="bilder/galerie/gross/dji-0007.webp" alt="Galeriefoto 36" loading="lazy" decoding="async"></figure><figure data-ar="1.5009"><img src="bilder/galerie/klein/img-7660.webp" data-gross="bilder/galerie/gross/img-7660.webp" alt="Galeriefoto 37" loading="lazy" decoding="async"></figure><figure data-ar="1.5009"><img src="bilder/galerie/klein/img-0296.webp" data-gross="bilder/galerie/gross/img-0296.webp" alt="Galeriefoto 38" loading="lazy" decoding="async"></figure><figure data-ar="1.5009"><img src="bilder/galerie/klein/img-0312.webp" data-gross="bilder/galerie/gross/img-0312.webp" alt="Galeriefoto 39" loading="lazy" decoding="async"></figure><figure data-ar="1.7778"><img src="bilder/galerie/klein/dji-0142.webp" data-gross="bilder/galerie/gross/dji-0142.webp" alt="Galeriefoto 40" loading="lazy" decoding="async"></figure><figure data-ar="1.5009"><img src="bilder/galerie/klein/img-9353.webp" data-gross="bilder/galerie/gross/img-9353.webp" alt="Galeriefoto 41" loading="lazy" decoding="async"></figure><figure data-ar="1.3333"><img src="bilder/galerie/klein/dji-0928.webp" data-gross="bilder/galerie/gross/dji-0928.webp" alt="Galeriefoto 42" loading="lazy" decoding="async"></figure><figure data-ar="0.6663"><img src="bilder/galerie/klein/img-3120.webp" data-gross="bilder/galerie/gross/img-3120.webp" alt="Galeriefoto 43" loading="lazy" decoding="async"></figure><figure data-ar="0.6663"><img src="bilder/galerie/klein/img-6724.webp" data-gross="bilder/galerie/gross/img-6724.webp" alt="Galeriefoto 44" loading="lazy" decoding="async"></figure><figure data-ar="0.6663"><img src="bilder/galerie/klein/img-8910.webp" data-gross="bilder/galerie/gross/img-8910.webp" alt="Galeriefoto 45" loading="lazy" decoding="async"></figure><figure data-ar="0.6663"><img src="bilder/galerie/klein/img-4176.webp" data-gross="bilder/galerie/gross/img-4176.webp" alt="Galeriefoto 46" loading="lazy" decoding="async"></figure><figure data-ar="0.6663"><img src="bilder/galerie/klein/img-8926.webp" data-gross="bilder/galerie/gross/img-8926.webp" alt="Galeriefoto 47" loading="lazy" decoding="async"></figure><figure data-ar="0.6663"><img src="bilder/galerie/klein/img-0030.webp" data-gross="bilder/galerie/gross/img-0030.webp" alt="Galeriefoto 48" loading="lazy" decoding="async"></figure><figure data-ar="0.6663"><img src="bilder/galerie/klein/img-9993.webp" data-gross="bilder/galerie/gross/img-9993.webp" alt="Galeriefoto 49" loading="lazy" decoding="async"></figure><figure data-ar="0.6663"><img src="bilder/galerie/klein/img-4764.webp" data-gross="bilder/galerie/gross/img-4764.webp" alt="Galeriefoto 50" loading="lazy" decoding="async"></figure><figure data-ar="0.6663"><img src="bilder/galerie/klein/img-9963.webp" data-gross="bilder/galerie/gross/img-9963.webp" alt="Galeriefoto 51" loading="lazy" decoding="async"></figure><figure data-ar="0.6663"><img src="bilder/galerie/klein/dsc03329.webp" data-gross="bilder/galerie/gross/dsc03329.webp" alt="Galeriefoto 52" loading="lazy" decoding="async"></figure><figure data-ar="0.6663"><img src="bilder/galerie/klein/img-7381-enhanced-nr.webp" data-gross="bilder/galerie/gross/img-7381-enhanced-nr.webp" alt="Galeriefoto 53" loading="lazy" decoding="async"></figure><figure data-ar="0.6663"><img src="bilder/galerie/klein/img-9669.webp" data-gross="bilder/galerie/gross/img-9669.webp" alt="Galeriefoto 54" loading="lazy" decoding="async"></figure><figure data-ar="0.6663"><img src="bilder/galerie/klein/img-0284.webp" data-gross="bilder/galerie/gross/img-0284.webp" alt="Galeriefoto 55" loading="lazy" decoding="async"></figure><figure data-ar="0.6663"><img src="bilder/galerie/klein/img-4813.webp" data-gross="bilder/galerie/gross/img-4813.webp" alt="Galeriefoto 56" loading="lazy" decoding="async"></figure><figure data-ar="0.6663"><img src="bilder/galerie/klein/ps5-3461.webp" data-gross="bilder/galerie/gross/ps5-3461.webp" alt="Galeriefoto 57" loading="lazy" decoding="async"></figure><figure data-ar="0.6663"><img src="bilder/galerie/klein/img-7722-enhanced-nr.webp" data-gross="bilder/galerie/gross/img-7722-enhanced-nr.webp" alt="Galeriefoto 58" loading="lazy" decoding="async"></figure><figure data-ar="0.6663"><img src="bilder/galerie/klein/img-4090.webp" data-gross="bilder/galerie/gross/img-4090.webp" alt="Galeriefoto 59" loading="lazy" decoding="async"></figure><figure data-ar="0.6663"><img src="bilder/galerie/klein/img-4770.webp" data-gross="bilder/galerie/gross/img-4770.webp" alt="Galeriefoto 60" loading="lazy" decoding="async"></figure></div>
-    </div>
-  </section>
-
   <section id="bearbeitung">
     <div class="wrap split">
       <div class="split-media reveal">
@@ -416,6 +600,7 @@ footer a { display: inline-block; padding: 10px 0; }
           <li>Videoschnitt für YouTube, Reels und Shorts</li>
           <li>Untertitel, Musik und Tempo</li>
         </ul>
+        <a class="weiter" href="#kontakt" data-art="Fotobearbeitung">Bearbeitung anfragen</a>
       </div>
     </div>
   </section>
@@ -459,6 +644,7 @@ footer a { display: inline-block; padding: 10px 0; }
           <li>Porträts und Motive nach Wunsch</li>
           <li>Holzspielzeug und kleine Geschenke</li>
         </ul>
+        <a class="weiter" href="#kontakt" data-art="Holz &amp; Lasergravur">Gravur anfragen</a>
         <p class="shop">Shop auf Etsy, bald.</p>
       </div>
     </div>
@@ -466,16 +652,55 @@ footer a { display: inline-block; padding: 10px 0; }
 
   <section id="kontakt">
     <div class="wrap contact">
-      <div class="reveal">
+      <div class="kontakt-kopf reveal">
         <h2>Kontakt</h2>
-        <p class="lead">Fragen, Aufträge oder einfach Hallo.</p>
+        <p class="lead">Erzähl kurz, was du vorhast. Daraus entsteht eine fertige Mail, die du vor dem Absenden noch ändern kannst.</p>
       </div>
+      <form id="anfrage" class="reveal" novalidate hidden>
+        <div class="feld">
+          <label for="f-name">Name</label>
+          <input id="f-name" name="name" type="text" maxlength="80" autocomplete="name" required aria-describedby="f-name-fehler">
+          <p class="fehler" id="f-name-fehler" hidden></p>
+        </div>
+        <div class="feld">
+          <label for="f-art">Art des Auftrags</label>
+          <select id="f-art" name="art" required aria-describedby="f-art-fehler"><option value="">Bitte wählen</option><option>Fotografie</option><option>Videografie</option><option>Event</option><option>Fotobearbeitung</option><option>Videoschnitt</option><option>Holz &amp; Lasergravur</option><option>Etwas anderes</option></select>
+          <p class="fehler" id="f-art-fehler" hidden></p>
+        </div>
+        <div class="zwei">
+        <div class="feld">
+          <label for="f-termin">Wunschtermin <span class="frei">freiwillig</span></label>
+          <input id="f-termin" name="termin" type="text" maxlength="80" placeholder="z. B. 14. März oder flexibel" autocomplete="off">
+        </div>
+        <div class="feld">
+          <label for="f-ort">Ort <span class="frei">freiwillig</span></label>
+          <input id="f-ort" name="ort" type="text" maxlength="120" placeholder="z. B. Berlin" autocomplete="off">
+        </div>
+        </div>
+        <div class="feld">
+          <label for="f-text">Nachricht</label>
+          <textarea id="f-text" name="nachricht" rows="6" maxlength="3000" required aria-describedby="f-text-fehler"></textarea>
+          <p class="fehler" id="f-text-fehler" hidden></p>
+        </div>
+        <div class="actions">
+          <button class="btn" type="submit">Mail öffnen</button>
+          <button class="btn ghost" type="button" id="kopieren">Text kopieren</button>
+        </div>
+        <p class="form-hinweis">Das Formular sendet nichts an einen Server und speichert nichts dauerhaft: Erst du verschickst die Mail selbst.</p>
+        <div id="mailtext" hidden>
+          <p id="mail-meldung" role="status"></p>
+          <p id="mail-lang" hidden>Dein Text ist lang, manche Mailprogramme kürzen ihn. Vergleiche die Mail mit dem Text hier oder kopiere ihn.</p>
+          <dl><dt>An</dt><dd id="mail-an"></dd><dt>Betreff</dt><dd id="mail-betreff"></dd></dl>
+          <label for="mail-vorschau">Text der Mail</label>
+          <textarea id="mail-vorschau" rows="9" readonly></textarea>
+          <button class="textknopf" type="button" id="adresse-kopieren">Mailadresse kopieren</button>
+        </div>
+      </form>
       <div class="contact-links reveal">
-        <a href="mailto:wildnervisuals@gmail.com?subject=Anfrage%20%C3%BCber%20Wildner%20Visuals&body=Hallo%20Julius%2C%0A%0Aich%20habe%20eine%20Anfrage%3A%0A%0AWas%20ist%20das%20Vorhaben%3F%0AWann%20soll%20es%20stattfinden%3F%0AWo%20soll%20es%20stattfinden%3F%0A%0AViele%20Gr%C3%BC%C3%9Fe">
-          Anfrage per Mail
-          <small>Dein Mailprogramm öffnet sich mit einer Vorlage</small>
+        <a id="mail-direkt" href="mailto:wildnervisuals@gmail.com">
+          Direkt per Mail
+          <small>wildnervisuals@gmail.com</small>
         </a>
-
         <a href="https://www.instagram.com/wildnernes/" target="_blank" rel="noopener">
           @wildnernes
           <small>Instagram, am schnellsten per Nachricht</small>
@@ -498,39 +723,6 @@ footer a { display: inline-block; padding: 10px 0; }
 
 <script>
   (function () {
-    // Galerie: Zeilen füllen die volle Breite, Seitenverhältnisse bleiben erhalten
-    var masonry = document.querySelector('.masonry');
-    var masonryFigs = Array.prototype.slice.call(masonry.children);
-    function justifyGallery() {
-      var W = masonry.clientWidth, gap = 14;
-      var target = W < 600 ? 170 : 250;
-      var rows = [], cur = [], sum = 0;
-      masonryFigs.forEach(function (f) {
-        var r = parseFloat(f.getAttribute('data-ar'));
-        cur.push(f); sum += r;
-        if (sum * target + (cur.length - 1) * gap >= W) { rows.push(cur); cur = []; sum = 0; }
-      });
-      if (cur.length) rows.push(cur);
-      masonry.innerHTML = '';
-      rows.forEach(function (row) {
-        var sumR = row.reduce(function (a, f) { return a + parseFloat(f.getAttribute('data-ar')); }, 0);
-        var h = (W - (row.length - 1) * gap) / sumR;
-        var rowEl = document.createElement('div');
-        rowEl.className = 'jrow';
-        rowEl.style.gap = gap + 'px';
-        rowEl.style.marginBottom = gap + 'px';
-        row.forEach(function (f) {
-          f.style.width = (parseFloat(f.getAttribute('data-ar')) * h) + 'px';
-          f.style.height = h + 'px';
-          rowEl.appendChild(f);
-        });
-        masonry.appendChild(rowEl);
-      });
-    }
-    justifyGallery();
-    var resizeTimer;
-    window.addEventListener('resize', function () { clearTimeout(resizeTimer); resizeTimer = setTimeout(justifyGallery, 150); });
-
     // Startseite: Fotos wechseln langsam; das nächste Bild lädt erst kurz vorher
     var slides = document.querySelectorAll('.hero-slide');
     var handy = window.innerWidth <= 860;
@@ -573,23 +765,24 @@ footer a { display: inline-block; padding: 10px 0; }
 
     // Galerie: jedes Bild blendet ein, sobald es geladen ist
     document.querySelectorAll('.masonry img').forEach(function (img) {
-      var fertig = function () { img.parentNode.classList.add('geladen'); };
+      var fertig = function () { img.closest('figure').classList.add('geladen'); };
       if (img.complete && img.naturalWidth) fertig();
       else { img.addEventListener('load', fertig); img.addEventListener('error', fertig); }
     });
 
     // Kopf: Schatten beim Scrollen, aktiver Abschnitt in der Navigation
     var kopf = document.querySelector('header.top');
-    window.addEventListener('scroll', function () { kopf.classList.toggle('schatten', window.scrollY > 10); }, { passive: true });
+    var schatten = function () { kopf.classList.toggle('schatten', window.scrollY > 10); };
+    window.addEventListener('scroll', schatten, { passive: true }); schatten();
     if ('IntersectionObserver' in window) {
-      var links = Array.prototype.slice.call(document.querySelectorAll('nav a'));
+      var links = Array.prototype.slice.call(document.querySelectorAll('nav a, .anfragen'));
       var nio = new IntersectionObserver(function (es) {
         es.forEach(function (e) {
           if (!e.isIntersecting) return;
           links.forEach(function (a) { a.classList.toggle('aktiv', a.getAttribute('href') === '#' + e.target.id); });
         });
       }, { rootMargin: '-45% 0px -50% 0px' });
-      links.forEach(function (a) { var z = document.querySelector(a.getAttribute('href')); if (z) nio.observe(z); });
+      document.querySelectorAll('main > section[id]').forEach(function (z) { nio.observe(z); });
     }
 
     // Abschnitte blenden einmal beim Scrollen ein
@@ -601,67 +794,212 @@ footer a { display: inline-block; padding: 10px 0; }
       entries.forEach(function (e) {
         if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); }
       });
-    }, { threshold: 0.12 });
+    }, { rootMargin: '0px 0px -8% 0px' });
     document.querySelectorAll('.reveal').forEach(function (el) { io.observe(el); });
   })();
 
-  // Galerie: Tippen öffnet ein Bild groß; Pfeile, Wischen oder Pfeiltasten blättern; Tippen daneben oder Escape schließt
+  // Galerie: Filter, lückenlose Reihen, Großansicht
   (function () {
-    var bilder = Array.prototype.slice.call(document.querySelectorAll('#galerie .masonry img'));
-    bilder.forEach(function (img) {
-      img.addEventListener('click', function () {
-        var n = bilder.indexOf(img);
-        var vorher = document.activeElement;
-        var box = document.createElement('div');
-        box.className = 'wv-lightbox';
-        box.setAttribute('role', 'dialog');
-        box.setAttribute('aria-modal', 'true');
-        box.setAttribute('aria-label', 'Bildansicht');
-        var big = document.createElement('img');
-        var zahl = document.createElement('div');
-        zahl.className = 'wv-zahl';
-        function knopf(text, label, klasse) {
-          var b = document.createElement('button');
-          b.type = 'button'; b.textContent = text; b.className = klasse || '';
-          b.setAttribute('aria-label', label);
-          return b;
+    var masonry = document.querySelector('.masonry');
+    var alle = Array.prototype.slice.call(masonry.children);
+    var leiste = document.querySelector('.filter');
+    var filter = Array.prototype.slice.call(leiste.querySelectorAll('button'));
+    var stand = document.querySelector('.filter-stand');
+    var sichtbar = alle, breite = 0;
+    function ar(f) { return parseFloat(f.getAttribute('data-ar')); }
+
+    // Reihen so aufteilen, dass jede die volle Breite füllt und keine stark aus der Höhe fällt
+    function ordnen() {
+      var W = Math.floor(masonry.getBoundingClientRect().width), gap = W < 600 ? 6 : 10;
+      if (!W) return;
+      breite = W;
+      var ziel = W < 600 ? 205 : Math.min(420, Math.max(230, W * 0.25));
+      var n = sichtbar.length, kosten = [0], von = [0];
+      function hoehe(a, b) { var s = 0; for (var i = a; i < b; i++) s += ar(sichtbar[i]); return (W - (b - a - 1) * gap) / s; }
+      for (var b = 1; b <= n; b++) {
+        kosten[b] = Infinity;
+        for (var a = b - 1; a >= 0 && b - a <= 14; a--) {
+          var k = Math.log(hoehe(a, b) / ziel); k = kosten[a] + k * k * (b - a);   // je Bild gewichtet
+          if (k < kosten[b]) { kosten[b] = k; von[b] = a; }
         }
-        var zu = knopf('✕', 'Schließen');
-        var zurueck = knopf('‹', 'Vorheriges Bild', 'wv-pfeil wv-zurueck');
-        var vor = knopf('›', 'Nächstes Bild', 'wv-pfeil wv-vor');
-        function zeige(i) {
-          n = (i + bilder.length) % bilder.length;
-          var b = bilder[n];
-          big.src = b.getAttribute('data-gross') || b.currentSrc || b.src;
-          big.alt = b.alt || 'Foto aus der Galerie';
-          big.style.animation = 'none'; void big.offsetWidth; big.style.animation = '';
-          zahl.textContent = (n + 1) + ' / ' + bilder.length;
-          var nb = bilder[(n + 1) % bilder.length];   // nächstes Bild vorladen
-          (new Image()).src = nb.getAttribute('data-gross') || nb.src;
+      }
+      for (var e = n; e > 0; e = von[e]) {
+        var h = Math.min(hoehe(von[e], e), ziel * (e === n && !von[e] ? 1.2 : 2.2));
+        for (var j = von[e]; j < e; j++) {
+          sichtbar[j].style.width = Math.floor(ar(sichtbar[j]) * h * 100) / 100 + 'px';
+          sichtbar[j].style.height = h.toFixed(2) + 'px';
         }
-        var taste = function (e) {
-          if (e.key === 'Escape') schliesse();
-          else if (e.key === 'ArrowRight') zeige(n + 1);
-          else if (e.key === 'ArrowLeft') zeige(n - 1);
-        };
-        var schliesse = function () { box.remove(); document.removeEventListener('keydown', taste); if (vorher && vorher.focus) vorher.focus(); };
-        box.addEventListener('click', function (e) { if (e.target === box || e.target === big) schliesse(); });
-        zu.addEventListener('click', schliesse);
-        zurueck.addEventListener('click', function () { zeige(n - 1); });
-        vor.addEventListener('click', function () { zeige(n + 1); });
-        var x0 = null;
-        box.addEventListener('touchstart', function (e) { x0 = e.touches[0].clientX; }, { passive: true });
-        box.addEventListener('touchend', function (e) {
-          if (x0 === null) return;
-          var dx = e.changedTouches[0].clientX - x0; x0 = null;
-          if (Math.abs(dx) > 50) { e.preventDefault(); zeige(n + (dx < 0 ? 1 : -1)); }
-        });
-        document.addEventListener('keydown', taste);
-        box.append(big, zurueck, vor, zu, zahl);
-        document.body.append(box);
-        zeige(n);
-        zu.focus();
+      }
+    }
+    function name(knopf) { return knopf.firstChild.textContent.trim(); }
+    function anzahl(kat) { return alle.filter(function (f) { return kat === 'alle' || f.getAttribute('data-kat') === kat; }).length; }
+    function waehle(knopf) {
+      var kat = knopf.getAttribute('data-filter');
+      filter.forEach(function (b) { b.setAttribute('aria-pressed', String(b === knopf)); });
+      sichtbar = alle.filter(function (f) { var an = kat === 'alle' || f.getAttribute('data-kat') === kat; f.hidden = !an; return an; });
+      var filme = anzahl('film');
+      stand.textContent = kat === 'alle' ? alle.length - filme + ' Bilder und ' + filme + ' Filme'
+        : name(knopf) + ': ' + sichtbar.length + ' von ' + alle.length;
+      ordnen();
+    }
+    filter.forEach(function (b, i) {
+      b.querySelector('.zahl').textContent = anzahl(b.getAttribute('data-filter'));
+      b.addEventListener('click', function () { waehle(b); });
+      b.addEventListener('keydown', function (e) {
+        var z = { ArrowRight: i + 1, ArrowLeft: i - 1, Home: 0, End: filter.length - 1 }[e.key];
+        if (z === undefined) return;
+        e.preventDefault();
+        filter[(z + filter.length) % filter.length].focus();
       });
+    });
+    leiste.hidden = false;
+    waehle(filter[0]);
+    // Nur bei neuer Breite rechnen: Handys melden auch das Ein- und Ausblenden der Adressleiste
+    var timer;
+    window.addEventListener('resize', function () {
+      clearTimeout(timer);
+      timer = setTimeout(function () { if (Math.floor(masonry.getBoundingClientRect().width) !== breite) ordnen(); }, 120);
+    });
+
+    // Großansicht: Pfeile, Wischen oder Pfeiltasten blättern in der gewählten Kategorie
+    var box = document.createElement('dialog');
+    box.className = 'gross';
+    box.setAttribute('aria-label', 'Großansicht');
+    box.innerHTML = '<div class="gross-buehne"></div><div class="gross-text" aria-live="polite"><span></span><span></span></div>' +
+      '<button type="button" class="zurueck" aria-label="Vorheriges">‹</button><button type="button" class="vor" aria-label="Nächstes">›</button><button type="button" class="zu" aria-label="Schließen" autofocus>✕</button>';
+    document.body.append(box);
+    var buehne = box.firstChild, text = box.querySelectorAll('.gross-text span'), n = 0;
+    function zeige(i) {
+      n = (i + sichtbar.length) % sichtbar.length;
+      var b = sichtbar[n].querySelector('button'), bild = b.querySelector('img'), el;
+      if (b.hasAttribute('data-youtube')) {
+        el = document.createElement('iframe');
+        el.src = 'https://www.youtube-nocookie.com/embed/' + b.getAttribute('data-youtube') + '?autoplay=1&rel=0&playsinline=1';
+        el.title = b.getAttribute('data-text'); el.allow = 'autoplay; encrypted-media; picture-in-picture; fullscreen';
+      } else if (b.hasAttribute('data-video')) {
+        el = document.createElement('video');
+        el.controls = el.loop = el.muted = el.autoplay = true; el.setAttribute('playsinline', '');
+        el.poster = bild.src; el.src = b.getAttribute('data-video'); el.setAttribute('aria-label', b.getAttribute('data-text'));
+      } else {
+        el = document.createElement('img');
+        el.onerror = function () { el.onerror = null; el.src = bild.src; };
+        el.alt = bild.alt; el.src = bild.getAttribute('data-gross');
+        var nb = sichtbar[(n + 1) % sichtbar.length].querySelector('img[data-gross]');
+        if (nb) (new Image()).src = nb.getAttribute('data-gross');
+      }
+      buehne.replaceChildren(el);
+      text[0].textContent = b.getAttribute('data-text') || bild.alt;
+      text[1].textContent = (n + 1) + ' / ' + sichtbar.length;
+    }
+    alle.forEach(function (f) {
+      f.querySelector('button').addEventListener('click', function () {
+        zeige(sichtbar.indexOf(f));
+        document.body.classList.add('gross-offen');
+        box.showModal();
+      });
+    });
+    box.addEventListener('close', function () {
+      document.body.classList.remove('gross-offen');
+      buehne.replaceChildren();   // stoppt auch laufende Filme
+      sichtbar[n].querySelector('button').focus();
+    });
+    box.querySelector('.zu').addEventListener('click', function () { box.close(); });
+    box.querySelector('.zurueck').addEventListener('click', function () { zeige(n - 1); });
+    box.querySelector('.vor').addEventListener('click', function () { zeige(n + 1); });
+    buehne.addEventListener('click', function (e) { if (e.target === buehne || e.target.tagName === 'IMG') box.close(); });
+    box.addEventListener('keydown', function (e) {
+      if (e.target.tagName === 'VIDEO') return;   // dort spulen die Pfeiltasten
+      if (e.key === 'ArrowRight') zeige(n + 1);
+      else if (e.key === 'ArrowLeft') zeige(n - 1);
+    });
+    var x0 = null, y0 = 0;
+    buehne.addEventListener('touchstart', function (e) { x0 = e.touches.length === 1 && e.target.tagName !== 'VIDEO' ? e.touches[0].clientX : null; y0 = e.touches[0].clientY; }, { passive: true });
+    buehne.addEventListener('touchend', function (e) {
+      if (x0 === null) return;
+      var dx = e.changedTouches[0].clientX - x0, dy = e.changedTouches[0].clientY - y0; x0 = null;
+      if (Math.abs(dx) > 50 && Math.abs(dx) > Math.abs(dy)) { e.preventDefault(); zeige(n + (dx < 0 ? 1 : -1)); }
+    });
+  })();
+
+  // Anfrage: baut eine Mail, sendet nichts an einen Server und speichert nichts
+  (function () {
+    var form = document.getElementById('anfrage');
+    function $(id) { return document.getElementById(id); }
+    var adresse = $('mail-direkt').getAttribute('href').replace('mailto:', '');
+    var fehlt = { 'f-name': 'Bitte gib deinen Namen an.', 'f-art': 'Bitte wähle eine Art aus.', 'f-text': 'Bitte schreib kurz, worum es geht.' };
+    form.hidden = false;
+
+    // Halbe Emojis (abgeschnitten durch die Längengrenze) würden encodeURIComponent abbrechen lassen
+    function wert(id) { return $(id).value.replace(/[\uD800-\uDBFF](?![\uDC00-\uDFFF])|(^|[^\uD800-\uDBFF])[\uDC00-\uDFFF]/g, '$1').trim(); }
+    function mail() {
+      return {
+        betreff: 'Anfrage ' + wert('f-art') + ' von ' + wert('f-name'),
+        text: ['Hallo Julius,', '', 'ich habe eine Anfrage.', '',
+          'Art des Auftrags: ' + wert('f-art'),
+          'Wunschtermin: ' + (wert('f-termin') || 'noch offen'),
+          'Ort: ' + (wert('f-ort') || 'noch offen'), '',
+          wert('f-text'), '', 'Viele Grüße', wert('f-name')].join('\n')
+      };
+    }
+    function link(m) {
+      return 'mailto:' + adresse + '?subject=' + encodeURIComponent(m.betreff) + '&body=' + encodeURIComponent(m.text.replace(/\r?\n/g, '\r\n'));
+    }
+    function melde(id, text) {
+      $(id).setAttribute('aria-invalid', String(!!text));
+      $(id + '-fehler').textContent = text; $(id + '-fehler').hidden = !text;
+    }
+    function pruefe() {
+      var erstes = null;
+      Object.keys(fehlt).forEach(function (id) {
+        var leer = !wert(id);
+        melde(id, leer ? fehlt[id] : '');
+        if (leer && !erstes) erstes = $(id);
+      });
+      if (erstes) erstes.focus();
+      return !erstes;
+    }
+    function vorschau(meldung) {
+      var m = mail(), l = link(m);
+      $('mail-an').textContent = adresse;
+      $('mail-betreff').textContent = m.betreff;
+      $('mail-vorschau').value = m.text;
+      $('mail-lang').hidden = l.length <= 2000;
+      $('mailtext').hidden = false;
+      $('mail-meldung').textContent = meldung;
+      return l;
+    }
+    form.addEventListener('input', function (e) {
+      if (fehlt[e.target.id] && e.target.getAttribute('aria-invalid') === 'true' && wert(e.target.id)) melde(e.target.id, '');
+      if (!$('mailtext').hidden && e.target.id !== 'mail-vorschau') vorschau('Text angepasst. Öffne oder kopiere ihn noch einmal.');
+    });
+    form.addEventListener('submit', function (e) {
+      e.preventDefault();
+      if (!pruefe()) return;
+      var a = document.createElement('a');
+      a.href = vorschau('Dein Mailprogramm sollte sich jetzt öffnen. Passiert nichts, kopiere den Text und schick ihn selbst.');
+      document.body.append(a); a.click(); a.remove();
+    });
+    function kopiere(text, meldung) {
+      function notweg() {
+        var t = $('mail-vorschau'), vorher = t.value, ok = false;
+        t.value = text; t.focus(); t.setSelectionRange(0, text.length);
+        try { ok = document.execCommand('copy'); } catch (e) { /* Meldung unten */ }
+        t.value = vorher;
+        $('mail-meldung').textContent = ok ? meldung : 'Kopieren hat nicht geklappt. Markiere den Text unten und kopiere ihn von Hand.';
+      }
+      if (!navigator.clipboard) return notweg();
+      navigator.clipboard.writeText(text).then(function () { $('mail-meldung').textContent = meldung; }, notweg);
+    }
+    $('kopieren').addEventListener('click', function () {
+      if (!pruefe()) return;
+      vorschau('');
+      kopiere($('mail-vorschau').value, 'Text kopiert. Füge ihn in eine Mail an ' + adresse + ' ein.');
+    });
+    $('adresse-kopieren').addEventListener('click', function () { kopiere(adresse, 'Mailadresse kopiert.'); });
+
+    // Links aus den Abschnitten wählen die Art schon aus, überschreiben aber keine eigene Wahl
+    document.querySelectorAll('[data-art]').forEach(function (a) {
+      a.addEventListener('click', function () { if (!$('f-art').value) $('f-art').value = a.getAttribute('data-art'); });
     });
   })();
 </script>

@@ -1,0 +1,32 @@
+# Wildner Visuals, Stand der Website
+
+Live: https://wildner-visuals.github.io/wildner-visuals/
+Aufbau: eine Seite (`index.html`) mit Stil und Skript darin, dazu `agb.html`. Kein Bauschritt, kein Service Worker.
+
+## 17. Dezember 2026: Anfrage, Filter, Bilder zuerst
+
+### Neu
+- **Anfrage-Formular** (Name, Art, Wunschtermin, Ort, Nachricht). Es baut eine fertige Mail und öffnet das Mailprogramm. Warum so: kein Server, keine gespeicherten Daten, und jeder sieht vor dem Absenden, was verschickt wird. Der Text lässt sich kopieren, falls kein Mailprogramm eingerichtet ist. Der Wunschtermin ist ein freies Feld, weil viele nur einen Zeitraum kennen.
+- **Galerie-Filter** mit Anzahl: Natur, Menschen, Stadt & Architektur, Unterwegs, Von oben, Details, Filme. Jedes Bild steht in genau einer Kategorie, damit die Zahlen aufgehen. Die Großansicht blättert nur in der gewählten Kategorie.
+- Jedes Bild hat eine echte Beschreibung statt „Galeriefoto 12“, für Vorleseprogramme und als Text in der Großansicht.
+
+### Behoben
+- Galerie blieb auf dem Handy im Querformat unsichtbar: Sie blendete erst ein, wenn 12 Prozent von ihr zu sehen waren, dafür war sie zu hoch.
+- Ein Tippen auf den Schriftzug oben führte nicht zum Seitenanfang, weil das Ziel im mitlaufenden Kopf lag.
+- Die Galerie wurde bei jeder Größenänderung neu aufgebaut, auch wenn am Handy nur die Adressleiste verschwand. Jetzt nur noch bei neuer Breite.
+- Bilder waren nicht mit der Tastatur erreichbar, und hinter der Großansicht ließ sich die Seite bedienen.
+- Die letzte Reihe konnte bei wenigen Bildern riesig werden.
+- AGB, Abschnitt 9: „haste“ zu „hafte“ berichtigt (Tippfehler). Inhalt sonst unverändert.
+
+### Gestaltung
+- Die Galerie steht direkt nach dem Startbild und nutzt die volle Breite auf ruhigem Grund. Das Startbild reicht bis unter den Kopf. Warum: Die Bilder sollen zuerst wirken.
+- Der Goldton bleibt als Markenfarbe, aber nur noch als feine Linie. Große Flächen und Knöpfe sind cremefarben, damit sie den Bildern keine Farbe wegnehmen.
+- Der bewegte Hintergrund wird verschoben statt ständig neu gezeichnet, das spart Rechenzeit.
+
+### Neue Bilder eintragen
+In `index.html` eine `figure` mit `data-ar` (Breite geteilt durch Höhe) und `data-kat` (`natur`, `menschen`, `stadt`, `unterwegs`, `oben`, `details`, `film`) ergänzen. Die Anzahl rechnet die Seite selbst.
+
+### Offen
+- Impressum und Datenschutzerklärung fehlen noch.
+- Suchmaschinen sind weiterhin ausgeschlossen (`noindex`).
+- Schriften kommen von Google, der eingebettete Film von YouTube.
