@@ -866,12 +866,13 @@ header.top.schatten { background: #11140f; box-shadow: none; border-bottom-color
     box.className = 'gross';
     box.setAttribute('aria-label', 'Großansicht');
     box.innerHTML = '<div class="gross-buehne"></div><div class="gross-text" aria-live="polite"><span></span><span></span></div>' +
-      '<button type="button" class="zurueck" aria-label="Vorheriges">‹</button><button type="button" class="vor" aria-label="Nächstes">›</button><button type="button" class="zu" aria-label="Schließen" autofocus>✕</button>';
+      '<button type="button" class="zurueck" aria-label="Vorheriges">‹</button><button type="button" class="vor" aria-label="Nächstes">›</button><button type="button" class="teilen" aria-label="Bild teilen" style="top:calc(10px + env(safe-area-inset-top));right:70px;font-size:18px">⤴</button><button type="button" class="zu" aria-label="Schließen" autofocus>✕</button>';
     document.body.append(box);
-    var buehne = box.firstChild, text = box.querySelectorAll('.gross-text span'), n = 0;
+    var buehne = box.firstChild, text = box.querySelectorAll('.gross-text span'), n = 0, aktuellerText = '';
     function zeige(i) {
       n = (i + sichtbar.length) % sichtbar.length;
       var b = sichtbar[n].querySelector('button'), bild = b.querySelector('img'), el;
+      aktuellerText = b.getAttribute('data-text') || '';
       if (b.hasAttribute('data-youtube')) {
         el = document.createElement('iframe');
         el.src = 'https://www.youtube-nocookie.com/embed/' + b.getAttribute('data-youtube') + '?autoplay=1&rel=0&playsinline=1';
@@ -904,6 +905,12 @@ header.top.schatten { background: #11140f; box-shadow: none; border-bottom-color
       sichtbar[n].querySelector('button').focus();
     });
     box.querySelector('.zu').addEventListener('click', function () { box.close(); });
+    box.querySelector('.teilen').addEventListener('click', function () {
+      var url = location.href.split('#')[0] + '#galerie';
+      var text = aktuellerText || 'Wildner Visuals';
+      if (navigator.share) navigator.share({ title: 'Wildner Visuals', text: text, url: url }).catch(function () {});
+      else if (navigator.clipboard) navigator.clipboard.writeText(text + ' ' + url);
+    });
     box.querySelector('.zurueck').addEventListener('click', function () { zeige(n - 1); });
     box.querySelector('.vor').addEventListener('click', function () { zeige(n + 1); });
     buehne.addEventListener('click', function (e) { if (e.target === buehne || e.target.tagName === 'IMG') box.close(); });
