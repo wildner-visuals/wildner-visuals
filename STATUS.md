@@ -3,6 +3,10 @@
 Live: https://wildner-visuals.github.io/wildner-visuals/
 Aufbau: eine Seite (`index.html`) mit Stil und Skript darin, dazu `agb.html`. Kein Bauschritt, kein Service Worker.
 
+## 18. Dezember 2026: Galerie nur Fotos
+
+- Die zwei Filme und der Filter „Filme“ sind aus der Galerie raus. Warum: In der Galerie sollen nur Fotos sein (Julius). Der Film im Startbereich und die Laser-Schleife bei „Holz“ bleiben.
+
 ## 18. Dezember 2026: Film zuerst
 
 - „Warum ich filme“ steht in der Startbühne und läuft beim Aufruf stumm an, Ton per Knopf (Browser erlauben keinen Ton ohne Tippen). Warum: Besucher sollen sofort gefangen werden (Wunsch von Julius).
@@ -31,7 +35,7 @@ Aufbau: eine Seite (`index.html`) mit Stil und Skript darin, dazu `agb.html`. Ke
 - Der bewegte Hintergrund wird verschoben statt ständig neu gezeichnet, das spart Rechenzeit.
 
 ### Neue Bilder eintragen
-In `index.html` eine `figure` mit `data-ar` (Breite geteilt durch Höhe) und `data-kat` (`natur`, `menschen`, `stadt`, `unterwegs`, `oben`, `details`, `film`) ergänzen. Die Anzahl rechnet die Seite selbst.
+In `index.html` eine `figure` mit `data-ar` (Breite geteilt durch Höhe) und `data-kat` (`natur`, `menschen`, `stadt`, `unterwegs`, `oben`, `details`) ergänzen. Die Anzahl rechnet die Seite selbst.
 
 ### Offen
 - Impressum und Datenschutzerklärung fehlen noch.

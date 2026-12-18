@@ -313,13 +313,6 @@ header.top nav { margin-left: auto; }
 .masonry button:focus-visible { outline-offset: -4px; outline-width: 3px; }
 .masonry figure:focus-within { box-shadow: 0 0 0 2px var(--text); }
 .masonry figure:has(button:not(:focus-visible)) { box-shadow: none; }
-.masonry .film button { cursor: pointer; }
-.film button::after { content: ""; position: absolute; left: 14px; bottom: 14px; width: 40px; height: 40px; border-radius: 50%; background: rgba(17,20,15,.8) linear-gradient(var(--text), var(--text)) no-repeat; background-size: 0 0; }
-.film button::before { content: ""; position: absolute; z-index: 1; left: 29px; bottom: 26px; border: solid transparent; border-width: 8px 0 8px 13px; border-left-color: var(--text); }
-.masonry .titelkarte::before { display: none; }
-.titelkarte button { display: flex; flex-direction: column; justify-content: flex-start; padding: clamp(12px, 8%, 28px); text-align: left; background: #1f241d url('bilder/hoehenlinien.svg') 30% 40% / 700px; }
-.karte-titel { font-family: var(--serif); font-size: clamp(1.15rem, 2.2vw, 1.9rem); line-height: 1.1; }
-.karte-art { margin-top: 6px; color: var(--muted); font-size: .85rem; }
 
 /* Großansicht */
 body.gross-offen { overflow: hidden; }
@@ -329,7 +322,6 @@ body.gross-offen { overflow: hidden; }
 .gross-buehne { display: grid; place-items: center; min-height: 0; padding: 12px 72px 0; cursor: zoom-out; }
 .gross-buehne > * { grid-area: 1 / 1; max-width: 100%; max-height: 100%; min-height: 0; }
 .gross-buehne img { object-fit: contain; user-select: none; -webkit-user-drag: none; animation: wv-bild .3s var(--ease); }
-.gross-buehne iframe { width: 100%; max-width: 1280px; aspect-ratio: 16 / 9; border: 0; }
 .gross button { position: absolute; z-index: 2; width: 48px; height: 48px; border: 0; border-radius: 50%; background: rgba(17,20,15,.72); color: var(--text); font: 400 26px/1 var(--sans); cursor: pointer; }
 .gross button:hover { background: #343b31; }
 .gross .zu { top: calc(10px + env(safe-area-inset-top)); right: 12px; font-size: 20px; }
@@ -501,7 +493,6 @@ section h2 { font-size: clamp(2.2rem, 5vw, 3.6rem); }
           <button type="button" data-filter="unterwegs" aria-pressed="false">Unterwegs <span class="zahl"></span></button>
           <button type="button" data-filter="oben" aria-pressed="false">Von oben <span class="zahl"></span></button>
           <button type="button" data-filter="details" aria-pressed="false">Details <span class="zahl"></span></button>
-          <button type="button" data-filter="film" aria-pressed="false">Filme <span class="zahl"></span></button>
         </div>
         <p class="filter-stand" role="status"></p>
       </div>
@@ -566,8 +557,6 @@ section h2 { font-size: clamp(2.2rem, 5vw, 3.6rem); }
         <figure data-ar="0.6663" data-kat="menschen"><button type="button"><img src="bilder/galerie/klein/img-7722-enhanced-nr.webp" data-gross="bilder/galerie/gross/img-7722-enhanced-nr.webp" alt="Frau mit Reisetasche auf einer Straße im Wald" loading="lazy" decoding="async"></button></figure>
         <figure data-ar="0.6663" data-kat="details"><button type="button"><img src="bilder/galerie/klein/img-4090.webp" data-gross="bilder/galerie/gross/img-4090.webp" alt="Helle Turnschuhe in Nahaufnahme" loading="lazy" decoding="async"></button></figure>
         <figure data-ar="0.6663" data-kat="stadt"><button type="button"><img src="bilder/galerie/klein/img-4770.webp" data-gross="bilder/galerie/gross/img-4770.webp" alt="Steinernes Gebäude mit Treppe in rotem Licht" loading="lazy" decoding="async"></button></figure>
-        <figure data-ar="1.7778" data-kat="film" class="film titelkarte"><button type="button" data-youtube="PPUfjIUfLaw" data-text="Film „Warum ich filme“ (lädt von YouTube)"><span class="karte-titel">Warum ich filme</span><span class="karte-art">Film auf YouTube</span></button></figure>
-        <figure data-ar="0.8000" data-kat="film" class="film"><button type="button" data-video="bilder/holz-laser.mp4" data-text="Gravierter Holzanhänger, kurze Schleife"><img src="bilder/holz-laser-720.webp" alt="Video: gravierter Holzanhänger" loading="lazy" decoding="async"></button></figure>
       </div>
     </div>
   </section>
@@ -778,8 +767,6 @@ section h2 { font-size: clamp(2.2rem, 5vw, 3.6rem); }
       tonKnopf.setAttribute('aria-pressed', an); tonKnopf.textContent = an ? 'Ton aus' : 'Ton an';
     }
     tonKnopf.addEventListener('click', function () { tonSetzen(tonKnopf.getAttribute('aria-pressed') !== 'true'); });
-    // Öffnet jemand einen Film in der Galerie, soll oben nichts weiterlärmen
-    document.addEventListener('click', function (e) { if (e.target.closest('[data-youtube]')) tonSetzen(false); });
 
     // Holz-Schleife erst laden, wenn sie in die Nähe kommt
     var holz = document.querySelector('.wood-media video');
@@ -871,8 +858,7 @@ section h2 { font-size: clamp(2.2rem, 5vw, 3.6rem); }
       var kat = knopf.getAttribute('data-filter');
       filter.forEach(function (b) { b.setAttribute('aria-pressed', String(b === knopf)); });
       sichtbar = alle.filter(function (f) { var an = kat === 'alle' || f.getAttribute('data-kat') === kat; f.hidden = !an; return an; });
-      var filme = anzahl('film');
-      stand.textContent = kat === 'alle' ? alle.length - filme + ' Bilder und ' + filme + ' Filme'
+      stand.textContent = kat === 'alle' ? alle.length + ' Bilder'
         : name(knopf) + ': ' + sichtbar.length + ' von ' + alle.length;
       ordnen();
     }
@@ -905,25 +891,15 @@ section h2 { font-size: clamp(2.2rem, 5vw, 3.6rem); }
     var buehne = box.firstChild, text = box.querySelectorAll('.gross-text span'), n = 0, aktuellerText = '';
     function zeige(i) {
       n = (i + sichtbar.length) % sichtbar.length;
-      var b = sichtbar[n].querySelector('button'), bild = b.querySelector('img'), el;
-      aktuellerText = b.getAttribute('data-text') || '';
-      if (b.hasAttribute('data-youtube')) {
-        el = document.createElement('iframe');
-        el.src = 'https://www.youtube-nocookie.com/embed/' + b.getAttribute('data-youtube') + '?autoplay=1&rel=0&playsinline=1';
-        el.title = b.getAttribute('data-text'); el.allow = 'autoplay; encrypted-media; picture-in-picture; fullscreen';
-      } else if (b.hasAttribute('data-video')) {
-        el = document.createElement('video');
-        el.controls = el.loop = el.muted = el.autoplay = true; el.setAttribute('playsinline', '');
-        el.poster = bild.src; el.src = b.getAttribute('data-video'); el.setAttribute('aria-label', b.getAttribute('data-text'));
-      } else {
-        el = document.createElement('img');
-        el.onerror = function () { el.onerror = null; el.src = bild.src; };
-        el.alt = bild.alt; el.src = bild.getAttribute('data-gross');
-        var nb = sichtbar[(n + 1) % sichtbar.length].querySelector('img[data-gross]');
-        if (nb) (new Image()).src = nb.getAttribute('data-gross');
-      }
+      var bild = sichtbar[n].querySelector('img');
+      aktuellerText = bild.alt;
+      var el = document.createElement('img');
+      el.onerror = function () { el.onerror = null; el.src = bild.src; };
+      el.alt = bild.alt; el.src = bild.getAttribute('data-gross');
+      var nb = sichtbar[(n + 1) % sichtbar.length].querySelector('img[data-gross]');
+      if (nb) (new Image()).src = nb.getAttribute('data-gross');
       buehne.replaceChildren(el);
-      text[0].textContent = b.getAttribute('data-text') || bild.alt;
+      text[0].textContent = bild.alt;
       text[1].textContent = (n + 1) + ' / ' + sichtbar.length;
     }
     alle.forEach(function (f) {
@@ -935,7 +911,7 @@ section h2 { font-size: clamp(2.2rem, 5vw, 3.6rem); }
     });
     box.addEventListener('close', function () {
       document.body.classList.remove('gross-offen');
-      buehne.replaceChildren();   // stoppt auch laufende Filme
+      buehne.replaceChildren(); 
       sichtbar[n].querySelector('button').focus();
     });
     box.querySelector('.zu').addEventListener('click', function () { box.close(); });
@@ -949,12 +925,11 @@ section h2 { font-size: clamp(2.2rem, 5vw, 3.6rem); }
     box.querySelector('.vor').addEventListener('click', function () { zeige(n + 1); });
     buehne.addEventListener('click', function (e) { if (e.target === buehne || e.target.tagName === 'IMG') box.close(); });
     box.addEventListener('keydown', function (e) {
-      if (e.target.tagName === 'VIDEO') return;   // dort spulen die Pfeiltasten
       if (e.key === 'ArrowRight') zeige(n + 1);
       else if (e.key === 'ArrowLeft') zeige(n - 1);
     });
     var x0 = null, y0 = 0;
-    buehne.addEventListener('touchstart', function (e) { x0 = e.touches.length === 1 && e.target.tagName !== 'VIDEO' ? e.touches[0].clientX : null; y0 = e.touches[0].clientY; }, { passive: true });
+    buehne.addEventListener('touchstart', function (e) { x0 = e.touches.length === 1 ? e.touches[0].clientX : null; y0 = e.touches[0].clientY; }, { passive: true });
     buehne.addEventListener('touchend', function (e) {
       if (x0 === null) return;
       var dx = e.changedTouches[0].clientX - x0, dy = e.changedTouches[0].clientY - y0; x0 = null;
