@@ -467,7 +467,7 @@ section h2 { font-size: clamp(2.2rem, 5vw, 3.6rem); }
       </div>
       <figure class="film-buehne intro d1" id="film">
         <div class="sucher"><div class="video-wrap">
-          <iframe id="heldfilm" title="Warum ich filme – Wildner Visuals" allow="autoplay; encrypted-media; picture-in-picture; fullscreen" allowfullscreen></iframe>
+          <iframe id="heldfilm" title="Warum ich filme – Wildner Visuals" allow="autoplay; encrypted-media; picture-in-picture; fullscreen" allowfullscreen></iframe><button type="button" id="filmflaeche" aria-label="Ton ein- oder ausschalten" tabindex="-1"></button>
         </div></div>
         <figcaption>
           <span class="film-titel"><strong>Warum ich filme</strong> Am Ende zählt das Gefühl.</span>
@@ -817,16 +817,44 @@ section h2 { font-size: clamp(2.2rem, 5vw, 3.6rem); }
       }, 6000);
     }
 
-    // Film ganz oben: läuft sofort und stumm, Ton auf Knopfdruck
+    // Film ganz oben: läuft sofort, mit Ton wo der Browser es erlaubt, sonst ab dem ersten Antippen
     var film = document.getElementById('heldfilm'), tonKnopf = document.getElementById('ton');
     var ruhig = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-    film.src = 'https://www.youtube-nocookie.com/embed/PPUfjIUfLaw?enablejsapi=1&mute=1&loop=1&playlist=PPUfjIUfLaw&playsinline=1&rel=0&autoplay=' + (ruhig ? 0 : 1);
-    function filmBefehl(name, werte) { film.contentWindow.postMessage(JSON.stringify({ event: 'command', func: name, args: werte || [] }), 'https://www.youtube-nocookie.com'); }
-    function tonSetzen(an) {
-      if (an) { filmBefehl('seekTo', [0, true]); filmBefehl('unMute'); filmBefehl('playVideo'); } else filmBefehl('mute');
+    var YT = 'https://www.youtube-nocookie.com';
+    film.src = YT + '/embed/PPUfjIUfLaw?enablejsapi=1&mute=1&loop=1&playlist=PPUfjIUfLaw&playsinline=1&rel=0&controls=0&disablekb=1&fs=0&iv_load_policy=3&cc_load_policy=0&autoplay=' + (ruhig ? 0 : 1);
+    function filmBefehl(name, werte) { film.contentWindow.postMessage(JSON.stringify({ event: 'command', func: name, args: werte || [] }), YT); }
+    function tonSetzen(an, vonVorn) {
+      if (an) { if (vonVorn) filmBefehl('seekTo', [0, true]); filmBefehl('unMute'); filmBefehl('playVideo'); } else filmBefehl('mute');
       tonKnopf.setAttribute('aria-pressed', an); tonKnopf.textContent = an ? 'Ton aus' : 'Ton an';
     }
-    tonKnopf.addEventListener('click', function () { tonSetzen(tonKnopf.getAttribute('aria-pressed') !== 'true'); });
+    var entschieden = false, bereit = false, pruefTon = false;
+    tonKnopf.addEventListener('click', function () { entschieden = true; tonSetzen(tonKnopf.getAttribute('aria-pressed') !== 'true'); });
+    document.getElementById('filmflaeche').addEventListener('click', function () { tonKnopf.click(); });
+    // Erstes Antippen irgendwo (nicht auf Links oder Knöpfe) schaltet den Ton ein
+    function ersterTipp(e) {
+      if (e.target.closest('a, button, input, select, textarea, #filmflaeche') || document.body.classList.contains('einzeln')) return;
+      document.removeEventListener('click', ersterTipp);
+      if (!entschieden) { entschieden = true; tonSetzen(true, true); }
+    }
+    document.addEventListener('click', ersterTipp);
+    // Meldungen des Players: Untertitel abschalten und, falls erlaubt, gleich mit Ton starten
+    window.addEventListener('message', function (e) {
+      if (e.origin !== YT || e.source !== film.contentWindow) return;
+      var d; try { d = JSON.parse(e.data); } catch (x) { return; }
+      var zustand = d.info && d.info.playerState;
+      if (zustand === 1) {
+        filmBefehl('unloadModule', ['captions']); filmBefehl('unloadModule', ['cc']);
+        if (!bereit) {
+          bereit = true;
+          var Audio = window.AudioContext || window.webkitAudioContext, probe = Audio && new Audio();
+          if (probe && probe.state === 'running' && !entschieden && !ruhig && !location.hash.slice(1)) { pruefTon = true; tonSetzen(true, true); setTimeout(function () { pruefTon = false; }, 2000); }
+          if (probe) probe.close();
+        }
+      } else if (zustand === 2 && pruefTon) {   // Browser hat wegen des Tons angehalten: stumm weiterlaufen
+        pruefTon = false; tonSetzen(false); filmBefehl('playVideo');
+      }
+    });
+    film.addEventListener('load', function () { film.contentWindow.postMessage(JSON.stringify({ event: 'listening' }), YT); });
 
     // Holz-Schleife erst laden, wenn sie in die Nähe kommt
     var holz = document.querySelector('.wood-media video');

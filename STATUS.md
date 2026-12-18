@@ -3,6 +3,12 @@
 Live: https://wildner-visuals.github.io/wildner-visuals/
 Aufbau: eine Seite (`index.html`) mit Stil und Skript darin, dazu `agb.html`. Kein Bauschritt, kein Service Worker.
 
+## 18. Dezember 2026: Film mit Ton, ohne Drumherum
+
+- Film startet mit Ton, wo der Browser es erlaubt, sonst beim ersten Antippen. Warum: Browser (vor allem am Handy) sperren Ton ohne Antippen.
+- YouTube-Leisten liegen außerhalb des Ausschnitts, Untertitel werden abgeschaltet.
+- Offen: am echten Handy testen. Falls Werbung kommt oder der Ton hakt: Originaldatei von Julius direkt einbinden.
+
 ## 18. Dezember 2026: Kurze Startseite, Rubriken einzeln
 
 - Start: Logo, Film, zwei gegenläufige Fotostreifen, Rubrik-Kacheln. Jede Rubrik (Galerie, Foto & Video, Bearbeitung, Apps, Holz, Kontakt) öffnet als eigene Ansicht (`ansichten.js`, `ansichten.css`), Adresse mit `#name`, Zurück-Taste geht.
