@@ -3,6 +3,13 @@
 Live: https://wildner-visuals.github.io/wildner-visuals/
 Aufbau: eine Seite (`index.html`) mit Stil und Skript darin, dazu `agb.html`. Kein Bauschritt, kein Service Worker.
 
+## 18. Dezember 2026: Film zuerst
+
+- „Warum ich filme“ steht in der Startbühne und läuft beim Aufruf stumm an, Ton per Knopf (Browser erlauben keinen Ton ohne Tippen). Warum: Besucher sollen sofort gefangen werden (Wunsch von Julius).
+- Der eigene Film-Abschnitt weiter unten ist weg, die Diashow liegt weich hinter dem Film.
+- Abschnitte mit Wechselgrund, größeren Überschriften und Karten.
+- Offen: YouTube wird jetzt schon beim Öffnen geladen, die Datenschutzerklärung fehlt weiterhin.
+
 ## 17. Dezember 2026: Anfrage, Filter, Bilder zuerst
 
 ### Neu

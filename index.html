@@ -254,7 +254,6 @@ nav a:hover { text-decoration: none; }
 @media (max-width: 860px) { .hero-slide.erstes { background-image: url('bilder/foto-1-handy.webp'); } }
 section h2::before { content: ""; display: block; width: 56px; height: 2px; margin-bottom: 18px; border-radius: 1px; background: linear-gradient(90deg, var(--accent), rgba(217,164,65,0)); transition: width .9s var(--ease) .25s; }
 .reveal:not(.in) h2::before, h2.reveal:not(.in)::before { width: 0; }
-.video-wrap::before { content: ""; position: absolute; inset: 0; background: var(--bg-2) url('bilder/foto-video-800.webp') center/cover; opacity: .35; }
   @media (prefers-reduced-motion: reduce){*,*::before,*::after{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important;scroll-behavior:auto!important}}
     @media (max-width: 420px) { nav { gap: 12px; padding-right: 0; -webkit-mask-image: none; mask-image: none; } nav a { font-size: 0.84rem; } }
 
@@ -410,6 +409,34 @@ header.top.schatten { background: #11140f; box-shadow: none; border-bottom-color
   .zwei { grid-template-columns: minmax(0, 1fr); }
 }
 @media (max-height: 500px) { .gross-buehne { padding: 8px 72px 0; } .gross-text { padding-top: 8px; padding-bottom: 8px; } }
+
+/* ---- Durchgang 5 (18. Dezember 2026): Film zuerst, ruhigere Bühne, klarere Abschnitte ---- */
+.hero { display: block; min-height: 0; }
+.hero-img { filter: blur(6px) saturate(.85); }
+.hero::after { background: linear-gradient(180deg, rgba(17,20,15,.62), rgba(17,20,15,.78) 60%, #11140f 100%); }
+.hero .wrap { padding-top: 92px; padding-bottom: 44px; max-width: min(1120px, calc((100vh - 390px) * 16 / 9 + 48px)); min-width: min(100%, 640px); text-align: center; }
+.hero h1 { font-size: clamp(2.3rem, 5.4vw, 4rem); max-width: none; line-height: 1; }
+.hero .buehne-kopf p { margin: 10px auto 0; font-size: 1rem; }
+.film-buehne { margin-top: 22px; }
+.film-buehne .video-wrap { border-radius: 14px; background: #0b0d0a; box-shadow: 0 0 0 1px rgba(217,164,65,.45), 0 30px 80px rgba(0,0,0,.55); }
+.film-buehne figcaption { display: flex; align-items: center; justify-content: space-between; gap: 14px; margin-top: 14px; text-align: left; color: var(--muted); font-size: .95rem; }
+.film-titel strong { display: block; font-family: var(--serif); font-weight: 400; font-size: 1.25rem; color: var(--text); }
+.ton { flex: none; min-height: 44px; padding: 0 20px; border: 0; border-radius: 999px; background: var(--accent); color: #161a15; font: 500 .95rem var(--sans); cursor: pointer; }
+.hero .actions, .hero p.kanaele { justify-content: center; }
+.hero .actions { margin-top: 24px; }
+#foto-video, #apps, #kontakt { background: rgba(31,36,29,.72); }
+section h2 { font-size: clamp(2.2rem, 5vw, 3.6rem); }
+.services, .apps { gap: 16px; border-top: 0; }
+.services div, .apps div { padding: 24px; border: 1px solid var(--line); border-radius: 14px; background: linear-gradient(160deg, rgba(241,236,225,.06), rgba(241,236,225,.015)); transition: border-color .25s ease, transform .25s ease; }
+.services div:hover, .apps div:hover { border-color: rgba(217,164,65,.55); transform: translateY(-3px); }
+.apps .soon { display: inline-block; margin-top: 14px; padding: 3px 12px; border: 1px solid var(--line); border-radius: 999px; font-size: .8rem; }
+.feature-media, .split-media img, .wood-media video { border-radius: 14px; box-shadow: 0 24px 60px rgba(0,0,0,.35); }
+@media (max-width: 720px) {
+  .hero .wrap { padding-top: 120px; max-width: none; }
+  .services, .apps { grid-template-columns: 1fr; }
+  .film-buehne { margin-left: -8px; margin-right: -8px; }
+}
+@media (min-width: 721px) and (max-height: 760px) { .hero .wrap { padding-top: 68px; } .hero .buehne-kopf p { display: none; } .hero h1 { font-size: 2.6rem; } .film-buehne { margin-top: 14px; } .hero .wrap { min-width: min(100%, 700px); } }
 </style>
   <noscript><style>.reveal{opacity:1;transform:none}.masonry img{opacity:1}.masonry figure{width:100%}.reveal:not(.in) h2::before{width:auto}</style></noscript>
 </head>
@@ -439,15 +466,26 @@ header.top.schatten { background: #11140f; box-shadow: none; border-bottom-color
       <div class="hero-slide" data-bg="bilder/hero/img-0312.webp"></div>
     </div>
     <div class="wrap">
-      <h1 class="intro">Wildner Visuals</h1>
-      <p class="intro d1">Geschichten in Bildern und Bewegtbild erzählen. Dazu kleine Apps bauen und mit dem Lasergravierer Holz veredeln.</p>
+      <div class="buehne-kopf intro">
+        <h1>Wildner Visuals</h1>
+        <p>Geschichten in Bildern und Bewegtbild erzählen. Dazu kleine Apps bauen und mit dem Lasergravierer Holz veredeln.</p>
+      </div>
+      <figure class="film-buehne intro d1" id="film">
+        <div class="video-wrap">
+          <iframe id="heldfilm" title="Warum ich filme – Wildner Visuals" allow="autoplay; encrypted-media; picture-in-picture; fullscreen" allowfullscreen></iframe>
+        </div>
+        <figcaption>
+          <span class="film-titel"><strong>Warum ich filme</strong> Am Ende zählt das Gefühl.</span>
+          <button type="button" class="ton" id="ton" aria-pressed="false">Ton an</button>
+        </figcaption>
+        <noscript><a href="https://youtu.be/PPUfjIUfLaw">„Warum ich filme“ auf YouTube ansehen</a></noscript>
+      </figure>
       <div class="actions intro d2">
         <a class="btn" href="#galerie">Bilder ansehen</a>
         <a class="btn ghost" href="#kontakt">Projekt anfragen</a>
       </div>
       <p class="kanaele intro d2"><a href="https://www.youtube.com/channel/UCmPkaFmgpSmvKLMbgNI3Xng" target="_blank" rel="noopener">YouTube</a><a href="https://www.instagram.com/wildnernes/" target="_blank" rel="noopener">Instagram @wildnernes</a></p>
     </div>
-    <a class="scroll-hinweis" href="#galerie" aria-label="Weiter zur Galerie"></a>
   </section>
 
   <section id="galerie" class="flush" aria-labelledby="galerie-titel">
@@ -531,19 +569,6 @@ header.top.schatten { background: #11140f; box-shadow: none; border-bottom-color
         <figure data-ar="1.7778" data-kat="film" class="film titelkarte"><button type="button" data-youtube="PPUfjIUfLaw" data-text="Film „Warum ich filme“ (lädt von YouTube)"><span class="karte-titel">Warum ich filme</span><span class="karte-art">Film auf YouTube</span></button></figure>
         <figure data-ar="0.8000" data-kat="film" class="film"><button type="button" data-video="bilder/holz-laser.mp4" data-text="Gravierter Holzanhänger, kurze Schleife"><img src="bilder/holz-laser-720.webp" alt="Video: gravierter Holzanhänger" loading="lazy" decoding="async"></button></figure>
       </div>
-    </div>
-  </section>
-
-  <section id="film" aria-labelledby="film-titel">
-    <div class="wrap">
-      <div class="reveal">
-        <h2 id="film-titel">Warum ich filme</h2>
-        <p class="lead">Geschichten erzählen, die bleiben. Am Ende zählt das Gefühl.</p>
-      </div>
-      <div class="video-wrap reveal" style="margin-top:36px;">
-        <iframe data-src="https://www.youtube-nocookie.com/embed/PPUfjIUfLaw?autoplay=1&mute=1&loop=1&playlist=PPUfjIUfLaw&controls=1&playsinline=1&rel=0&modestbranding=1" title="Warum ich filme – Wildner Visuals" allow="autoplay; encrypted-media; picture-in-picture" allowfullscreen loading="lazy"></iframe>
-      </div>
-      <p class="video-cap reveal">Das Video läuft stumm an. Ton einfach über das Player-Symbol einschalten. <a href="https://youtu.be/PPUfjIUfLaw" target="_blank" rel="noopener">Auf YouTube öffnen</a></p>
     </div>
   </section>
 
@@ -743,23 +768,32 @@ header.top.schatten { background: #11140f; box-shadow: none; border-bottom-color
       }, 6000);
     }
 
-    // Video und Holz-Schleife erst laden, wenn sie in die Nähe kommen
-    var yt = document.querySelector('iframe[data-src]');
+    // Film ganz oben: läuft sofort und stumm, Ton auf Knopfdruck
+    var film = document.getElementById('heldfilm'), tonKnopf = document.getElementById('ton');
+    var ruhig = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    film.src = 'https://www.youtube-nocookie.com/embed/PPUfjIUfLaw?enablejsapi=1&mute=1&loop=1&playlist=PPUfjIUfLaw&playsinline=1&rel=0&autoplay=' + (ruhig ? 0 : 1);
+    function filmBefehl(name, werte) { film.contentWindow.postMessage(JSON.stringify({ event: 'command', func: name, args: werte || [] }), 'https://www.youtube-nocookie.com'); }
+    function tonSetzen(an) {
+      if (an) { filmBefehl('seekTo', [0, true]); filmBefehl('unMute'); filmBefehl('playVideo'); } else filmBefehl('mute');
+      tonKnopf.setAttribute('aria-pressed', an); tonKnopf.textContent = an ? 'Ton aus' : 'Ton an';
+    }
+    tonKnopf.addEventListener('click', function () { tonSetzen(tonKnopf.getAttribute('aria-pressed') !== 'true'); });
+    // Öffnet jemand einen Film in der Galerie, soll oben nichts weiterlärmen
+    document.addEventListener('click', function (e) { if (e.target.closest('[data-youtube]')) tonSetzen(false); });
+
+    // Holz-Schleife erst laden, wenn sie in die Nähe kommt
     var holz = document.querySelector('.wood-media video');
     if ('IntersectionObserver' in window) {
       var mio = new IntersectionObserver(function (es) {
         es.forEach(function (e) {
-          if (e.target === yt && e.isIntersecting) { yt.src = yt.getAttribute('data-src'); yt.removeAttribute('data-src'); mio.unobserve(yt); }
           if (e.target === holz) {
             if (e.isIntersecting && !window.matchMedia('(prefers-reduced-motion: reduce)').matches) { var pr = holz.play(); if (pr && pr.catch) pr.catch(function () {}); }
             else if (!e.isIntersecting) holz.pause();
           }
         });
       }, { rootMargin: '300px 0px' });
-      if (yt) mio.observe(yt);
       if (holz) mio.observe(holz);
     } else {
-      if (yt) yt.src = yt.getAttribute('data-src');
       if (holz) holz.setAttribute('autoplay', '');
     }
 
