@@ -3,6 +3,13 @@
 Live: https://wildner-visuals.github.io/wildner-visuals/
 Aufbau: eine Seite (`index.html`) mit Stil und Skript darin, dazu `agb.html`. Kein Bauschritt, kein Service Worker.
 
+## 18. Dezember 2026: Kurze Startseite, Rubriken einzeln
+
+- Start: Logo, Film, zwei gegenläufige Fotostreifen, Rubrik-Kacheln. Jede Rubrik (Galerie, Foto & Video, Bearbeitung, Apps, Holz, Kontakt) öffnet als eigene Ansicht (`ansichten.js`, `ansichten.css`), Adresse mit `#name`, Zurück-Taste geht.
+- Laser graviert jetzt das Logo mit Schriftzug statt „WV“.
+- Warum: Die Seite war zu lang (Julius). Er hat direkte Veröffentlichung verlangt und prüft auf der öffentlichen Seite.
+- Offen: ausführlichere Texte je Rubrik (bisher nur die vorhandenen, nichts erfunden); Prüfung am echten Handy.
+
 ## 18. Dezember 2026: Logo (live, freigegeben)
 
 Das neue Logo (W mit Blende) oben links und groß im Startbereich, dort mit Einflug-Animation. `logo.css`, `logo.svg` (aus dem Bildschirmfoto nachgezeichnet), Schrift Montserrat.

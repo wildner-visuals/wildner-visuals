@@ -1,0 +1,27 @@
+/* ---- Kurze Startseite, Rubriken als eigene Ansichten (18. Dezember 2026). Ohne JavaScript steht alles untereinander. ---- */
+.weg { display: none !important; }
+
+/* Zwei Fotostreifen */
+.streifen { padding: 30px 0 44px; }
+.streifen .band { display: block; }
+.streifen .zurueck-band { margin-top: 14px; transform: rotate(1.2deg); }
+.streifen .zurueck-band .lauf { animation-direction: reverse; animation-duration: 85s; }
+
+/* Rubriken */
+#rubriken { padding: 40px 0 80px; }
+.kacheln { display: grid; grid-template-columns: repeat(2, 1fr); gap: 14px; }
+.kachel { position: relative; display: flex; align-items: flex-end; min-height: 230px; overflow: hidden; border-radius: 14px; border: 1px solid var(--line); background: var(--bg-2); color: var(--text); }
+.kachel:hover { text-decoration: none; border-color: rgba(217,164,65,.6); }
+.kachel.breit-k { grid-column: 1 / -1; }
+.kachel img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; transition: transform .8s var(--ease); }
+.kachel:hover img { transform: scale(1.05); }
+.kachel.linien { background: var(--bg-2) url('bilder/hoehenlinien.svg') center / 700px; min-height: 170px; }
+.kachel span { position: relative; width: 100%; padding: 56px 22px 18px; background: linear-gradient(transparent, rgba(12,14,11,.9)); }
+.kachel strong { display: block; font-family: var(--serif); font-weight: 400; font-size: 1.7rem; line-height: 1.15; }
+.kachel strong::after { content: " →"; color: var(--accent); }
+.kachel em { font-style: normal; color: #c9cfc4; font-size: .95rem; }
+@media (max-width: 600px) { .kacheln { grid-template-columns: 1fr; } .kachel { min-height: 180px; } .kachel.linien { min-height: 130px; } #rubriken { padding: 20px 0 56px; } }
+
+/* Einzelansicht */
+.zur-start { display: inline-flex; align-items: center; min-height: 44px; margin-bottom: 18px; color: var(--muted); }
+body.einzeln main > section { border-top: 0; padding-top: 34px; min-height: 80vh; }

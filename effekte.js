@@ -16,21 +16,24 @@
   }
   addEventListener('scroll', stand, { passive: true }); stand();
 
-  // Filmstreifen aus den Galeriebildern (jedes vierte), doppelt für die nahtlose Schleife
-  var bilder = [].slice.call(document.querySelectorAll('.masonry img')).filter(function (_, i) { return i % 4 === 1; });
-  var lauf = document.querySelector('.streifen .lauf');
-  [0, 1].forEach(function () {
-    bilder.forEach(function (b) {
-      var i = document.createElement('img');
-      i.src = b.getAttribute('src'); i.alt = ''; i.loading = 'lazy'; i.decoding = 'async';
-      // Breite steht vorab fest, sonst springt die Schleife beim Nachladen
-      i.style.aspectRatio = b.closest('figure').getAttribute('data-ar');
-      lauf.append(i);
+  // Zwei Filmstreifen aus den Galeriebildern, gegenläufig, je doppelt für die nahtlose Schleife
+  var alle = [].slice.call(document.querySelectorAll('.masonry img'));
+  [].forEach.call(document.querySelectorAll('.streifen .lauf'), function (lauf, reihe) {
+    var bilder = alle.filter(function (_, i) { return i % 4 === reihe * 2 + 1; });
+    [0, 1].forEach(function () {
+      bilder.forEach(function (b) {
+        var i = document.createElement('img');
+        i.src = b.getAttribute('src'); i.alt = ''; i.loading = 'lazy'; i.decoding = 'async';
+        // Breite steht vorab fest, sonst springt die Schleife beim Nachladen
+        i.style.aspectRatio = b.closest('figure').getAttribute('data-ar');
+        lauf.append(i);
+      });
     });
   });
+  var streifen = document.querySelector('.streifen');
   if (kann) new IntersectionObserver(function (es) {
-    lauf.parentNode.parentNode.classList.toggle('steht', !es[0].isIntersecting);
-  }).observe(lauf.parentNode.parentNode);
+    streifen.classList.toggle('steht', !es[0].isIntersecting);
+  }).observe(streifen);
 
   // Galeriebilder nacheinander einblenden
   if (kann && !ruhig) {
@@ -53,18 +56,24 @@
   var wege = [].slice.call(brand.querySelectorAll('.spur-holz'));
   var punkt = brand.querySelector('.punkt');
   if (ruhig || !kann) return;
-  var laengen = wege.map(function (w) { var l = w.getTotalLength(); w.style.strokeDasharray = l + ' ' + l; w.style.strokeDashoffset = l; return l; });
+  function matrix(w) { var t = w.transform.baseVal.consolidate(); return t && t.matrix; }
+  var laengen;
+  wege.forEach(function (w) { w.setAttribute('visibility', 'hidden'); });
   sobald(brand, function () {
     var i = 0, start = null;
+    laengen = wege.map(function (w) { var l = w.getTotalLength(); w.style.strokeDasharray = l + ' ' + l; w.style.strokeDashoffset = l; w.removeAttribute('visibility'); return l; });
+    brand.classList.add('laeuft');
     brand.classList.add('brennt');
     requestAnimationFrame(function bild(t) {
       if (start === null) start = t;
-      var weit = Math.min((t - start) * 0.42, laengen[i]);
+      var m = matrix(wege[i]);
+      var weit = Math.min((t - start) * 0.5 / (m ? m.a : 1), laengen[i]);
       wege[i].style.strokeDashoffset = laengen[i] - weit;
       var p = wege[i].getPointAtLength(weit);
+      if (m) p = p.matrixTransform(m);
       punkt.setAttribute('transform', 'translate(' + p.x + ' ' + p.y + ')');
       if (weit >= laengen[i]) { i++; start = null; }
-      if (i < wege.length) requestAnimationFrame(bild); else brand.classList.remove('brennt');
+      if (i < wege.length) requestAnimationFrame(bild); else { brand.classList.remove('brennt'); brand.classList.remove('laeuft'); }
     });
-  }, '0px 0px -30% 0px');
+  }, '0px 0px -10% 0px');
 })();
