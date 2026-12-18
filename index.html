@@ -433,6 +433,7 @@ section h2 { font-size: clamp(2.2rem, 5vw, 3.6rem); }
   <link rel="stylesheet" href="effekte.css">
   <link rel="stylesheet" href="logo.css">
   <link rel="stylesheet" href="ansichten.css">
+  <link rel="stylesheet" href="apps.css">
   <noscript><style>.reveal{opacity:1;transform:none}.masonry img{opacity:1}.masonry figure{width:100%}.reveal:not(.in) h2::before{width:auto}</style></noscript>
 </head>
 <body>
@@ -493,7 +494,7 @@ section h2 { font-size: clamp(2.2rem, 5vw, 3.6rem); }
         <a class="kachel breit-k" href="#galerie"><img src="bilder/galerie/klein/dji-0022.webp" alt="" loading="lazy" decoding="async"><span><strong>Galerie</strong><em>Alle Fotos ansehen</em></span></a>
         <a class="kachel " href="#foto-video"><img src="bilder/foto-video-800.webp" alt="" loading="lazy" decoding="async"><span><strong>Foto &amp; Video</strong><em>Outdoor, Porträts, Events</em></span></a>
         <a class="kachel " href="#bearbeitung"><img src="bilder/bearbeitung-800.webp" alt="" loading="lazy" decoding="async"><span><strong>Bearbeitung</strong><em>Fotolook und Videoschnitt</em></span></a>
-        <a class="kachel linien" href="#apps"><span><strong>Indie-Apps</strong><em>Selbst gebaute Web-Apps</em></span></a>
+        <a class="kachel code" href="#apps"><canvas class="regen" aria-hidden="true"></canvas><i class="ringe" aria-hidden="true"></i><span><strong>Indie-Apps</strong><em>Selbst gebaute Web-Apps</em></span></a>
         <a class="kachel " href="#holz"><img src="bilder/holz-laser-720.webp" alt="" loading="lazy" decoding="async"><span><strong>Holz &amp; Laser</strong><em>Gravuren und Holzarbeiten</em></span></a>
         <a class="kachel linien breit-k" href="#kontakt"><span><strong>Kontakt</strong><em>Projekt anfragen</em></span></a>
     </div>
@@ -654,24 +655,59 @@ section h2 { font-size: clamp(2.2rem, 5vw, 3.6rem); }
         <h2>Indie-Apps</h2>
         <p class="lead">Kleine Web-Apps, die ich selbst baue. Praktisch, schnell, auf dem Handy wie am Rechner.</p>
       </div>
-      <div class="apps reveal">
+      <div class="hud" aria-hidden="true"><canvas class="regen"></canvas><div class="namen"></div></div>
+      <div class="apps">
+        <div class="ohne">
+          <h3>Jarvis</h3>
+          <p>Mein Startbildschirm für alle Apps, mit Terminen, Ideen und Chat.</p>
+        </div>
         <div>
-          <svg class="zeichen" viewBox="0 0 48 48" aria-hidden="true"><rect x="8" y="15" width="32" height="27" rx="4" pathLength="1"/><path d="M18 15V8h12v7" pathLength="1"/><path d="M17 28l5 5 10-10" pathLength="1"/></svg>
           <h3><a href="https://wildner-visuals.github.io/vergissmeinnicht/">Vergissmeinnicht</a></h3>
           <p>Packliste für Reisen mit Wetter und Rückreise-Check.</p>
-          <span class="soon">Beta-Testphase</span>
         </div>
         <div>
-          <svg class="zeichen" viewBox="0 0 48 48" aria-hidden="true"><path d="M5 23L24 8l19 15" pathLength="1"/><path d="M10 20v21h28V20" pathLength="1"/><path d="M20 41V29h8v12" pathLength="1"/></svg>
           <h3><a href="https://wildner-visuals.github.io/haus-cockpit/">Haus-Cockpit</a></h3>
           <p>Wartung und Termine für Haus und Camper.</p>
-          <span class="soon">Beta-Testphase</span>
         </div>
         <div>
-          <svg class="zeichen" viewBox="0 0 48 48" aria-hidden="true"><circle cx="24" cy="24" r="18" pathLength="1"/><path d="M24 6l9 16M40 15l-18 1M40 33l-9-16M24 42l-9-16M8 33l18-1M8 15l9 16" pathLength="1"/></svg>
           <h3><a href="https://wildner-visuals.github.io/wochenbild/">Foto-Challenge</a></h3>
           <p>Wöchentliche Fotoaufgaben zum Mitmachen.</p>
-          <span class="soon">Beta-Testphase</span>
+        </div>
+        <div class="ohne">
+          <h3>To-Do</h3>
+          <p>Aufgaben sammeln und abhaken.</p>
+        </div>
+        <div class="ohne">
+          <h3>Habit-Tracker</h3>
+          <p>Gewohnheiten festhalten und dranbleiben.</p>
+        </div>
+        <div class="ohne">
+          <h3>Kochbuch</h3>
+          <p>Rezepte nach Gerät sortiert, mit Notizen und Fotos.</p>
+        </div>
+        <div class="ohne">
+          <h3>Bug-Out-Bag</h3>
+          <p>Notfallrucksack und Notvorrat, Ablaufdaten im Blick.</p>
+        </div>
+        <div class="ohne">
+          <h3>Bucket-Shot</h3>
+          <p>Shotlist für Videos: planen, abhaken, B-Roll ergänzen.</p>
+        </div>
+        <div class="ohne">
+          <h3>Level IRL</h3>
+          <p>Spielzeit eintragen, echte Quests lösen, aufleveln.</p>
+        </div>
+        <div class="ohne">
+          <h3>Rauchfrei</h3>
+          <p>Begleiter für den Rauchstopp.</p>
+        </div>
+        <div class="ohne">
+          <h3>Finanzrechner</h3>
+          <p>Haushalt und Finanzen für zwei, Daten nur auf dem Gerät.</p>
+        </div>
+        <div class="ohne">
+          <h3>Tagebuch</h3>
+          <p>Schreiben, nachlesen, als Zusammenfassung drucken.</p>
         </div>
       </div>
     </div>
@@ -1110,6 +1146,7 @@ section h2 { font-size: clamp(2.2rem, 5vw, 3.6rem); }
 
 <script src="ziehen.js"></script>
 <script src="effekte.js"></script>
+<script src="apps.js" defer></script>
 <script src="ansichten.js"></script>
 <button type="button" id="nach-oben" aria-label="Nach oben" hidden style="position:fixed;right:16px;bottom:calc(16px + env(safe-area-inset-bottom));z-index:50;width:48px;height:48px;border:0;border-radius:50%;background:#d9a441;color:#161a15;font-size:22px;box-shadow:0 6px 20px rgba(0,0,0,.3);cursor:pointer">↑</button>
 <script>
