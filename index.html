@@ -26,8 +26,8 @@
   <link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,500&family=Inter:wght@400;500&display=swap" media="print" onload="this.media='all'">
-  <noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,500&family=Inter:wght@400;500&display=swap"></noscript>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,500&family=Inter:wght@400;500&family=Montserrat:wght@500;700&display=swap" media="print" onload="this.media='all'">
+  <noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,500&family=Inter:wght@400;500&family=Montserrat:wght@500;700&display=swap"></noscript>
   <title>Wildner Visuals</title>
   <link rel="preload" as="image" href="bilder/foto-1-handy.webp" type="image/webp" media="(max-width: 860px)" fetchpriority="high">
 <link rel="preload" as="image" href="bilder/foto-1.webp" type="image/webp" media="(min-width: 861px)" fetchpriority="high">
@@ -431,13 +431,14 @@ section h2 { font-size: clamp(2.2rem, 5vw, 3.6rem); }
 @media (min-width: 721px) and (max-height: 760px) { .hero .wrap { padding-top: 68px; } .hero .buehne-kopf p { display: none; } .hero h1 { font-size: 2.6rem; } .film-buehne { margin-top: 14px; } .hero .wrap { min-width: min(100%, 700px); } }
 </style>
   <link rel="stylesheet" href="effekte.css">
+  <link rel="stylesheet" href="logo.css">
   <noscript><style>.reveal{opacity:1;transform:none}.masonry img{opacity:1}.masonry figure{width:100%}.reveal:not(.in) h2::before{width:auto}</style></noscript>
 </head>
 <body>
 
 <header class="top">
   <div class="wrap">
-    <a class="logo" href="#top">Wildner Visuals</a>
+    <a class="logo" href="#top" aria-label="Wildner Visuals, nach oben"><svg class="marke klein" viewBox="50 55 1180 655" aria-hidden="true"><path class="arm" pathLength="1" d="M402 290L308 135Q282 89 232 89H82L405 645Q430 690 475 690T546 648L736 326"/><path class="arm" pathLength="1" d="M882 290L976 135Q1002 89 1052 89H1202L878 645Q853 690 808 690T738 648L678 549"/><g class="blende"><path pathLength="1" d="M584 532A226 226 0 1 1 694 536"/><circle pathLength="1" cx="642" cy="314" r="93"/><path class="lamelle" pathLength="1" d="M654 94L546 288"/><path class="lamelle" pathLength="1" d="M590 219H860"/><path class="lamelle" pathLength="1" d="M724 230L844 440"/><path class="lamelle" pathLength="1" d="M427 409H688"/><path class="lamelle" pathLength="1" d="M459 196L566 386"/></g></svg><span class="wort"><b>Wildner</b><i>Visuals</i></span></a>
     <nav aria-label="Abschnitte">
       <a href="#galerie">Galerie</a>
       <a href="#foto-video">Foto &amp; Video</a>
@@ -460,7 +461,7 @@ section h2 { font-size: clamp(2.2rem, 5vw, 3.6rem); }
     </div>
     <div class="wrap">
       <div class="buehne-kopf intro">
-        <h1>Wildner Visuals</h1>
+        <h1 class="signet" aria-label="Wildner Visuals"><svg class="marke held" viewBox="50 55 1180 655" aria-hidden="true"><path class="arm" pathLength="1" d="M402 290L308 135Q282 89 232 89H82L405 645Q430 690 475 690T546 648L736 326"/><path class="arm" pathLength="1" d="M882 290L976 135Q1002 89 1052 89H1202L878 645Q853 690 808 690T738 648L678 549"/><g class="blende"><path pathLength="1" d="M584 532A226 226 0 1 1 694 536"/><circle pathLength="1" cx="642" cy="314" r="93"/><path class="lamelle" pathLength="1" d="M654 94L546 288"/><path class="lamelle" pathLength="1" d="M590 219H860"/><path class="lamelle" pathLength="1" d="M724 230L844 440"/><path class="lamelle" pathLength="1" d="M427 409H688"/><path class="lamelle" pathLength="1" d="M459 196L566 386"/></g></svg><span class="wort" aria-hidden="true"><b><span style="--n:0">W</span><span style="--n:1">i</span><span style="--n:2">l</span><span style="--n:3">d</span><span style="--n:4">n</span><span style="--n:5">e</span><span style="--n:6">r</span></b><i><span style="--n:7">V</span><span style="--n:8">i</span><span style="--n:9">s</span><span style="--n:10">u</span><span style="--n:11">a</span><span style="--n:12">l</span><span style="--n:13">s</span></i></span></h1>
         <p>Geschichten in Bildern und Bewegtbild erzählen. Dazu kleine Apps bauen und mit dem Lasergravierer Holz veredeln.</p>
       </div>
       <figure class="film-buehne intro d1" id="film">
