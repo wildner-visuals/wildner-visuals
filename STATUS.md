@@ -3,11 +3,11 @@
 Live: https://wildner-visuals.github.io/wildner-visuals/
 Aufbau: eine Seite (`index.html`) mit Stil und Skript darin, dazu `agb.html`. Kein Bauschritt, kein Service Worker.
 
-## 18. Dezember 2026: Logo (Entwurf, noch nicht live)
+## 18. Dezember 2026: Logo (live, freigegeben)
 
-Zweig `entwurf-logo-2026-12-18`. Das neue Logo (W mit Blende) oben links und groß im Startbereich, dort mit Einflug-Animation. `logo.css`, `logo.svg` (aus dem Bildschirmfoto nachgezeichnet), Schrift Montserrat.
+Das neue Logo (W mit Blende) oben links und groß im Startbereich, dort mit Einflug-Animation. `logo.css`, `logo.svg` (aus dem Bildschirmfoto nachgezeichnet), Schrift Montserrat.
 - Warum: Julius hat sich das Logo erstellen lassen und will es animiert auf der Seite.
-- Offen: Freigabe von Julius; Originaldatei des Logos; App-Symbol, Favicon und Teilen-Bild zeigen noch das alte „WV“.
+- Offen: Originaldatei des Logos; App-Symbol, Favicon und Teilen-Bild zeigen noch das alte „WV“.
 
 ## 18. Dezember 2026: Grafik und Bewegung (live, von Julius freigegeben)
 
