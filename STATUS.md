@@ -74,9 +74,9 @@ In `index.html` eine `figure` mit `data-ar` (Breite geteilt durch Höhe) und `da
 - Suchmaschinen sind weiterhin ausgeschlossen (`noindex`).
 - Schriften kommen von Google, der eingebettete Film von YouTube.
 
-## 18. Dezember 2026: Apps-Grafik (Entwurf, Zweig `entwurf-apps-2026-12-18`, NICHT live)
+## 18. Dezember 2026: Apps-Grafik (live, freigegeben)
 
 - Kachel „Indie-Apps“ mit Code-Regen und Ringen; Apps-Ansicht mit wandernden Namen und 13 Karten (Titel, Kurzbeschreibung), ohne „Beta-Testphase“. `apps.js`, `apps.css`.
 - Warum: Julius will auch hier ein Bild wie bei den anderen Kacheln und alle Apps sehen.
 - Weggelassen: Für dich, Unterstützung, Anouk-App, Lougenuss-Cockpit, Lager (privat oder intern). Verlinkt nur die drei bisher verlinkten.
-- Offen: seine Freigabe.
+- Offen: Prüfung am echten Handy.
