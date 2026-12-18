@@ -3,6 +3,13 @@
 Live: https://wildner-visuals.github.io/wildner-visuals/
 Aufbau: eine Seite (`index.html`) mit Stil und Skript darin, dazu `agb.html`. Kein Bauschritt, kein Service Worker.
 
+## 18. Dezember 2026: Grafik und Bewegung (Entwurf, noch nicht live)
+
+Liegt auf dem Zweig `entwurf-grafik-2026-12-18`, neue Dateien `effekte.css` und `effekte.js`.
+- Sucher-Rahmen um den Film, Filmstreifen nach der Galerie, Galeriebilder kommen nacheinander, gezeichnete Symbole, Schnitt-Zeitleiste, Laser-Gravur auf Holz, Fortschrittslinie oben.
+- Warum: Die Seite soll cooler und ansprechender wirken (Julius). Alle Motive kommen aus Foto, Schnitt und Holz; keine erfundenen Zahlen oder Bilder.
+- Offen: Freigabe von Julius, weil Gestaltung erst nach Vorschau live geht. Am echten Handy noch nicht geprüft.
+
 ## 18. Dezember 2026: Galerie nur Fotos
 
 - Die zwei Filme und der Filter „Filme“ sind aus der Galerie raus. Warum: In der Galerie sollen nur Fotos sein (Julius). Der Film im Startbereich und die Laser-Schleife bei „Holz“ bleiben.

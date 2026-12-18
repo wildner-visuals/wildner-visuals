@@ -430,6 +430,7 @@ section h2 { font-size: clamp(2.2rem, 5vw, 3.6rem); }
 }
 @media (min-width: 721px) and (max-height: 760px) { .hero .wrap { padding-top: 68px; } .hero .buehne-kopf p { display: none; } .hero h1 { font-size: 2.6rem; } .film-buehne { margin-top: 14px; } .hero .wrap { min-width: min(100%, 700px); } }
 </style>
+  <link rel="stylesheet" href="effekte.css">
   <noscript><style>.reveal{opacity:1;transform:none}.masonry img{opacity:1}.masonry figure{width:100%}.reveal:not(.in) h2::before{width:auto}</style></noscript>
 </head>
 <body>
@@ -463,9 +464,9 @@ section h2 { font-size: clamp(2.2rem, 5vw, 3.6rem); }
         <p>Geschichten in Bildern und Bewegtbild erzählen. Dazu kleine Apps bauen und mit dem Lasergravierer Holz veredeln.</p>
       </div>
       <figure class="film-buehne intro d1" id="film">
-        <div class="video-wrap">
+        <div class="sucher"><div class="video-wrap">
           <iframe id="heldfilm" title="Warum ich filme – Wildner Visuals" allow="autoplay; encrypted-media; picture-in-picture; fullscreen" allowfullscreen></iframe>
-        </div>
+        </div></div>
         <figcaption>
           <span class="film-titel"><strong>Warum ich filme</strong> Am Ende zählt das Gefühl.</span>
           <button type="button" class="ton" id="ton" aria-pressed="false">Ton an</button>
@@ -561,6 +562,8 @@ section h2 { font-size: clamp(2.2rem, 5vw, 3.6rem); }
     </div>
   </section>
 
+  <div class="streifen" aria-hidden="true"><div class="band"><div class="lauf"></div></div></div>
+
   <section id="foto-video">
     <div class="wrap">
       <div class="feature reveal">
@@ -576,14 +579,17 @@ section h2 { font-size: clamp(2.2rem, 5vw, 3.6rem); }
 
       <div class="services reveal">
         <div>
+          <svg class="zeichen" viewBox="0 0 48 48" aria-hidden="true"><path d="M6 15h9l4-6h10l4 6h9v24H6z" pathLength="1"/><circle cx="24" cy="26" r="8" pathLength="1"/></svg>
           <h3>Fotografie</h3>
           <p>Porträts, Outdoor und Momente, die man sonst verpasst.</p>
         </div>
         <div>
+          <svg class="zeichen" viewBox="0 0 48 48" aria-hidden="true"><rect x="5" y="14" width="27" height="21" rx="3" pathLength="1"/><path d="M32 21l11-6v19l-11-6" pathLength="1"/><circle cx="13" cy="9" r="4" pathLength="1"/><circle cx="24" cy="9" r="4" pathLength="1"/></svg>
           <h3>Videografie</h3>
           <p>Filme und Reels für Marken, Events und eigene Geschichten.</p>
         </div>
         <div>
+          <svg class="zeichen" viewBox="0 0 48 48" aria-hidden="true"><path d="M6 40L24 10l18 30z" pathLength="1"/><path d="M24 24l-8 16M24 24l8 16" pathLength="1"/><path d="M24 10V4l8 3-8 3" pathLength="1"/></svg>
           <h3>Events</h3>
           <p>Dokumentation und Content vom Event bis zum fertigen Clip.</p>
         </div>
@@ -616,6 +622,13 @@ section h2 { font-size: clamp(2.2rem, 5vw, 3.6rem); }
         </ul>
         <a class="weiter" href="#kontakt" data-art="Fotobearbeitung">Bearbeitung anfragen</a>
       </div>
+      <div class="schnitt" style="grid-column:1/-1" aria-hidden="true">
+        <div class="zeit"><span>00:00</span><span>00:15</span><span>00:30</span><span>00:45</span><span>01:00</span></div>
+        <div class="spur"><i class="leer" style="--l:2"></i><i style="--l:3;--f:#d9a441;--v:0.12s"></i><i class="leer" style="--l:5"></i><i style="--l:2;--f:#d9a441;--v:0.36s"></i><i class="leer" style="--l:4"></i></div>
+        <div class="spur"><i style="--l:3;--f:#5e7d63;--v:0.00s"></i><i style="--l:2;--f:#7d9a70;--v:0.12s"></i><i style="--l:4;--f:#4f6b6e;--v:0.24s"></i><i style="--l:1.5;--f:#8a5a33;--v:0.36s"></i><i style="--l:3;--f:#5e7d63;--v:0.48s"></i><i style="--l:2.5;--f:#7d9a70;--v:0.60s"></i></div>
+        <div class="spur audio"><i style="--l:5;--f:#aab1a4;--v:0.00s"></i><i style="--l:3;--f:#c9cfc4;--v:0.12s"></i><i style="--l:8;--f:#aab1a4;--v:0.24s"></i></div>
+        <span class="kopfnadel"></span>
+      </div>
     </div>
   </section>
 
@@ -627,16 +640,19 @@ section h2 { font-size: clamp(2.2rem, 5vw, 3.6rem); }
       </div>
       <div class="apps reveal">
         <div>
+          <svg class="zeichen" viewBox="0 0 48 48" aria-hidden="true"><rect x="8" y="15" width="32" height="27" rx="4" pathLength="1"/><path d="M18 15V8h12v7" pathLength="1"/><path d="M17 28l5 5 10-10" pathLength="1"/></svg>
           <h3><a href="https://wildner-visuals.github.io/vergissmeinnicht/">Vergissmeinnicht</a></h3>
           <p>Packliste für Reisen mit Wetter und Rückreise-Check.</p>
           <span class="soon">Beta-Testphase</span>
         </div>
         <div>
+          <svg class="zeichen" viewBox="0 0 48 48" aria-hidden="true"><path d="M5 23L24 8l19 15" pathLength="1"/><path d="M10 20v21h28V20" pathLength="1"/><path d="M20 41V29h8v12" pathLength="1"/></svg>
           <h3><a href="https://wildner-visuals.github.io/haus-cockpit/">Haus-Cockpit</a></h3>
           <p>Wartung und Termine für Haus und Camper.</p>
           <span class="soon">Beta-Testphase</span>
         </div>
         <div>
+          <svg class="zeichen" viewBox="0 0 48 48" aria-hidden="true"><circle cx="24" cy="24" r="18" pathLength="1"/><path d="M24 6l9 16M40 15l-18 1M40 33l-9-16M24 42l-9-16M8 33l18-1M8 15l9 16" pathLength="1"/></svg>
           <h3><a href="https://wildner-visuals.github.io/wochenbild/">Foto-Challenge</a></h3>
           <p>Wöchentliche Fotoaufgaben zum Mitmachen.</p>
           <span class="soon">Beta-Testphase</span>
@@ -660,6 +676,25 @@ section h2 { font-size: clamp(2.2rem, 5vw, 3.6rem); }
         </ul>
         <a class="weiter" href="#kontakt" data-art="Holz &amp; Lasergravur">Gravur anfragen</a>
         <p class="shop">Shop auf Etsy, bald.</p>
+      </div>
+      <div class="brand" style="grid-column:1/-1">
+        <svg viewBox="0 0 1000 340" role="img" aria-label="Animation: Ein Laser graviert Berge, Sonne und das Zeichen WV in ein Holzbrett">
+          <defs>
+            <linearGradient id="holzfarbe" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#d2a66c"/><stop offset="1" stop-color="#b98a52"/></linearGradient>
+            <radialGradient id="glut"><stop offset="0" stop-color="#fff"/><stop offset=".25" stop-color="#ffd27a"/><stop offset="1" stop-color="#ff5a1f" stop-opacity="0"/></radialGradient>
+          </defs>
+          <rect width="1000" height="340" fill="url(#holzfarbe)"/>
+          <g fill="none" stroke="#8a5a33" stroke-width="1.5" opacity=".32">
+            <path d="M0 38C180 20 340 62 520 40S860 18 1000 44"/><path d="M0 92C200 108 300 70 500 90s330 24 500-6"/><path d="M0 150C150 135 380 178 560 156s300-30 440-4"/><path d="M0 214C220 232 330 188 540 214s320 16 460-8"/><path d="M0 268C160 254 400 296 600 272s280-20 400 6"/><path d="M0 314C250 330 420 300 620 318s260 6 380-8"/>
+          </g>
+          <circle cx="52" cy="170" r="17" fill="#161a15"/>
+          <path class="spur-holz" d="M130 270L290 112L352 176L450 70L610 270"/>
+          <path class="spur-holz" d="M252 150L280 165L292 146L312 168L326 150M416 106L440 122L452 104L470 126L484 111"/>
+          <path class="spur-holz" d="M130 270H610M200 292H540"/>
+          <path class="spur-holz" d="M590 90a34 34 0 1 1-68 0a34 34 0 1 1 68 0"/>
+          <path class="spur-holz" d="M670 130L698 224L724 158L750 224L778 130M800 130L842 224L884 130"/>
+          <g class="punkt"><circle r="22" fill="url(#glut)"/></g>
+        </svg>
       </div>
     </div>
   </section>
@@ -1021,6 +1056,7 @@ section h2 { font-size: clamp(2.2rem, 5vw, 3.6rem); }
 </script>
 
 <script src="ziehen.js"></script>
+<script src="effekte.js"></script>
 <button type="button" id="nach-oben" aria-label="Nach oben" hidden style="position:fixed;right:16px;bottom:calc(16px + env(safe-area-inset-bottom));z-index:50;width:48px;height:48px;border:0;border-radius:50%;background:#d9a441;color:#161a15;font-size:22px;box-shadow:0 6px 20px rgba(0,0,0,.3);cursor:pointer">↑</button>
 <script>
 (() => {

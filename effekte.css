@@ -1,0 +1,67 @@
+/* ---- Grafik und Bewegung (18. Dezember 2026). Ohne JavaScript bleibt alles sichtbar. ---- */
+
+/* Fortschritt beim Scrollen */
+.fortschritt { position: fixed; left: 0; top: 0; z-index: 20; width: 100%; height: 2px; background: var(--accent); transform: scaleX(0); transform-origin: left; pointer-events: none; }
+
+/* Sucher um den Film */
+.sucher { position: relative; }
+.sucher::after { content: ""; position: absolute; inset: -12px; pointer-events: none; --w: linear-gradient(var(--text), var(--text));
+  background: var(--w) 0 0 / 30px 2px, var(--w) 0 0 / 2px 30px, var(--w) 100% 0 / 30px 2px, var(--w) 100% 0 / 2px 30px,
+              var(--w) 0 100% / 30px 2px, var(--w) 0 100% / 2px 30px, var(--w) 100% 100% / 30px 2px, var(--w) 100% 100% / 2px 30px;
+  background-repeat: no-repeat; opacity: .85; animation: fokus 1.3s var(--ease) .5s both; }
+@keyframes fokus { from { inset: -44px; opacity: 0; } 60% { inset: -6px; opacity: 1; } to { inset: -12px; opacity: .85; } }
+@media (max-width: 720px) { .sucher::after { inset: -6px; animation: none; } }
+
+/* Filmstreifen */
+.streifen { overflow: hidden; padding: 40px 0; background: #11140f; }
+.streifen .band { margin: 0 -40px; padding: 18px 0; background: #070806; transform: rotate(-1.6deg); box-shadow: 0 24px 60px rgba(0,0,0,.45);
+  --loch: repeating-linear-gradient(90deg, transparent 0 9px, rgba(241,236,225,.55) 9px 19px, transparent 19px 28px);
+  background-image: var(--loch), var(--loch); background-size: 100% 7px; background-position: 0 6px, 0 calc(100% - 6px); background-repeat: no-repeat; }
+.streifen .lauf { display: flex; width: max-content; animation: lauf 70s linear infinite; }
+.streifen img { height: 170px; width: auto; margin-right: 8px; border-radius: 3px; flex: none; }
+.streifen.steht .lauf { animation-play-state: paused; }
+@keyframes lauf { to { transform: translateX(-50%); } }
+@media (max-width: 600px) { .streifen { padding: 26px 0; } .streifen img { height: 112px; } }
+
+/* Galerie: Bilder kommen nacheinander, Sucher beim Darüberfahren */
+.masonry figure.warte { opacity: 0; transform: translateY(26px) scale(.97); }
+.masonry figure { transition: opacity .7s var(--ease), transform .7s var(--ease); }
+@media (hover: hover) {
+  .masonry button::after { content: ""; position: absolute; inset: 22px; pointer-events: none; opacity: 0; --w: linear-gradient(#fff, #fff);
+    background: var(--w) 0 0 / 18px 2px, var(--w) 0 0 / 2px 18px, var(--w) 100% 0 / 18px 2px, var(--w) 100% 0 / 2px 18px,
+                var(--w) 0 100% / 18px 2px, var(--w) 0 100% / 2px 18px, var(--w) 100% 100% / 18px 2px, var(--w) 100% 100% / 2px 18px;
+    background-repeat: no-repeat; filter: drop-shadow(0 0 3px rgba(0,0,0,.6)); transition: opacity .25s ease, inset .35s var(--ease); }
+  .masonry button:hover::after, .masonry button:focus-visible::after { opacity: 1; inset: 10px; }
+}
+
+/* Gezeichnete Symbole */
+.zeichen { display: block; width: 46px; height: 46px; margin-bottom: 16px; fill: none; stroke: var(--accent); stroke-width: 1.6; stroke-linecap: round; stroke-linejoin: round; }
+.zeichen * { stroke-dasharray: 1; stroke-dashoffset: 0; transition: stroke-dashoffset 1.6s var(--ease) .35s; }
+.reveal:not(.in) .zeichen * { stroke-dashoffset: 1; }
+
+/* Schnitt-Zeitleiste */
+.schnitt { position: relative; margin-top: 52px; padding: 18px 18px 20px; border: 1px solid var(--line); border-radius: 14px; background: #11140f; overflow: hidden; }
+.spur { display: flex; gap: 4px; height: 30px; margin-top: 8px; }
+.spur i { flex: var(--l) 1 0; border-radius: 5px; background: var(--f); transform-origin: left; transition: transform .7s var(--ease) var(--v), opacity .7s ease var(--v); }
+.spur i.leer { background: none; }
+.schnitt:not(.in) .spur i { transform: scaleX(0); opacity: 0; }
+.spur.audio { height: 34px; }
+.spur.audio i { background: repeating-linear-gradient(90deg, var(--f) 0 2px, transparent 2px 5px); -webkit-mask: var(--welle); mask: var(--welle); --welle: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 20' preserveAspectRatio='none'%3E%3Cpath d='M0 9L6 4 11 8 17 1 24 7 30 3 38 9 45 2 52 8 60 5 67 0 74 7 81 3 90 8 100 6V14L90 12 81 17 74 13 67 20 60 15 52 12 45 18 38 11 30 17 24 13 17 19 11 12 6 16 0 11Z'/%3E%3C/svg%3E"); -webkit-mask-size: 100% 100%; mask-size: 100% 100%; }
+.zeit { display: flex; justify-content: space-between; color: var(--muted); font: 400 .75rem ui-monospace, Menlo, monospace; }
+.kopfnadel { position: absolute; top: 12px; bottom: 12px; left: 18px; width: 2px; background: var(--text); animation: nadel 9s linear infinite; }
+.kopfnadel::before { content: ""; position: absolute; left: -5px; top: -2px; border: 6px solid transparent; border-top-color: var(--text); }
+@keyframes nadel { to { left: calc(100% - 20px); } }
+.schnitt:not(.in) .kopfnadel { animation-play-state: paused; }
+
+/* Laser auf Holz */
+.brand { margin-top: 56px; border-radius: 14px; overflow: hidden; box-shadow: 0 24px 60px rgba(0,0,0,.4); }
+.brand svg { display: block; width: 100%; height: auto; }
+.brand .spur-holz { fill: none; stroke: #3a2010; stroke-width: 3.2; stroke-linecap: round; stroke-linejoin: round; }
+.brand .punkt { opacity: 0; }
+.brand.brennt .punkt { opacity: 1; }
+
+@media (prefers-reduced-motion: reduce) {
+  .fortschritt, .streifen .lauf, .kopfnadel { animation: none; }
+  .kopfnadel { display: none; }
+  .sucher::after { animation: none; }
+}
