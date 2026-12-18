@@ -3,6 +3,12 @@
 Live: https://wildner-visuals.github.io/wildner-visuals/
 Aufbau: eine Seite (`index.html`) mit Stil und Skript darin, dazu `agb.html`. Kein Bauschritt, kein Service Worker.
 
+## 18. Dezember 2026: Logo-Einflug länger und weicher (live, freigegeben)
+
+- `logo.css`: Einflug 2,4 s statt 1 s mit weichem Anlauf, kürzerer Weg; Linien, Blende und Buchstaben langsamer; alles steht nach rund 4,6 s.
+- Warum: Julius gefällt der Einflug, aber das Logo war „bumm, auf einmal da“.
+- Offen: flüssige Bewegung am echten Handy noch nicht geprüft.
+
 ## 18. Dezember 2026: Film mit Ton, ohne Drumherum
 
 - Film startet mit Ton, wo der Browser es erlaubt, sonst beim ersten Antippen. Warum: Browser (vor allem am Handy) sperren Ton ohne Antippen.
