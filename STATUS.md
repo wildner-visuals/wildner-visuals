@@ -80,3 +80,8 @@ In `index.html` eine `figure` mit `data-ar` (Breite geteilt durch Höhe) und `da
 - Warum: Julius will auch hier ein Bild wie bei den anderen Kacheln und alle Apps sehen.
 - Weggelassen: Für dich, Unterstützung, Anouk-App, Lougenuss-Cockpit, Lager (privat oder intern). Verlinkt nur die drei bisher verlinkten.
 - Offen: Prüfung am echten Handy.
+
+## 18. Dezember 2026: Apps-Texte geheimnisvoller (live)
+
+- Kurzbeschreibungen aller 13 Apps neu, nur die Sätze.
+- Warum: Julius will sie cooler und mysteriöser; direkt live verlangt.
