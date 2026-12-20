@@ -21,13 +21,13 @@ header.top .logo:hover { color: var(--text); }
 .marke.held .lamelle:nth-of-type(3) { animation-delay: 1.4s; }
 .marke.held .lamelle:nth-of-type(4) { animation-delay: 1.55s; }
 .marke.held .lamelle:nth-of-type(5) { animation-delay: 1.7s; }
-.signet .wort span { display: inline-block; animation: buchstabe 1.3s cubic-bezier(.25,.6,.2,1) both; animation-delay: calc(1.9s + var(--n) * .08s); text-shadow: 0 2px 24px rgba(0,0,0,.45); }
+.signet .wort span { display: inline-block; animation: buchstabe 1.3s cubic-bezier(.25,.6,.2,1) backwards; animation-delay: calc(1.9s + var(--n) * .08s); text-shadow: 0 2px 12px rgba(0,0,0,.35); }
 .buehne-kopf.intro { animation: none; }
 .buehne-kopf p { animation: fadeUp 1.4s var(--ease) 3.2s both; }
 @keyframes wusch { from { opacity: 0; transform: translateX(-34vw) scale(.8) skewX(-10deg); filter: drop-shadow(0 4px 18px rgba(0,0,0,.45)) blur(12px); } 55% { opacity: 1; } to { filter: drop-shadow(0 4px 18px rgba(0,0,0,.45)) blur(0); } }
 @keyframes zeichnen { from { stroke-dashoffset: 1; opacity: 0; } 5% { opacity: 1; } to { stroke-dashoffset: 0; } }
 @keyframes drehen { from { transform: rotate(-240deg) scale(.6); } }
-@keyframes buchstabe { from { opacity: 0; transform: translateY(.7em) rotate(6deg); filter: blur(6px); } }
+@keyframes buchstabe { from { opacity: 0; transform: translateY(.7em) rotate(6deg); filter: blur(6px); } to { opacity: 1; transform: none; filter: none; } }
 @media (min-width: 721px) and (max-height: 760px) { .hero h1.signet { flex-direction: row; justify-content: center; gap: 22px; font-size: 2.3rem; } .marke.held { width: 108px; } }
 @media (prefers-reduced-motion: reduce) { .marke.held, .marke.held *, .signet .wort span, .buehne-kopf p { animation: none; stroke-dasharray: none; } }
 /* Film und Ton-Knopf sollen trotz Logo auf den ersten Bildschirm passen */
