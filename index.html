@@ -1031,9 +1031,13 @@ section h2 { font-size: clamp(2.2rem, 5vw, 3.6rem); }
         zeige(sichtbar.indexOf(f));
         document.body.classList.add('gross-offen');
         box.showModal();
+        history.pushState({ gross: 1 }, '');
       });
     });
+    // Am Handy schließt „Zurück“ erst das Bild, nicht gleich die ganze Galerie
+    window.addEventListener('popstate', function () { if (box.open) box.close(); });
     box.addEventListener('close', function () {
+      if (history.state && history.state.gross) history.back();
       document.body.classList.remove('gross-offen');
       buehne.replaceChildren(); 
       sichtbar[n].querySelector('button').focus();
@@ -1043,7 +1047,10 @@ section h2 { font-size: clamp(2.2rem, 5vw, 3.6rem); }
       var url = location.href.split('#')[0] + '#galerie';
       var text = aktuellerText || 'Wildner Visuals';
       if (navigator.share) navigator.share({ title: 'Wildner Visuals', text: text, url: url }).catch(function () {});
-      else if (navigator.clipboard) navigator.clipboard.writeText(text + ' ' + url);
+      else if (navigator.clipboard) navigator.clipboard.writeText(text + ' ' + url).then(function () {
+        var k = box.querySelector('.teilen'); k.textContent = '✓';
+        setTimeout(function () { k.textContent = '⤴'; }, 1500);
+      });
     });
     box.querySelector('.zurueck').addEventListener('click', function () { zeige(n - 1); });
     box.querySelector('.vor').addEventListener('click', function () { zeige(n + 1); });

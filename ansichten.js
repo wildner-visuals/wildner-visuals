@@ -6,7 +6,10 @@
   seiten.forEach(function (s) {
     var a = document.createElement('a');
     a.href = '#top'; a.className = 'zur-start'; a.textContent = '← Zur Startseite';
-    s.firstElementChild.prepend(a);
+    // In zweispaltigen Ansichten steht der Link davor, sonst belegt er eine Spalte und alles verrutscht
+    var innen = s.firstElementChild;
+    if (innen.matches('.split, .contact')) { var zeile = document.createElement('div'); zeile.className = 'wrap'; zeile.append(a); s.prepend(zeile); }
+    else innen.prepend(a);
   });
   function zeige() {
     var id = location.hash.slice(1), einzeln = ids.indexOf(id) >= 0;

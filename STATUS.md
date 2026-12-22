@@ -3,6 +3,11 @@
 Live: https://wildner-visuals.github.io/wildner-visuals/
 Aufbau: eine Seite (`index.html`) mit Stil und Skript darin, dazu `agb.html`. Kein Bauschritt, kein Service Worker.
 
+## 22. Dezember 2026: tiefe Prüfung
+- Behoben: Am Computer waren „Bearbeitung“, „Holz“ und „Kontakt“ verrutscht (der Link „Zur Startseite“ belegte eine Spalte).
+- Neu: „Zurück“ am Handy schließt erst das große Foto. Kopieren beim Teilen zeigt ein Häkchen. AGB-Seite hat eine Beschreibung; Rechtstext unverändert.
+- Offen: Impressum und Datenschutzerklärung fehlen weiter; unbenutzte große JPG-Originale liegen im Repo (nichts gelöscht).
+
 ## 18. Dezember 2026: Logo-Einflug länger und weicher (live, freigegeben)
 
 - `logo.css`: Einflug 2,4 s statt 1 s mit weichem Anlauf, kürzerer Weg; Linien, Blende und Buchstaben langsamer; alles steht nach rund 4,6 s.
