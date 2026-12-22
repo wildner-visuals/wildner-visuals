@@ -3,6 +3,11 @@
 Live: https://wildner-visuals.github.io/wildner-visuals/
 Aufbau: eine Seite (`index.html`) mit Stil und Skript darin, dazu `agb.html`. Kein Bauschritt, kein Service Worker.
 
+## 22. Dezember 2026: Film erst nach Antippen
+- Der Film oben lädt erst nach „Film abspielen“; vorher geht keine Verbindung zu YouTube (youtube-nocookie). Neutraler Platzhalter statt Vorschaubild.
+- Warum: Julius hat so entschieden (Datenschutz). Ersetzt den automatischen Start vom 18. Dezember.
+- Offen: Ton-Start am echten iPhone prüfen (notfalls „Ton an“ antippen). Impressum und Datenschutz unverändert.
+
 ## 22. Dezember 2026: tiefe Prüfung
 - Behoben: Am Computer waren „Bearbeitung“, „Holz“ und „Kontakt“ verrutscht (der Link „Zur Startseite“ belegte eine Spalte).
 - Neu: „Zurück“ am Handy schließt erst das große Foto. Kopieren beim Teilen zeigt ein Häkchen. AGB-Seite hat eine Beschreibung; Rechtstext unverändert.

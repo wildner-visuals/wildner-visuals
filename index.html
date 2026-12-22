@@ -413,6 +413,12 @@ header.top.schatten { background: #11140f; box-shadow: none; border-bottom-color
 .film-buehne .video-wrap { border-radius: 14px; background: #0b0d0a; box-shadow: 0 0 0 1px rgba(217,164,65,.45), 0 30px 80px rgba(0,0,0,.55); }
 .film-buehne figcaption { display: flex; align-items: center; justify-content: space-between; gap: 14px; margin-top: 14px; text-align: left; color: var(--muted); font-size: .95rem; }
 .film-titel strong { display: block; font-family: var(--serif); font-weight: 400; font-size: 1.25rem; color: var(--text); }
+#filmstart { position: absolute; inset: 0; width: 100%; height: 100%; border: 0; cursor: pointer; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 8px; padding: 10px; background: radial-gradient(120% 90% at 50% 30%, #232a1f, #0b0d0a); color: #f3efe2; font: 500 1rem var(--sans); }
+#filmstart[hidden] { display: none; }
+#filmstart .play { width: 56px; height: 56px; border-radius: 50%; background: var(--accent); position: relative; }
+#filmstart .play::after { content: ""; position: absolute; left: 22px; top: 17px; border-style: solid; border-width: 11px 0 11px 18px; border-color: transparent transparent transparent #161a15; }
+#filmstart small { opacity: .75; font-size: .8rem; }
+.ton[hidden] { display: none; }
 .ton { flex: none; min-height: 44px; padding: 0 20px; border: 0; border-radius: 999px; background: var(--accent); color: #161a15; font: 500 .95rem var(--sans); cursor: pointer; }
 .hero .actions, .hero p.kanaele { justify-content: center; }
 .hero .actions { margin-top: 24px; }
@@ -468,11 +474,12 @@ section h2 { font-size: clamp(2.2rem, 5vw, 3.6rem); }
       </div>
       <figure class="film-buehne intro d1" id="film">
         <div class="sucher"><div class="video-wrap">
-          <iframe id="heldfilm" title="Warum ich filme – Wildner Visuals" allow="autoplay; encrypted-media; picture-in-picture; fullscreen" allowfullscreen></iframe><button type="button" id="filmflaeche" aria-label="Ton ein- oder ausschalten" tabindex="-1"></button>
+          <iframe id="heldfilm" title="Warum ich filme – Wildner Visuals" allow="autoplay; encrypted-media; picture-in-picture; fullscreen" allowfullscreen></iframe><button type="button" id="filmflaeche" aria-label="Ton ein- oder ausschalten" tabindex="-1" hidden></button>
+          <button type="button" id="filmstart"><span class="play" aria-hidden="true"></span><span>Film abspielen</span><small>Lädt erst beim Antippen von YouTube</small></button>
         </div></div>
         <figcaption>
           <span class="film-titel"><strong>Warum ich filme</strong> Am Ende zählt das Gefühl.</span>
-          <button type="button" class="ton" id="ton" aria-pressed="false">Ton an</button>
+          <button type="button" class="ton" id="ton" aria-pressed="false" hidden>Ton an</button>
         </figcaption>
         <noscript><a href="https://youtu.be/PPUfjIUfLaw">„Warum ich filme“ auf YouTube ansehen</a></noscript>
       </figure>
@@ -853,26 +860,22 @@ section h2 { font-size: clamp(2.2rem, 5vw, 3.6rem); }
       }, 6000);
     }
 
-    // Film ganz oben: läuft sofort, mit Ton wo der Browser es erlaubt, sonst ab dem ersten Antippen
+    // Film ganz oben: erst nach dem Antippen wird etwas von YouTube geladen
     var film = document.getElementById('heldfilm'), tonKnopf = document.getElementById('ton');
-    var ruhig = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    var startKnopf = document.getElementById('filmstart'), flaeche = document.getElementById('filmflaeche');
     var YT = 'https://www.youtube-nocookie.com';
-    film.src = YT + '/embed/PPUfjIUfLaw?enablejsapi=1&mute=1&loop=1&playlist=PPUfjIUfLaw&playsinline=1&rel=0&controls=0&disablekb=1&fs=0&iv_load_policy=3&cc_load_policy=0&autoplay=' + (ruhig ? 0 : 1);
-    function filmBefehl(name, werte) { film.contentWindow.postMessage(JSON.stringify({ event: 'command', func: name, args: werte || [] }), YT); }
+    function filmBefehl(name, werte) { if (film.src) film.contentWindow.postMessage(JSON.stringify({ event: 'command', func: name, args: werte || [] }), YT); }
     function tonSetzen(an, vonVorn) {
       if (an) { if (vonVorn) filmBefehl('seekTo', [0, true]); filmBefehl('unMute'); filmBefehl('playVideo'); } else filmBefehl('mute');
       tonKnopf.setAttribute('aria-pressed', an); tonKnopf.textContent = an ? 'Ton aus' : 'Ton an';
     }
-    var entschieden = false, bereit = false, pruefTon = false;
-    tonKnopf.addEventListener('click', function () { entschieden = true; tonSetzen(tonKnopf.getAttribute('aria-pressed') !== 'true'); });
-    document.getElementById('filmflaeche').addEventListener('click', function () { tonKnopf.click(); });
-    // Erstes Antippen irgendwo (nicht auf Links oder Knöpfe) schaltet den Ton ein
-    function ersterTipp(e) {
-      if (e.target.closest('a, button, input, select, textarea, #filmflaeche') || document.body.classList.contains('einzeln')) return;
-      document.removeEventListener('click', ersterTipp);
-      if (!entschieden) { entschieden = true; tonSetzen(true, true); }
-    }
-    document.addEventListener('click', ersterTipp);
+    var bereit = false, pruefTon = false;
+    startKnopf.addEventListener('click', function () {
+      film.src = YT + '/embed/PPUfjIUfLaw?enablejsapi=1&mute=1&loop=1&playlist=PPUfjIUfLaw&playsinline=1&rel=0&controls=0&disablekb=1&fs=0&iv_load_policy=3&cc_load_policy=0&autoplay=1';
+      startKnopf.hidden = true; flaeche.hidden = false; tonKnopf.hidden = false;
+    });
+    tonKnopf.addEventListener('click', function () { tonSetzen(tonKnopf.getAttribute('aria-pressed') !== 'true'); });
+    flaeche.addEventListener('click', function () { tonKnopf.click(); });
     // Meldungen des Players: Untertitel abschalten und, falls erlaubt, gleich mit Ton starten
     window.addEventListener('message', function (e) {
       if (e.origin !== YT || e.source !== film.contentWindow) return;
@@ -880,17 +883,14 @@ section h2 { font-size: clamp(2.2rem, 5vw, 3.6rem); }
       var zustand = d.info && d.info.playerState;
       if (zustand === 1) {
         filmBefehl('unloadModule', ['captions']); filmBefehl('unloadModule', ['cc']);
-        if (!bereit) {
-          bereit = true;
-          var Audio = window.AudioContext || window.webkitAudioContext, probe = Audio && new Audio();
-          if (probe && probe.state === 'running' && !entschieden && !ruhig && !location.hash.slice(1)) { pruefTon = true; tonSetzen(true, true); setTimeout(function () { pruefTon = false; }, 2000); }
-          if (probe) probe.close();
+        if (!bereit) {   // gleich mit Ton versuchen, das Antippen war ja da
+          bereit = true; pruefTon = true; tonSetzen(true, true); setTimeout(function () { pruefTon = false; }, 2000);
         }
       } else if (zustand === 2 && pruefTon) {   // Browser hat wegen des Tons angehalten: stumm weiterlaufen
         pruefTon = false; tonSetzen(false); filmBefehl('playVideo');
       }
     });
-    film.addEventListener('load', function () { film.contentWindow.postMessage(JSON.stringify({ event: 'listening' }), YT); });
+    film.addEventListener('load', function () { if (film.src) film.contentWindow.postMessage(JSON.stringify({ event: 'listening' }), YT); });
 
     // Holz-Schleife erst laden, wenn sie in die Nähe kommt
     var holz = document.querySelector('.wood-media video');
