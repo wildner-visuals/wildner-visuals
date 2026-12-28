@@ -104,9 +104,10 @@ In `index.html` eine `figure` mit `data-ar` (Breite geteilt durch Höhe) und `da
 ## 21.12.2026 Feinschliff-Durchgang
 - Knöpfe reagieren beim Antippen, sauberere Überschriften, sichtbarer Tastaturfokus; wo vorhanden: Support/Account scrollen mit statt zu verdecken, Anmelde-Tor in App-Farbe mit Symbol. Warum: Julius wollte alle Apps schöner und feiner. Geprüft: Mac (headless, erfundene Daten), nicht am iPhone.
 
-## 28. Dezember 2026: Designregeln (Entwurf, NICHT live)
+## 28. Dezember 2026: Designregeln (live, von Julius freigegeben)
 
 Zweig `entwurf-regeln-2026-12-28`, neue Datei `regeln.css`. Warum: Julius wollte die Regeln vom 27. und 28. Dezember auf die Seite angewendet haben.
 - Dritte Farbe Türkis nur für Anfragen, ein Wort und den Laserpunkt; Farben und Verläufe in OKLCH; Tiefe ohne Schatten; weiche Ränder an den Laufbändern; Fortschrittsbalken und Haken im Formular; Höhen passend für Safari; Kanal-Links am Computer mittig (Altfehler).
 - Geprüft: Handy 390 px und Computer 1440 px (headless Chrome) ohne Überlauf, Formular mit Testdaten. Nicht am iPhone geprüft.
-- Offen: Ja/Nein zur Veröffentlichung. Türkis weicht von „Gold als Marke, Knöpfe cremefarben“ (17. Dezember) ab, deshalb erst Vorschau.
+- Zusatz: Filmstreifen blenden links und rechts ein und aus (Wunsch Julius).
+- Julius sieht sich Änderungen an der Website nur öffentlich an. Offen: seine Rückmeldung zu Türkis, Prüfung am iPhone.
