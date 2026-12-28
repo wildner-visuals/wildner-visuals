@@ -441,6 +441,7 @@ section h2 { font-size: clamp(2.2rem, 5vw, 3.6rem); }
   <link rel="stylesheet" href="logo.css">
   <link rel="stylesheet" href="ansichten.css">
   <link rel="stylesheet" href="apps.css">
+  <link rel="stylesheet" href="regeln.css">
   <noscript><style>.reveal{opacity:1;transform:none}.masonry img{opacity:1}.masonry figure{width:100%}.reveal:not(.in) h2::before{width:auto}</style></noscript>
 </head>
 <body>
@@ -479,14 +480,14 @@ section h2 { font-size: clamp(2.2rem, 5vw, 3.6rem); }
           <button type="button" id="filmstart"><span class="play" aria-hidden="true"></span><span>Film abspielen</span><small>Lädt erst beim Antippen von YouTube</small></button>
         </div></div>
         <figcaption>
-          <span class="film-titel"><strong>Warum ich filme</strong> Am Ende zählt das Gefühl.</span>
+          <span class="film-titel"><strong>Warum ich filme</strong> Am Ende zählt das <em class="wort-akzent">Gefühl</em>.</span>
           <button type="button" class="ton" id="ton" aria-pressed="false" hidden>Ton an</button>
         </figcaption>
         <noscript><a href="https://youtu.be/PPUfjIUfLaw">„Warum ich filme“ auf YouTube ansehen</a></noscript>
       </figure>
       <div class="actions intro d2">
-        <a class="btn" href="#galerie">Bilder ansehen</a>
-        <a class="btn ghost" href="#kontakt">Projekt anfragen</a>
+        <a class="btn ghost" href="#galerie">Bilder ansehen</a>
+        <a class="btn anfrage-knopf" href="#kontakt">Projekt anfragen</a>
       </div>
       <p class="kanaele intro d2"><a href="https://www.youtube.com/channel/UCmPkaFmgpSmvKLMbgNI3Xng" target="_blank" rel="noopener">YouTube</a><a href="https://www.instagram.com/wildnernes/" target="_blank" rel="noopener">Instagram @wildnernes</a></p>
     </div>
@@ -741,7 +742,7 @@ section h2 { font-size: clamp(2.2rem, 5vw, 3.6rem); }
         <svg viewBox="0 0 1000 340" role="img" aria-label="Animation: Ein Laser graviert Berge, Sonne und das Logo von Wildner Visuals in ein Holzbrett">
           <defs>
             <linearGradient id="holzfarbe" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#d2a66c"/><stop offset="1" stop-color="#b98a52"/></linearGradient>
-            <radialGradient id="glut"><stop offset="0" stop-color="#fff"/><stop offset=".25" stop-color="#ffd27a"/><stop offset="1" stop-color="#ff5a1f" stop-opacity="0"/></radialGradient>
+            <radialGradient id="glut"><stop offset="0" stop-color="#fff"/><stop offset=".25" stop-color="#8ff2ee"/><stop offset="1" stop-color="#1fb8c4" stop-opacity="0"/></radialGradient>
           </defs>
           <rect width="1000" height="340" fill="url(#holzfarbe)"/>
           <g fill="none" stroke="#8a5a33" stroke-width="1.5" opacity=".32">
@@ -800,12 +801,14 @@ section h2 { font-size: clamp(2.2rem, 5vw, 3.6rem); }
           <textarea id="f-text" name="nachricht" rows="6" maxlength="3000" required aria-describedby="f-text-fehler"></textarea>
           <p class="fehler" id="f-text-fehler" hidden></p>
         </div>
+        <div class="stand-feld"><span id="stand-text">0 von 3 Pflichtfeldern ausgefüllt</span><div class="stand-balken" aria-hidden="true"><i id="stand-i"></i></div></div>
         <div class="actions">
           <button class="btn" type="submit">Mail öffnen</button>
           <button class="btn ghost" type="button" id="kopieren">Text kopieren</button>
         </div>
         <p class="form-hinweis">Das Formular sendet nichts an einen Server und speichert nichts dauerhaft: Erst du verschickst die Mail selbst.</p>
         <div id="mailtext" hidden>
+          <svg class="haken" id="haken" style="display:none" viewBox="0 0 48 48" aria-hidden="true"><circle cx="24" cy="24" r="21"/><path d="M14 25l7 7 14-15" pathLength="1"/></svg>
           <p id="mail-meldung" role="status"></p>
           <p id="mail-lang" hidden>Dein Text ist lang, manche Mailprogramme kürzen ihn. Vergleiche die Mail mit dem Text hier oder kopiere ihn.</p>
           <dl><dt>An</dt><dd id="mail-an"></dd><dt>Betreff</dt><dd id="mail-betreff"></dd></dl>
@@ -1049,8 +1052,8 @@ section h2 { font-size: clamp(2.2rem, 5vw, 3.6rem); }
       var text = aktuellerText || 'Wildner Visuals';
       if (navigator.share) navigator.share({ title: 'Wildner Visuals', text: text, url: url }).catch(function () {});
       else if (navigator.clipboard) navigator.clipboard.writeText(text + ' ' + url).then(function () {
-        var k = box.querySelector('.teilen'); k.textContent = '✓';
-        setTimeout(function () { k.textContent = '⤴'; }, 1500);
+        var k = box.querySelector('.teilen'); k.textContent = '✓'; k.classList.add('wechsel');
+        setTimeout(function () { k.textContent = '⤴'; k.classList.remove('wechsel'); }, 1500);
       });
     });
     box.querySelector('.zurueck').addEventListener('click', function () { zeige(n - 1); });
@@ -1113,10 +1116,21 @@ section h2 { font-size: clamp(2.2rem, 5vw, 3.6rem); }
       $('mail-vorschau').value = m.text;
       $('mail-lang').hidden = l.length <= 2000;
       $('mailtext').hidden = false;
+      $('haken').style.display = 'none';
       $('mail-meldung').textContent = meldung;
       return l;
     }
+    // Fortschritt: zeigt, was noch fehlt
+    function fortschritt() {
+      var n = Object.keys(fehlt).filter(function (id) { return wert(id); }).length;
+      $('stand-i').style.transform = 'scaleX(' + n / 3 + ')';
+      $('stand-text').textContent = n === 3 ? 'Alles da, du kannst die Mail öffnen' : n + ' von 3 Pflichtfeldern ausgefüllt';
+    }
+    fortschritt();
+    form.addEventListener('change', fortschritt);
+    document.querySelectorAll('[data-art]').forEach(function (a) { a.addEventListener('click', function () { setTimeout(fortschritt, 0); }); });
     form.addEventListener('input', function (e) {
+      fortschritt();
       if (fehlt[e.target.id] && e.target.getAttribute('aria-invalid') === 'true' && wert(e.target.id)) melde(e.target.id, '');
       if (!$('mailtext').hidden && e.target.id !== 'mail-vorschau') vorschau('Text angepasst. Öffne oder kopiere ihn noch einmal.');
     });
@@ -1125,6 +1139,7 @@ section h2 { font-size: clamp(2.2rem, 5vw, 3.6rem); }
       if (!pruefe()) return;
       var a = document.createElement('a');
       a.href = vorschau('Dein Mailprogramm sollte sich jetzt öffnen. Passiert nichts, kopiere den Text und schick ihn selbst.');
+      $('haken').style.display = 'block';
       document.body.append(a); a.click(); a.remove();
     });
     function kopiere(text, meldung) {
@@ -1133,10 +1148,11 @@ section h2 { font-size: clamp(2.2rem, 5vw, 3.6rem); }
         t.value = text; t.focus(); t.setSelectionRange(0, text.length);
         try { ok = document.execCommand('copy'); } catch (e) { /* Meldung unten */ }
         t.value = vorher;
+        $('haken').style.display = ok ? 'block' : 'none';
         $('mail-meldung').textContent = ok ? meldung : 'Kopieren hat nicht geklappt. Markiere den Text unten und kopiere ihn von Hand.';
       }
       if (!navigator.clipboard) return notweg();
-      navigator.clipboard.writeText(text).then(function () { $('mail-meldung').textContent = meldung; }, notweg);
+      navigator.clipboard.writeText(text).then(function () { $('mail-meldung').textContent = meldung; $('haken').style.display = 'block'; }, notweg);
     }
     $('kopieren').addEventListener('click', function () {
       if (!pruefe()) return;

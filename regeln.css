@@ -1,0 +1,74 @@
+/* ---- Designregeln vom 27. und 28. Dezember 2026 (Gedächtnis: Design-Details aus Vorbild-Videos).
+   Lädt als letzte Datei. Zum Zurücknehmen genügt es, den Link in index.html zu entfernen. ---- */
+
+/* 3: Farben in OKLCH (gleicher Eindruck wie vorher). 11: eine dritte, kräftige Farbe nur als Akzent. */
+:root { --akzent-3: #3fd0d0; --flaeche-2: #262b23; --rand: rgba(241,236,225,.14); }
+@supports (color: oklch(0 0 0)) {
+  :root {
+    --bg: oklch(0.2116 0.0114 139.43); --bg-2: oklch(0.2527 0.0148 136.72);
+    --text: oklch(0.944 0.0156 86.43); --muted: oklch(0.7511 0.0199 130.25);
+    --accent: oklch(0.7507 0.1295 79.85); --wood: oklch(0.5118 0.0833 58.49);
+    --akzent-3: oklch(0.79 0.115 195); --flaeche-2: oklch(0.28 0.016 136.72);
+    --line: oklch(0.944 0.0156 86.43 / .14); --rand: var(--line);
+  }
+}
+
+/* 11, 60-30-10, Von Restorff: Türkis bekommt nur das Anfragen, ein Wort und der Laserpunkt */
+.btn.anfrage-knopf, button.btn[type="submit"] { background: var(--akzent-3); border-color: transparent; color: #0d1a18; }
+.btn.anfrage-knopf:hover, button.btn[type="submit"]:hover { background: var(--akzent-3); border-color: transparent; color: #0d1a18; filter: brightness(1.1); }
+.anfragen { border-color: var(--akzent-3); }
+.anfragen:hover, .anfragen.aktiv { background: var(--akzent-3); border-color: var(--akzent-3); color: #0d1a18; }
+.wort-akzent { font-style: normal; color: var(--akzent-3); }
+
+/* 2: Rahmen halbtransparent statt fester Farbe (Eingabefelder, Kontrast bleibt über 3:1) */
+.contact input, .contact select, .contact textarea { border-color: rgba(241,236,225,.42); background: var(--flaeche-2); }
+.contact [aria-invalid="true"] { border-color: #f0937f; }
+.contact input:focus, .contact select:focus, .contact textarea:focus { border-color: transparent; }
+
+/* 8: Tiefe durch hellere Flächen und feine Kanten statt Schatten */
+.feature-media, .split-media img, .wood-media video, .brand { box-shadow: 0 0 0 1px var(--rand); }
+.film-buehne .video-wrap { box-shadow: 0 0 0 1px rgba(217,164,65,.45); }
+.streifen .band { box-shadow: 0 0 0 1px var(--rand); }
+.btn:hover { box-shadow: none; }
+#nach-oben { box-shadow: 0 0 0 3px var(--bg), 0 0 0 4px var(--rand) !important; }
+
+/* 4: Verläufe in OKLCH, damit die Mitte nicht grau wird (ältere Browser behalten die alten) */
+@supports (background: linear-gradient(in oklch, red, blue)) {
+  .services div, .apps div { background: linear-gradient(160deg in oklch, rgba(241,236,225,.07), rgba(241,236,225,.015)); }
+  #filmstart { background: radial-gradient(120% 90% at 50% 30% in oklch, #232a1f, #0b0d0a); }
+  .kachel span { background: linear-gradient(in oklch, transparent, rgba(12,14,11,.9)); }
+  .masonry figure::before { background-image: linear-gradient(100deg in oklch, var(--bg-2) 30%, var(--flaeche-2) 50%, var(--bg-2) 70%); }
+}
+
+/* 5: Strichstärke der Symbole an die Schrift (500) angeglichen */
+.zeichen { stroke-width: 1.85; }
+
+/* 6: Laufbänder am Rand weich ausblenden */
+.streifen .band, .hud .namen { -webkit-mask-image: linear-gradient(90deg, transparent, #000 12%, #000 88%, transparent); mask-image: linear-gradient(90deg, transparent, #000 12%, #000 88%, transparent); }
+
+/* 7: Symbolwechsel mit kurzer Unschärfe */
+@keyframes symbolwechsel { from { opacity: 0; filter: blur(5px); } }
+.wechsel { animation: symbolwechsel .25s ease-out; }
+
+/* 9: Höhen, die am iPhone zur Safari-Leiste passen (ruhige Werte, damit beim Scrollen nichts springt) */
+@supports (height: 100svh) {
+  .hero .wrap { max-width: min(1120px, calc((100svh - 430px) * 16 / 9 + 48px)); }
+  body.einzeln main > section { min-height: 80svh; }
+  .gross { height: 100dvh; }
+}
+@media (max-width: 720px) { .hero .wrap { max-width: none; } }
+@supports (height: 100svh) {
+  @media (min-width: 721px) and (min-height: 761px) and (max-height: 960px) { .hero .wrap { max-width: min(1120px, calc((100svh - 490px) * 16 / 9 + 48px)); } }
+}
+
+/* Altfehler: Kanal-Links standen am Computer nicht mittig */
+.hero p.kanaele { margin-left: auto; margin-right: auto; }
+
+/* Zeigarnik und Peak-End: Fortschritt im Anfrageformular, gezeichneter Haken am Ende */
+.stand-feld { margin: 0 0 18px; color: var(--muted); font-size: .92rem; }
+.stand-balken { height: 4px; margin-top: 8px; border-radius: 2px; background: var(--rand); overflow: hidden; }
+.stand-balken i { display: block; height: 100%; background: var(--akzent-3); transform: scaleX(0); transform-origin: left; transition: transform .4s var(--ease); }
+.haken { width: 44px; height: 44px; margin-bottom: 10px; fill: none; stroke: var(--akzent-3); stroke-width: 3; stroke-linecap: round; stroke-linejoin: round; }
+.haken path { stroke-dasharray: 1; animation: haken .7s var(--ease) both; }
+@keyframes haken { from { stroke-dashoffset: 1; } }
+@media (prefers-reduced-motion: reduce) { .wechsel, .haken path { animation: none; } .stand-balken i { transition: none; } }
