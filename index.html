@@ -1124,7 +1124,8 @@ section h2 { font-size: clamp(2.2rem, 5vw, 3.6rem); }
     function fortschritt() {
       var n = Object.keys(fehlt).filter(function (id) { return wert(id); }).length;
       $('stand-i').style.transform = 'scaleX(' + n / 3 + ')';
-      $('stand-text').textContent = n === 3 ? 'Alles da, du kannst die Mail öffnen' : n + ' von 3 Pflichtfeldern ausgefüllt';
+      var satz = n === 3 ? 'Alles da, du kannst die Mail öffnen' : n + ' von 3 Pflichtfeldern ausgefüllt', st = $('stand-text');
+      if (st.textContent !== satz) { if (window.Feinschliff) Feinschliff.textWechsel(st, satz); else st.textContent = satz; }
     }
     fortschritt();
     form.addEventListener('change', fortschritt);
@@ -1142,22 +1143,24 @@ section h2 { font-size: clamp(2.2rem, 5vw, 3.6rem); }
       $('haken').style.display = 'block';
       document.body.append(a); a.click(); a.remove();
     });
-    function kopiere(text, meldung) {
+    function kopiere(text, meldung, knopf) {
+      var ring = window.Feinschliff && knopf ? Feinschliff.ring(knopf) : null;   // Ladering, bei Erfolg wird er zum Haken
       function notweg() {
         var t = $('mail-vorschau'), vorher = t.value, ok = false;
         t.value = text; t.focus(); t.setSelectionRange(0, text.length);
         try { ok = document.execCommand('copy'); } catch (e) { /* Meldung unten */ }
         t.value = vorher;
+        if (ring) { if (ok) ring.haken(700); else ring.fehler(); }
         $('haken').style.display = ok ? 'block' : 'none';
         $('mail-meldung').textContent = ok ? meldung : 'Kopieren hat nicht geklappt. Markiere den Text unten und kopiere ihn von Hand.';
       }
       if (!navigator.clipboard) return notweg();
-      navigator.clipboard.writeText(text).then(function () { $('mail-meldung').textContent = meldung; $('haken').style.display = 'block'; }, notweg);
+      navigator.clipboard.writeText(text).then(function () { if (ring) ring.haken(700); $('mail-meldung').textContent = meldung; $('haken').style.display = 'block'; }, notweg);
     }
     $('kopieren').addEventListener('click', function () {
       if (!pruefe()) return;
       vorschau('');
-      kopiere($('mail-vorschau').value, 'Text kopiert. Füge ihn in eine Mail an ' + adresse + ' ein.');
+      kopiere($('mail-vorschau').value, 'Text kopiert. Füge ihn in eine Mail an ' + adresse + ' ein.', $('kopieren'));
     });
     $('adresse-kopieren').addEventListener('click', function () { kopiere(adresse, 'Mailadresse kopiert.'); });
 
@@ -1168,6 +1171,7 @@ section h2 { font-size: clamp(2.2rem, 5vw, 3.6rem); }
   })();
 </script>
 
+<script src="feinschliff.js" data-ohne="staffeln,druecken,schatten,rand,schliessen"></script>
 <script src="ziehen.js"></script>
 <script src="effekte.js"></script>
 <script src="apps.js" defer></script>
